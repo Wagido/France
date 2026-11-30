@@ -2258,21 +2258,10 @@
       <div id="simu-chart" class="chart"></div>
     </div>
   </div>
-  <div class="callout small">
-    <p><b>D'où vient le multiplicateur ?</b> Tout ce simulateur en dépend, et ce chiffre ne s'observe pas : il s'estime après coup, en comparant de nombreux pays et de nombreuses années.</p>
-    <ul>
-      <li><b>Ce que c'est</b> : de combien le PIB baisse quand l'État coupe 1 € de dépense. Avec 0,8, une coupe de 40 Md€ fait perdre 32 Md€ de PIB la première année.</li>
-      <li><b>Ordre de grandeur habituel : 0,6 à 1</b> pour une baisse de dépenses, selon la synthèse de dix ans de recherche de Valerie Ramey <a href="https://www.aeaweb.org/doi/10.1257/jep.33.2.89" target="_blank" rel="noopener">[JEP, 2019]</a>. <b>Plus en récession</b>, ou quand la banque centrale ne peut plus baisser ses taux : 1,5 à 2.</li>
-      <li><b>Moins, voire presque zéro, quand la dette est déjà élevée</b> (au-delà de 60 % du PIB) : les ménages anticipent qu'une dette plus basse évitera des impôts plus tard <a href="https://econpapers.repec.org/RePEc:eee:moneco:v:60:y:2013:i:2:p:239-254" target="_blank" rel="noopener">[Ilzetzki, Mendoza et Végh, 2013]</a>.</li>
-      <li><b>Le précédent de 2010-2011</b> : le FMI avait supposé environ 0,5 pour les plans d'austérité européens ; ses économistes ont montré ensuite que les vrais multiplicateurs avaient été nettement plus élevés, autour de 1 ou plus, et la Grèce a beaucoup plus souffert que prévu <a href="https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Growth-Forecast-Errors-and-Fiscal-Multipliers-40200" target="_blank" rel="noopener">[Blanchard et Leigh, FMI, 2013]</a>.</li>
-      <li><b>Pour la France</b> : environ 0,5 au bout d'un an selon l'OFCE <a href="https://www.ofce.sciences-po.fr/blog2024/fr/2024/20240530_JCJK/20240530_JCJK.fr.pdf" target="_blank" rel="noopener">[OFCE, 2024]</a>, environ 0,9 pour l'austérité de 2013. Cette fourchette est tracée sur les graphiques.</li>
-    </ul>
-    <p><b>Ce que ça change</b> : le seuil de la France (environ 0,6) tombe en plein dans cette fourchette. Une coupe peut donc aussi bien faire baisser que monter un peu le ratio dette/PIB la première année ; personne ne peut l'affirmer. Deux nuances : l'effet sur le PIB s'estompe ensuite alors que l'économie reste acquise chaque année, donc une coupe durable finit par réduire la dette (voir le simulateur sur 15 ans) ; et toutes les coupes ne se valent pas, les études trouvant des multiplicateurs plus forts pour l'investissement public que pour les transferts.</p>
-    <p class="muted" style="font-size:.78rem">Limites : c'est l'effet de la première année. Le simulateur sur 15 ans, plus bas, montre la suite.</p>
-  </div>
   <div class="callout rf-encart" id="m-encart">
-    <h4 class="enc-t">Le petit <i>m</i> : d'où il vient, et comment couper sans casser l'activité</h4>
-    <p class="enc-som"><a href="#simulateur" data-to="m-a">1. La chaîne des dépenses</a> · <a href="#simulateur" data-to="m-b">2. Pourquoi le vrai m est plus petit</a> · <a href="#simulateur" data-to="m-c">3. Ce qui le fait varier</a> · <a href="#simulateur" data-to="m-d">4. Que peut-on faire ?</a></p>
+    <h4 class="enc-t">Le petit <i>m</i> (le multiplicateur) : d'où il vient, combien il vaut, et comment couper sans casser l'activité</h4>
+    <p>Tout ce simulateur dépend de <i>m</i> : de combien le PIB baisse quand l'État coupe 1 € de dépense. Avec <i>m</i> = 0,8, une coupe de 40 Md€ fait perdre 32 Md€ de PIB la première année. Ce chiffre ne s'observe pas directement : il s'estime après coup, en comparant de nombreux pays et de nombreuses années.</p>
+    <p class="enc-som"><a href="#simulateur" data-to="m-a">1. La chaîne des dépenses</a> · <a href="#simulateur" data-to="m-b">2. Pourquoi le vrai m est plus petit</a> · <a href="#simulateur" data-to="m-e">3. Combien vaut m ?</a> · <a href="#simulateur" data-to="m-c">4. Ce qui le fait varier</a> · <a href="#simulateur" data-to="m-d">5. Que peut-on faire ?</a></p>
 
     <h4 class="enc-h" id="m-a">1. La chaîne des dépenses : un euro en moins en fait perdre d'autres</h4>
     <p>Quand l'État supprime 1 € de dépense, quelqu'un perd 1 € de revenu : un fournisseur, un salarié, un ménage qui touchait une aide. Ce revenu perdu ne disparaît pas entièrement de l'économie, car il se répartit en quatre : une partie aurait été <b>payée en impôts et cotisations</b>, une partie aurait été <b>épargnée</b>, une partie aurait servi à acheter des <b>produits importés</b>, et le reste aurait été <b>dépensé en France</b>. Seul ce dernier morceau manque ensuite à un commerçant ou à une entreprise française, qui perd à son tour un revenu, et ainsi de suite. Le multiplicateur <i>m</i> est la somme de ces pertes successives. Impôts, épargne et importations sont des « fuites » : plus elles sont grosses, plus la chaîne s'arrête vite.</p>
@@ -2287,7 +2276,7 @@
     </div>
 
     <h4 class="enc-h" id="m-b">2. Pourquoi le vrai <i>m</i> est plus petit que celui de la chaîne</h4>
-    <p>Avec les valeurs françaises, la chaîne donne un multiplicateur d'environ 1,4 à 1,5. Or les études mesurent plutôt <b>0,5 à 1</b> pour la France (encadré précédent). C'est que la chaîne ne voit que les pertes ; d'autres forces jouent en sens inverse :</p>
+    <p>Avec les valeurs françaises, la chaîne donne un multiplicateur d'environ 1,4 à 1,5. Or les études mesurent plutôt <b>0,5 à 1</b> pour la France (partie 3). C'est que la chaîne ne voit que les pertes ; d'autres forces jouent en sens inverse :</p>
     <ul>
       <li><b>Les taux d'intérêt baissent</b> si la réduction du déficit rassure les prêteurs : l'État, les entreprises et les ménages empruntent moins cher.</li>
       <li><b>Les anticipations</b> : une dette mieux tenue fait moins craindre des hausses d'impôts futures, et certains dépensent un peu plus (effet fort quand la dette est déjà élevée).</li>
@@ -2296,7 +2285,16 @@
     </ul>
     <p>Le <i>m</i> observé est donc le résultat d'un combat entre la chaîne des pertes et ces forces de rappel. C'est pour cela qu'il varie autant selon les pays, les époques et les mesures.</p>
 
-    <h4 class="enc-h" id="m-c">3. Ce qui fait varier <i>m</i></h4>
+    <h4 class="enc-h" id="m-e">3. Combien vaut <i>m</i> ? Ce que disent les études</h4>
+    <ul>
+            <li><b>Ordre de grandeur habituel : 0,6 à 1</b> pour une baisse de dépenses, selon la synthèse de dix ans de recherche de Valerie Ramey <a href="https://www.aeaweb.org/doi/10.1257/jep.33.2.89" target="_blank" rel="noopener">[JEP, 2019]</a>. <b>Plus en récession</b>, ou quand la banque centrale ne peut plus baisser ses taux : 1,5 à 2.</li>
+      <li><b>Moins, voire presque zéro, quand la dette est déjà élevée</b> (au-delà de 60 % du PIB) : les ménages anticipent qu'une dette plus basse évitera des impôts plus tard <a href="https://econpapers.repec.org/RePEc:eee:moneco:v:60:y:2013:i:2:p:239-254" target="_blank" rel="noopener">[Ilzetzki, Mendoza et Végh, 2013]</a>.</li>
+      <li><b>Le précédent de 2010-2011</b> : le FMI avait supposé environ 0,5 pour les plans d'austérité européens ; ses économistes ont montré ensuite que les vrais multiplicateurs avaient été nettement plus élevés, autour de 1 ou plus, et la Grèce a beaucoup plus souffert que prévu <a href="https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Growth-Forecast-Errors-and-Fiscal-Multipliers-40200" target="_blank" rel="noopener">[Blanchard et Leigh, FMI, 2013]</a>.</li>
+      <li><b>Pour la France</b> : environ 0,5 au bout d'un an selon l'OFCE <a href="https://www.ofce.sciences-po.fr/blog2024/fr/2024/20240530_JCJK/20240530_JCJK.fr.pdf" target="_blank" rel="noopener">[OFCE, 2024]</a>, environ 0,9 pour l'austérité de 2013. Cette fourchette est tracée sur les graphiques.</li>
+    </ul>
+    <p><b>Ce que ça change</b> : le seuil de la France (environ 0,6) tombe en plein dans cette fourchette. Une coupe peut donc aussi bien faire baisser que monter un peu le ratio dette/PIB la première année ; personne ne peut l'affirmer. Deux nuances : l'effet sur le PIB s'estompe ensuite alors que l'économie reste acquise chaque année, donc une coupe durable finit par réduire la dette (voir le simulateur sur 15 ans) ; et toutes les coupes ne se valent pas, les études trouvant des multiplicateurs plus forts pour l'investissement public que pour les transferts.</p>
+
+    <h4 class="enc-h" id="m-c">4. Ce qui fait varier <i>m</i></h4>
     <div class="table-scroll"><table class="cmp-t ro-t">
       <thead><tr><th>Facteur</th><th><i>m</i> plutôt faible</th><th><i>m</i> plutôt fort</th></tr></thead>
       <tbody>
@@ -2309,7 +2307,7 @@
         <tr><td><b>L'ouverture du pays</b></td><td>Pays très importateur : une part de la perte « fuit » à l'étranger (la France importe environ un tiers de ce qu'elle consomme et investit)</td><td>Pays peu ouvert : toute la perte reste dans le pays</td></tr>
       </tbody></table></div>
 
-    <h4 class="enc-h" id="m-d">4. Que peut-on faire ? Les leviers pour un petit <i>m</i></h4>
+    <h4 class="enc-h" id="m-d">5. Que peut-on faire ? Les leviers pour un petit <i>m</i></h4>
     <ol>
       <li><b>Choisir ce qu'on coupe.</b> Viser d'abord les dépenses à faible multiplicateur : aides aux entreprises sans effet mesuré, niches fiscales qui financent ce qui se serait fait de toute façon, transferts aux ménages aisés, doublons entre l'État et les collectivités. Protéger l'investissement public utile et les ménages modestes. C'est le classement de l'onglet <a href="#couper">Couper où ?</a>.</li>
       <li><b>Choisir le moment</b> : « réparer le toit quand il fait beau ». Couper quand la croissance est correcte et le chômage bas, pas au milieu d'une récession. Les années 2017-2019 ou 2022-2023 auraient été plus favorables que 2010-2013.</li>
