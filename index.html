@@ -2270,6 +2270,58 @@
     <p><b>Ce que ça change</b> : le seuil de la France (environ 0,6) tombe en plein dans cette fourchette. Une coupe peut donc aussi bien faire baisser que monter un peu le ratio dette/PIB la première année ; personne ne peut l'affirmer. Deux nuances : l'effet sur le PIB s'estompe ensuite alors que l'économie reste acquise chaque année, donc une coupe durable finit par réduire la dette (voir le simulateur sur 15 ans) ; et toutes les coupes ne se valent pas, les études trouvant des multiplicateurs plus forts pour l'investissement public que pour les transferts.</p>
     <p class="muted" style="font-size:.78rem">Limites : c'est l'effet de la première année. Le simulateur sur 15 ans, plus bas, montre la suite.</p>
   </div>
+  <div class="callout rf-encart" id="m-encart">
+    <h4 class="enc-t">Le petit <i>m</i> : d'où il vient, et comment couper sans casser l'activité</h4>
+    <p class="enc-som"><a href="#simulateur" data-to="m-a">1. La chaîne des dépenses</a> · <a href="#simulateur" data-to="m-b">2. Pourquoi le vrai m est plus petit</a> · <a href="#simulateur" data-to="m-c">3. Ce qui le fait varier</a> · <a href="#simulateur" data-to="m-d">4. Que peut-on faire ?</a></p>
+
+    <h4 class="enc-h" id="m-a">1. La chaîne des dépenses : un euro en moins en fait perdre d'autres</h4>
+    <p>Quand l'État supprime 1 € de dépense, quelqu'un perd 1 € de revenu : un fournisseur, un salarié, un ménage qui touchait une aide. Ce revenu perdu ne disparaît pas entièrement de l'économie, car il se répartit en quatre : une partie aurait été <b>payée en impôts et cotisations</b>, une partie aurait été <b>épargnée</b>, une partie aurait servi à acheter des <b>produits importés</b>, et le reste aurait été <b>dépensé en France</b>. Seul ce dernier morceau manque ensuite à un commerçant ou à une entreprise française, qui perd à son tour un revenu, et ainsi de suite. Le multiplicateur <i>m</i> est la somme de ces pertes successives. Impôts, épargne et importations sont des « fuites » : plus elles sont grosses, plus la chaîne s'arrête vite.</p>
+    <div class="ext-trajet" id="m-calc">
+      <div class="simu-ctl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px">
+        <label><span>Part du revenu payée en impôts et cotisations <output id="m-o-t"></output></span><input type="range" id="m-t" min="0" max="60" step="1" value="46"></label>
+        <label><span>Part du reste qui est dépensée (et non épargnée) <output id="m-o-c"></output></span><input type="range" id="m-c" min="40" max="100" step="1" value="85"></label>
+        <label><span>Part des dépenses qui part en importations <output id="m-o-i"></output></span><input type="range" id="m-i" min="0" max="60" step="1" value="30"></label>
+      </div>
+      <div id="m-chain" class="chart"></div>
+      <p id="m-res" style="margin:4px 0 0"></p>
+    </div>
+
+    <h4 class="enc-h" id="m-b">2. Pourquoi le vrai <i>m</i> est plus petit que celui de la chaîne</h4>
+    <p>Avec les valeurs françaises, la chaîne donne un multiplicateur d'environ 1,4 à 1,5. Or les études mesurent plutôt <b>0,5 à 1</b> pour la France (encadré précédent). C'est que la chaîne ne voit que les pertes ; d'autres forces jouent en sens inverse :</p>
+    <ul>
+      <li><b>Les taux d'intérêt baissent</b> si la réduction du déficit rassure les prêteurs : l'État, les entreprises et les ménages empruntent moins cher.</li>
+      <li><b>Les anticipations</b> : une dette mieux tenue fait moins craindre des hausses d'impôts futures, et certains dépensent un peu plus (effet fort quand la dette est déjà élevée).</li>
+      <li><b>Les ressources se redéploient</b> : un emploi ou une commande publics supprimés libèrent des personnes et des moyens, qui retrouvent un usage dans le privé au bout de quelque temps.</li>
+      <li><b>Les prix et salaires</b> montent moins vite que chez les voisins : les exportations prennent un peu le relais.</li>
+    </ul>
+    <p>Le <i>m</i> observé est donc le résultat d'un combat entre la chaîne des pertes et ces forces de rappel. C'est pour cela qu'il varie autant selon les pays, les époques et les mesures.</p>
+
+    <h4 class="enc-h" id="m-c">3. Ce qui fait varier <i>m</i></h4>
+    <div class="table-scroll"><table class="cmp-t ro-t">
+      <thead><tr><th>Facteur</th><th><i>m</i> plutôt faible</th><th><i>m</i> plutôt fort</th></tr></thead>
+      <tbody>
+        <tr><td><b>Qui perd l'euro</b></td><td>Ménages aisés (ils épargnent), entreprises qui touchent une aide sans changer leur comportement, achats importés</td><td>Ménages modestes (ils dépensent tout), petites entreprises sans trésorerie</td></tr>
+        <tr><td><b>Ce qu'on coupe</b></td><td>Dépenses inefficaces, niches fiscales peu utiles, doublons administratifs</td><td>Investissement public : on perd la demande aujourd'hui <i>et</i> les capacités de demain</td></tr>
+        <tr><td><b>Le moment</b></td><td>Économie en croissance, chômage bas : le privé peut reprendre les ressources libérées</td><td>Récession, chômage élevé : les ressources libérées restent inemployées</td></tr>
+        <tr><td><b>La banque centrale</b></td><td>Elle peut baisser ses taux pour compenser</td><td>Elle ne le peut pas : taux déjà au plancher, ou, dans la zone euro, la BCE ne règle pas sa politique sur un seul pays</td></tr>
+        <tr><td><b>Les voisins</b></td><td>Les partenaires commerciaux sont en relance : nos exportations compensent</td><td>Tout le monde coupe en même temps (zone euro, 2011-2013)</td></tr>
+        <tr><td><b>La confiance</b></td><td>Plan crédible, annoncé et tenu : les taux baissent</td><td>Plan brutal, improvisé ou contesté : l'incertitude freine l'investissement privé</td></tr>
+        <tr><td><b>L'ouverture du pays</b></td><td>Pays très importateur : une part de la perte « fuit » à l'étranger (la France importe environ un tiers de ce qu'elle consomme et investit)</td><td>Pays peu ouvert : toute la perte reste dans le pays</td></tr>
+      </tbody></table></div>
+
+    <h4 class="enc-h" id="m-d">4. Que peut-on faire ? Les leviers pour un petit <i>m</i></h4>
+    <ol>
+      <li><b>Choisir ce qu'on coupe.</b> Viser d'abord les dépenses à faible multiplicateur : aides aux entreprises sans effet mesuré, niches fiscales qui financent ce qui se serait fait de toute façon, transferts aux ménages aisés, doublons entre l'État et les collectivités. Protéger l'investissement public utile et les ménages modestes. C'est le classement de l'onglet <a href="#couper">Couper où ?</a>.</li>
+      <li><b>Choisir le moment</b> : « réparer le toit quand il fait beau ». Couper quand la croissance est correcte et le chômage bas, pas au milieu d'une récession. Les années 2017-2019 ou 2022-2023 auraient été plus favorables que 2010-2013.</li>
+      <li><b>Étaler et annoncer.</b> Un effort régulier et prévisible (de l'ordre de 0,5 point de PIB par an) inscrit dans une loi de programmation, plutôt qu'un choc brutal. Les ménages et les entreprises s'adaptent, les prêteurs voient un cap, les taux baissent.</li>
+      <li><b>Réformer pour produire plus, pas seulement dépenser moins.</b> Le ratio dette/PIB a deux leviers : la dette en haut, le PIB en bas. Les réformes qui augmentent l'emploi et les heures travaillées (taux d'emploi des seniors et des jeunes, formation, logement pour se rapprocher de l'emploi) augmentent le PIB et les recettes. Elles agissent lentement mais compensent la baisse de demande.</li>
+      <li><b>Préférer la dépense à l'impôt</b>, quand c'est possible : plusieurs travaux (Alesina, Favero et Giavazzi, <i>Austerity</i>, 2019) trouvent qu'une réduction du déficit par la baisse des dépenses coûte moins en croissance qu'une hausse d'impôts de même montant. Le résultat est discuté, mais il revient souvent.</li>
+      <li><b>Se coordonner en Europe.</b> Si la France réduit son déficit pendant que l'Allemagne, qui en a les moyens, investit davantage, la demande extérieure compense une partie de la perte. C'est l'inverse de 2011-2013, où toute la zone euro a coupé en même temps.</li>
+    </ol>
+    <p style="margin-bottom:0"><b>En résumé</b> : le petit <i>m</i> n'est pas une fatalité, c'est en partie un choix. La même économie de 40 milliards peut coûter 20 milliards de PIB ou 50, selon ce qu'on coupe, quand, à quel rythme et avec quelles réformes à côté. Toute la question « couper fait-il baisser la dette ? » se joue là.</p>
+    <p class="muted" style="font-size:.78rem;margin-bottom:0">Le calculateur est le multiplicateur « de manuel » (keynésien simple) : il ne compte que la chaîne des pertes, pas les forces de rappel de la partie 2, et surestime donc le vrai <i>m</i>. Sources : V. Ramey, <i>Journal of Economic Perspectives</i>, 2019 ; O. Blanchard et D. Leigh, FMI, 2013 ; A. Alesina, C. Favero et F. Giavazzi, <i>Austerity: When It Works and When It Doesn't</i>, Princeton, 2019 ; OFCE, 2024.</p>
+  </div>
+
   <h3>Le même seuil, pays par pays</h3>
   <div class="callout small">
     <p><b>Attention, ce graphique ne montre pas le multiplicateur de chaque pays</b> (on ne le connaît pas pays par pays : la fourchette 0,5-1 vaut à peu près partout). Il montre leur <b>seuil</b> : le multiplicateur à partir duquel une coupe ferait <i>monter</i> leur ratio dette/PIB au lieu de le faire baisser.</p>
@@ -2480,7 +2532,7 @@
   <div class="kpis" id="cp-res"></div>
   <div class="callout small" id="cp-txt"></div>
   <h3 id="cp-mes" class="ag-part">Quelles économies coûtent le moins de croissance ?</h3>
-  <p class="lead">Toutes les économies ne se valent pas. Couper 1 € de dépense fait perdre un peu d'activité (c'est le <b>multiplicateur</b>, voir <a href="#simulateur">Couper la dépense ?</a>), et cette perte d'activité fait perdre des impôts. Mais l'ampleur dépend beaucoup de <i>qui</i> perd l'argent : un ménage modeste dépense tout ce qu'il reçoit, une entreprise qui touche une aide peu utile ou un ménage aisé en épargne une partie. Le tableau classe des mesures souvent proposées selon leur <b>rendement</b> : combien d'euros de déficit en moins pour 1 € de PIB perdu.</p>
+  <p class="lead">Toutes les économies ne se valent pas. Couper 1 € de dépense fait perdre un peu d'activité (c'est le <b>multiplicateur</b>, voir <a href="#simulateur">Couper la dépense ?</a>), et cette perte d'activité fait perdre des impôts. Mais l'ampleur dépend beaucoup de <i>qui</i> perd l'argent : un ménage modeste dépense tout ce qu'il reçoit, une entreprise qui touche une aide peu utile ou un ménage aisé en épargne une partie. Le tableau classe des mesures souvent proposées selon leur <b>rendement</b> : combien d'euros de déficit en moins pour 1 € de PIB perdu. Pour comprendre d'où vient ce multiplicateur et ce qui le fait varier, voir l'encadré <a href="#simulateur" data-to="m-encart">« Le petit m »</a>.</p>
   <div class="ctl-row" style="margin-bottom:8px">
     <label class="ctl">Conjoncture <select id="cp-conj"><option value="1">Normale</option><option value="1.6">Récession, ou BCE qui monte ses taux</option><option value="0.6">Confiance retrouvée (les ménages épargnent moins)</option></select></label>
     <label class="ctl">Trier par <select id="cp-tri"><option value="rdt">Rendement (déficit en moins par € de PIB perdu)</option><option value="eco">Économie nette</option><option value="m">Multiplicateur</option></select></label>
@@ -9103,6 +9155,7 @@ for snr_db in (10, 15, 20):
 <script src="justicedroit.js?v=20261118d"></script>
 <script src="fonctionnaires.js?v=20261118d"></script>
 <script src="couper.js?v=20261118d"></script>
+<script src="multiplicateur.js?v=20261130a"></script>
 <script src="seuilpays.js?v=20261118d"></script>
 <script src="logement.js?v=20261118d"></script>
 <script src="env.js?v=20261118d"></script>
