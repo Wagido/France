@@ -399,6 +399,11 @@ get prosperite/imf_jumeaux.json "https://www.imf.org/external/datamapper/api/v1/
 get prosperite/imf_dette.json "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/SGP/CHN/JPN/IND/FRA/ITA/GRC/USA/GBR"
 get prosperite/imf_ngdpd.json "https://www.imf.org/external/datamapper/api/v1/NGDPD/$P15"
 get prosperite/imf_iip.json "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IIP/+/${P15//\//+}.NETAL_P.NIIP.USD.A?dimensionAtObservation=TIME_PERIOD"
+# Dette sur 30 ans : qui détient la dette publique (Eurostat, contreparties), par pays (FMI, PIP ex-CPIS), taux à 10 ans
+mkdir -p dette
+get dette/detention_secteurs.json "$E/nasa_10_f_cp?geo=FR&unit=MIO_EUR&sector=S13&finpos=LIAB&na_item=F3&sinceTimePeriod=1995"
+get dette/taux_10ans.json "$E/irt_lt_mcby_m?geo=FR&geo=DE&geo=IT&geo=ES&sinceTimePeriod=1995-01"
+get dette/detention_pays.json "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/PIP/+/*.A.P_F3_L_P_USD.S1.S1.FRA.A?dimensionAtObservation=TIME_PERIOD"
 get pib_courant_fr.json "$E/nama_10_gdp?geo=FR&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=1975"
 get climats/contributions.json "$E/nama_10_gdp?geo=FR&unit=CON_PPCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P52_P53&na_item=P6&na_item=P7"
 get climats/volumes.json "$E/nama_10_gdp?geo=FR&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=1995"

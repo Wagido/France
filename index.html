@@ -2551,16 +2551,70 @@
 
 <section id="duree" class="panel">
   <div class="panel-head">
-    <h2>Sur 30 ans : la charge de la dette et ce que finance l'argent public <span class="geo-tag"></span></h2>
+    <h2>La dette publique : ce qu'elle coûte, qui la détient, ce qu'elle finance <span class="geo-tag"></span></h2>
   </div>
+  <p class="lead">La dette publique française dépasse 3 400 milliards d'euros. Trois questions comptent plus que son montant : <b>combien elle coûte</b> chaque année en intérêts, et pourquoi ce coût remonte ; <b>qui la détient</b>, en France et à l'étranger ; et <b>pourquoi l'État emprunte</b> sur les marchés plutôt qu'à sa banque centrale. La dernière partie montre ce que finance l'argent public.</p>
+  <nav class="li-toc" aria-label="Sommaire"><b>Sommaire</b><ol>
+    <li><a href="#duree" data-to="dt-p1">Ce que coûte la dette : intérêts et taux d'emprunt</a></li>
+    <li><a href="#duree" data-to="dt-p2">Qui détient la dette : résidents, étrangers, pays</a></li>
+    <li><a href="#duree" data-to="dt-p3">Pourquoi l'État emprunte sur les marchés</a></li>
+    <li><a href="#duree" data-to="dt-p4">Ce que finance l'argent public</a></li>
+  </ol></nav>
 
-  <h3>La charge d'intérêts de la dette publique</h3>
+  <h3 id="dt-p1" class="ag-part">1. Ce que coûte la dette : intérêts et taux d'emprunt</h3>
+  <h3>La charge d'intérêts de la dette publique <span class="muted" style="font-weight:400;font-size:.85rem">(pays choisi en haut)</span></h3>
   <div class="kpis" id="int-kpis"></div>
   <p class="lead" id="int-lead"></p>
   <div id="int-chart" class="chart"></div>
 
+  <h3>Le prix d'un emprunt à 10 ans <span class="geo-fixed">France et voisins</span></h3>
+  <div class="seg" id="dt-taux-mode" role="radiogroup" aria-label="Affichage" style="margin-bottom:6px"><button type="button" data-m="taux" aria-pressed="true">Taux à 10 ans</button><button type="button" data-m="ecart" aria-pressed="false">Écart avec l'Allemagne</button></div>
+  <div id="dt-taux" class="chart"></div><div class="legend-row" id="dt-taux-legend"></div>
+  <p class="muted" style="font-size:.84rem" id="dt-taux-txt"></p>
+
   <div class="callout small">
-    <p style="margin-top:0"><b>Pourquoi l'État emprunte-t-il sur les marchés ? Et la planche à billets ?</b></p>
+    <p style="margin-top:0"><b>Pourquoi la charge d'intérêts va continuer de monter, même si les taux se stabilisent.</b></p>
+    <ul>
+      <li><b>La dette se renouvelle lentement.</b> L'État n'emprunte pas tout d'un coup : chaque année, il rembourse les emprunts qui arrivent à échéance et en émet de nouveaux, au taux du moment. Les emprunts faits entre 2015 et 2021 à des taux proches de zéro sont peu à peu remplacés par des emprunts à 3 ou 4 %.</li>
+      <li><b>L'écart est encore grand</b> : en <span id="dt-ta-an"></span>, le taux moyen payé sur l'ensemble de la dette n'est que de <b id="dt-ta"></b>, alors que l'État emprunte aujourd'hui à 10 ans à bien plus (graphique ci-dessus). Tant que ce taux moyen n'a pas rejoint le taux du marché, la charge monte mécaniquement.</li>
+      <li><b>Et la dette continue d'augmenter</b>, de plus de 100 milliards d'euros par an : il faut payer des intérêts sur un montant plus gros.</li>
+      <li><b>Ordre de grandeur</b> : dans son scénario central, le site Génération Dette projette une charge d'environ 124 milliards d'euros (en euros de 2025) en 2032, soit environ 4 % du PIB, contre 65 milliards en 2025. C'est une projection, qui dépend des taux, de la croissance et des déficits futurs.</li>
+    </ul>
+  </div>
+
+  <h3>Les intérêts comparés aux grandes dépenses publiques <span class="geo-fixed">France, milliards d'euros</span></h3>
+  <div id="dt-cmp" class="chart"></div>
+  <p class="muted" style="font-size:.84rem" id="dt-cout-txt"></p>
+
+  <h3 id="dt-p2" class="ag-part">2. Qui détient la dette : résidents, étrangers, pays <span class="geo-fixed">France</span></h3>
+  <p>La dette publique est faite surtout de titres (obligations et bons du Trésor) que l'État vend aux enchères à des banques spécialisées, qui les revendent ensuite à qui les veut. On peut donc savoir, à peu près, qui les détient : en France ou à l'étranger, et dans quel pays.</p>
+  <h3>Qui détient les titres de la dette publique, depuis 1995</h3>
+  <div class="seg" id="dt-det-mode" role="radiogroup" aria-label="Unité" style="margin-bottom:6px"><button type="button" data-m="md" aria-pressed="true">En milliards d'euros</button><button type="button" data-m="pc" aria-pressed="false">En % du total</button></div>
+  <div id="dt-det" class="chart"></div><div class="legend-row" id="dt-det-legend"></div>
+  <p class="muted" style="font-size:.84rem" id="dt-det-txt"></p>
+
+  <h3>Qui a acheté la dette nouvelle, chaque année</h3>
+  <div id="dt-flux" class="chart"></div><div class="legend-row" id="dt-flux-legend"></div>
+  <p class="muted" style="font-size:.84rem" id="dt-flux-txt"></p>
+
+  <h3>Dans quels pays sont les détenteurs étrangers</h3>
+  <div id="dt-pays" class="chart"></div><div class="legend-row" id="dt-pays-legend"></div>
+  <p class="muted" style="font-size:.84rem" id="dt-pays-txt"></p>
+
+  <div class="callout small">
+    <p style="margin-top:0"><b>Pourquoi c'est important, et pourquoi il ne faut pas en exagérer la portée.</b></p>
+    <ul>
+      <li><b>Ce que ça change</b> : un épargnant français fuit moins facilement qu'un fonds étranger, qui compare chaque jour la France à l'Italie, à l'Allemagne ou aux États-Unis. Quand près de 60 % des titres sont détenus à l'étranger et que la dette nouvelle est achetée presque entièrement par des non-résidents, la France dépend de leur confiance : chaque décision qui les inquiète se paie en taux plus élevés (voir l'encadré « La dette publique » dans l'onglet <a href="#patrimoine" data-to="enc-e">Patrimoine</a>).</li>
+      <li><b>Ce que ça ne veut pas dire</b> : les détenteurs ne sont pas des États qui dictent leurs conditions. Ce sont surtout des fonds de placement, des assureurs, des fonds de pension et des banques, plus quelques banques centrales qui placent leurs réserves de change. Une partie de ces fonds étrangers gère d'ailleurs l'épargne de Français. Et un pays qui place lui-même beaucoup à l'étranger, comme la France, est aussi créancier des autres.</li>
+      <li><b>La zone euro compte à part</b> : un tiers des détenteurs étrangers sont dans la zone euro. Pour eux, il n'y a pas de risque de change : une obligation française est presque un placement « domestique ».</li>
+      <li><b>Les limites des données</b> : les titres changent de main chaque jour, et la répartition par pays vient d'une enquête du FMI auprès des pays investisseurs. Elle porte sur tous les titres de dette émis en France (État, mais aussi banques et entreprises), car peu de pays détaillent l'émetteur ; elle ne voit pas l'épargnant final derrière un fonds domicilié au Luxembourg ou en Irlande.</li>
+    </ul>
+  </div>
+  <p class="muted" style="font-size:.78rem">Sources : Eurostat, comptes financiers, données de contrepartie (nasa_10_f_cp : titres de créance F3 émis par les administrations publiques, par secteur détenteur), 1995-2025 ; FMI, <i>Portfolio Investment Positions</i> (ex-CPIS), titres de dette émis par des résidents français détenus par chaque pays, fin 2025 (« banques centrales et organisations internationales » : enquêtes SEFER et SSIO) ; Eurostat, taux d'intérêt à long terme (irt_lt_mcby_m) ; Eurostat, comptes des administrations (gov_10a_main, gov_10dd_edpt1, gov_10a_exp). Ces graphiques sont calculés par le site.</p>
+
+  <h3 id="dt-p3" class="ag-part">3. Pourquoi l'État emprunte sur les marchés</h3>
+  <div class="callout small">
+    <p style="margin-top:0"><b>Et la planche à billets ?</b></p>
     <ul>
       <li><b>Ça n'a pas toujours été comme ça</b>. De 1945 aux années 1970, l'État se finançait surtout « en circuit fermé » : les banques, la Caisse des dépôts et les chèques postaux devaient garder une partie de leurs dépôts en bons du Trésor, et la Banque de France faisait des avances au Trésor. C'était en partie la planche à billets, avec son revers : une forte inflation (les prix ont été multipliés par environ 7 entre 1945 et 1958) et des dévaluations à répétition (voir l'onglet <a href="#simulateur">Couper la dépense ?</a>, partie sur la dévaluation).</li>
       <li><b>La « loi de 1973 » n'a pas tout changé</b> : on lit souvent qu'elle aurait interdit à l'État d'emprunter à la Banque de France. En réalité, elle encadrait ces avances sans les supprimer. Le vrai tournant vient en 1985 : l'État vend désormais ses obligations aux enchères, à des investisseurs du monde entier, pour casser l'inflation et financer des déficits devenus permanents.</li>
@@ -2569,12 +2623,18 @@
       <li><b>Mais la planche à billets est revenue, par la bande</b> : de 2015 à 2022, la Banque centrale européenne a racheté massivement des obligations d'État sur les marchés, et la Banque de France une part importante de la dette française. Les taux sont tombés près de zéro. Depuis la poussée d'inflation de 2022, ces titres ne sont plus remplacés, les taux remontent, et la charge d'intérêts repart à la hausse (graphique ci-dessus).</li>
     </ul>
   </div>
+
+  <h3 id="dt-p4" class="ag-part">4. Ce que finance l'argent public</h3>
   <h3>Les dépenses publiques par fonction, en % du PIB</h3>
   <p class="lead">Chaque couche est une fonction (classification COFOG, toutes administrations publiques consolidées). Cliquez sur une fonction de la légende pour l'isoler.</p>
   <div id="fn-chart" class="chart"></div>
   <div class="legend-row fn-legend" id="fn-legend"></div>
   <h4 style="margin-top:18px" id="fn-var-title"></h4>
   <div id="fn-var" class="chart"></div>
+
+  <div class="callout small rf-encart">
+    <p style="margin:0"><b>Pour aller plus loin.</b> Le site <a href="https://generationdette.fr/dette" target="_blank" rel="noopener">Génération Dette</a> (économistes et praticiens des politiques publiques, avec le soutien du think tank Fondapol) suit la dette en temps réel, détaille qui la détient et propose un simulateur de trajectoire jusqu'en 2045, avec ses hypothèses publiées. Cette page s'en est inspirée pour ses angles (charge d'intérêts, détenteurs, pays) ; les graphiques ci-dessus sont refaits à partir des données sources (Eurostat, FMI).</p>
+  </div>
 </section>
 
 <!-- =============================================================== PATRIMOINE -->
@@ -9154,6 +9214,7 @@ for snr_db in (10, 15, 20):
 <script src="fonctionnaires.js?v=20261118d"></script>
 <script src="couper.js?v=20261118d"></script>
 <script src="multiplicateur.js?v=20261130a"></script>
+<script src="dette.js?v=20261201b"></script>
 <script src="seuilpays.js?v=20261118d"></script>
 <script src="logement.js?v=20261118d"></script>
 <script src="env.js?v=20261118d"></script>
