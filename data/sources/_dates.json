@@ -214,6 +214,8 @@
  "data/sources/nasa_10_f_bs.json": "2026-11-20",
  "data/sources/nasa_10_nf_tr.json": "2026-11-20",
  "data/sources/nasa_revenus.json": "2026-11-20",
+ "data/sources/nucleaire/owid_deces_twh.csv": "2026-12-01",
+ "data/sources/nucleaire/production_fr.json": "2026-12-01",
  "data/sources/patrimoine_hist/ilc_scp03.json": "2026-11-20",
  "data/sources/patrimoine_hist/tour_occ_ninat.json": "2026-11-20",
  "data/sources/pays/gov_10a_exp.json": "2026-11-20",

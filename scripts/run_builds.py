@@ -15,7 +15,7 @@ SRC = os.path.join(ROOT, "data", "sources")
 BUILDS = ["build.py", "build_energie.py", "build_matieres.py", "build_territoire.py", "build_themes.py", "build_societe.py",
           "build_eco2.py", "build_empreinte.py", "build_chomage.py", "build_histoire.py", "build_argent_prive.py",
           "build_repartition.py", "build_prelevements.py", "build_travail_vie.py", "build_niveau_vie.py", "build_prosperite.py",
-          "build_exterieur.py", "build_dette.py", "build_desindustrialisation.py", "build_retraites.py", "build_competences.py", "build_couper.py",
+          "build_exterieur.py", "build_dette.py", "build_nucleaire_fr.py", "build_desindustrialisation.py", "build_retraites.py", "build_competences.py", "build_couper.py",
           "build_logement.py", "build_environnement.py", "build_agriculture.py", "build_rendements.py", "build_monnaie.py",
           "build_echanges.py", "build_limites.py", "build_sociologie.py", "build_patrimoine_hist.py", "build_innovation.py", "build_generations.py", "build_climats.py", "build_france2050.py"]
 

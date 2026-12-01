@@ -404,6 +404,10 @@ mkdir -p dette
 get dette/detention_secteurs.json "$E/nasa_10_f_cp?geo=FR&unit=MIO_EUR&sector=S13&finpos=LIAB&na_item=F3&sinceTimePeriod=1995"
 get dette/taux_10ans.json "$E/irt_lt_mcby_m?geo=FR&geo=DE&geo=IT&geo=ES&sinceTimePeriod=1995-01"
 get dette/detention_pays.json "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/PIP/+/*.A.P_F3_L_P_USD.S1.S1.FRA.A?dimensionAtObservation=TIME_PERIOD"
+# Nucléaire : production d'électricité par source en France (Eurostat) ; décès par TWh selon la source (Our World in Data)
+mkdir -p nucleaire
+get nucleaire/production_fr.json "$E/nrg_bal_peh?geo=FR&unit=GWH&nrg_bal=GEP&siec=TOTAL&siec=N900H&siec=RA000&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&sinceTimePeriod=1990"
+get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
 get pib_courant_fr.json "$E/nama_10_gdp?geo=FR&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=1975"
 get climats/contributions.json "$E/nama_10_gdp?geo=FR&unit=CON_PPCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P52_P53&na_item=P6&na_item=P7"
 get climats/volumes.json "$E/nama_10_gdp?geo=FR&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=1995"
