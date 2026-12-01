@@ -8,6 +8,17 @@ document.querySelectorAll("nav.tabs[data-group]").forEach(n => n.querySelectorAl
 const first = g => document.querySelector(`nav.tabs[data-group="${g}"] a`)?.getAttribute("href").slice(1);
 const geoCtl = $("#geo-ctl");
 
+// chargement à la demande : les scripts propres à un onglet (balises <script data-lazy="onglet1 onglet2" data-src="…">)
+// ne sont chargés qu'à la première ouverture de cet onglet, dans l'ordre de la page.
+const charges = new Set();
+function charger(id) {
+  document.querySelectorAll("script[data-lazy][data-src]").forEach(s => {
+    if (charges.has(s) || !s.dataset.lazy.split(" ").includes(id)) return;
+    charges.add(s);
+    const n = document.createElement("script"); n.src = s.dataset.src; n.async = false;
+    s.after(n);
+  });
+}
 function show(id) {
   // ancre à l'intérieur d'un article (ancien onglet fusionné, par exemple #champ) : on ouvre l'article et on y descend
   const inner = !groupOf[id] && document.getElementById(id)?.closest("section.panel[id]");
@@ -15,6 +26,8 @@ function show(id) {
   if (!groupOf[id] || !document.getElementById(id)) id = first("economie");
   const g = groupOf[id];
   sections.forEach(s => s.hidden = s.id !== id);
+  charger(id);
+  setTimeout(() => dispatchEvent(new CustomEvent("panel:show", { detail: id })), 0);
   document.querySelectorAll("nav.groups button").forEach(b => b.setAttribute("aria-pressed", b.dataset.group === g));
   document.querySelectorAll("nav.tabs[data-group]").forEach(n => n.hidden = n.dataset.group !== g);
   document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
