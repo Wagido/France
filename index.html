@@ -280,6 +280,7 @@
   <p>Trois regards sur le long terme : ce que l'État prélève et dépense par rapport au PIB, l'énergie qu'il a fallu pour produire, et les émissions de gaz à effet de serre qui l'accompagnent, y compris celles parties à l'étranger avec les importations.</p>
   <h3>Dépenses, recettes publiques et dette depuis 1995 <span class="muted" style="font-weight:400;font-size:.85rem">(pays choisi en haut)</span></h3>
   <div id="pib-histo" class="chart"></div>
+  <p class="muted" style="font-size:.84rem">Ce que coûte la dette, qui la détient et ce qu'elle change pour la souveraineté du pays : voir l'onglet <a href="#duree">Dette sur 30 ans</a>.</p>
 
   <h3>Plus riches, avec moins d'énergie : PIB et énergie par habitant depuis 1900</h3>
   <div id="en-pib" class="chart"></div><div class="legend-row" id="en-pib-legend"></div>
@@ -2244,7 +2245,7 @@
   <div class="panel-head">
     <h2>Couper la dépense fait-il baisser la dette ? <span class="geo-tag"></span></h2>
   </div>
-  <p class="lead">Quand l'État dépense 1 € de moins, l'activité ralentit d'un montant <em>m</em> (le <strong>multiplicateur</strong>). Moins d'activité, c'est moins d'impôts : la dette baisse donc de moins d'1 €, et le PIB baisse aussi. Le ratio dette/PIB peut finalement monter. Il monte si <strong>m &gt; 1 / (dette/PIB + taux de prélèvements)</strong>.</p>
+  <p class="lead">Quand l'État dépense 1 € de moins, l'activité ralentit d'un montant <em>m</em> (le <strong>multiplicateur</strong>). Moins d'activité, c'est moins d'impôts : la dette baisse donc de moins d'1 €, et le PIB baisse aussi. Le ratio dette/PIB peut finalement monter. Il monte si <strong>m &gt; 1 / (dette/PIB + taux de prélèvements)</strong>. Ce que coûte la dette et qui la détient : voir l'onglet <a href="#duree">Dette sur 30 ans</a>.</p>
   <div class="simu">
     <div class="simu-ctl">
       <label><span>Montant de la coupe <output id="o-cut"></output></span><input type="range" id="s-cut" min="5" max="150" step="5" value="40"></label>
@@ -2557,6 +2558,7 @@
   <nav class="li-toc" aria-label="Sommaire"><b>Sommaire</b><ol>
     <li><a href="#duree" data-to="dt-p1">Ce que coûte la dette : intérêts et taux d'emprunt</a></li>
     <li><a href="#duree" data-to="dt-p2">Qui détient la dette : résidents, étrangers, pays</a></li>
+    <li><a href="#duree" data-to="dt-p5">Dette et souveraineté : ce que la France peut encore décider seule</a></li>
     <li><a href="#duree" data-to="dt-p3">Pourquoi l'État emprunte sur les marchés</a></li>
     <li><a href="#duree" data-to="dt-p4">Ce que finance l'argent public</a></li>
   </ol></nav>
@@ -2612,7 +2614,24 @@
   </div>
   <p class="muted" style="font-size:.78rem">Sources : Eurostat, comptes financiers, données de contrepartie (nasa_10_f_cp : titres de créance F3 émis par les administrations publiques, par secteur détenteur), 1995-2025 ; FMI, <i>Portfolio Investment Positions</i> (ex-CPIS), titres de dette émis par des résidents français détenus par chaque pays, fin 2025 (« banques centrales et organisations internationales » : enquêtes SEFER et SSIO) ; Eurostat, taux d'intérêt à long terme (irt_lt_mcby_m) ; Eurostat, comptes des administrations (gov_10a_main, gov_10dd_edpt1, gov_10a_exp). Ces graphiques sont calculés par le site.</p>
 
-  <h3 id="dt-p3" class="ag-part">3. Pourquoi l'État emprunte sur les marchés</h3>
+  <h3 id="dt-p5" class="ag-part">3. Dette et souveraineté : ce que la France peut encore décider seule</h3>
+  <p>« Seule la maîtrise de notre endettement nous permettra de garantir notre souveraineté financière », écrivait le sénateur Albéric de Montgolfier en septembre 2025 (<a href="https://www.senat.fr/rap/r24-9021/r24-9021.html" target="_blank" rel="noopener">rapport d'information n° 902</a>). Le mot est fort. Juridiquement, la France ne perd aucun pouvoir en s'endettant : elle vote ses impôts, ses dépenses et ses lois. Mais elle perd des <b>marges de manœuvre</b>, de quatre façons.</p>
+  <ol>
+    <li><b>Devoir réemprunter chaque année.</b> L'État rembourse en permanence des emprunts arrivés à échéance et doit en émettre de nouveaux, plusieurs centaines de milliards d'euros par an, en plus du déficit. Il dépend donc, chaque semaine, de l'envie des investisseurs d'acheter ses titres. Avec près de 60 % des titres détenus à l'étranger et une dette nouvelle achetée presque entièrement par des non-résidents (partie 2), cette dépendance est d'abord extérieure.</li>
+    <li><b>Les décisions se paient en taux.</b> Les créanciers ne votent pas, mais ils peuvent vendre. Tout ce qui les inquiète se traduit par un taux plus élevé : un budget jugé laxiste, une instabilité politique, une mesure qui ferait fuir les investisseurs. L'écart avec l'Allemagne a triplé depuis la dissolution de 2024 (partie 1). Le Royaume-Uni en a fait l'expérience en septembre 2022 : un budget de baisses d'impôts non financées a fait bondir les taux, et la Première ministre a dû partir au bout de six semaines. Plusieurs agences de notation ont par ailleurs abaissé la note de la France en 2024 et 2025.</li>
+    <li><b>Les intérêts prennent la place d'autres choix.</b> Chaque milliard d'intérêts est un milliard qui ne va ni à la défense, ni à l'école, ni à la recherche. La charge dépasse déjà la dépense de défense (partie 1) et pourrait doubler d'ici le début des années 2030. Moins de marge aussi pour la prochaine crise : le « quoi qu'il en coûte » de 2020 a été possible parce que l'État empruntait alors à taux nul.</li>
+    <li><b>Le filet européen a des conditions.</b> Dans la zone euro, la France ne peut pas compter sur sa propre banque centrale. La BCE s'est dotée en 2022 d'un instrument pour racheter la dette d'un pays si ses taux montent sans raison justifiée (l'« instrument de protection de la transmission »), mais seulement pour un pays qui respecte les règles budgétaires européennes. En cas de crise, la France dépendrait donc aussi de ses partenaires.</li>
+  </ol>
+  <div class="callout small">
+    <p style="margin-top:0"><b>Ce qu'il ne faut pas exagérer.</b></p>
+    <ul>
+      <li><b>Pas d'État créancier qui dicte ses conditions</b> : les détenteurs étrangers sont surtout des fonds, des assureurs et des banques ; les banques centrales étrangères en détiennent environ un dixième, et la Chine moins de 1 % (partie 2). Le risque est celui d'un marché qui se détourne, pas d'une puissance qui fait chanter.</li>
+      <li><b>Les décisions commerciales se prennent surtout à Bruxelles</b> : droits de douane et accords commerciaux relèvent de l'Union européenne, pas de la France seule.</li>
+      <li><b>La dette n'est pas mauvaise en soi</b> : ce qui compte est ce qu'elle finance, son coût comparé à la croissance, qui la détient et dans quelle monnaie. Des pays très endettés, comme le Japon ou Singapour, gardent leur liberté parce que leur dette est détenue chez eux (voir « Quand une dette est-elle soutenable ? » dans l'onglet <a href="#patrimoine" data-to="enc-g">Patrimoine</a>).</li>
+    </ul>
+  </div>
+
+  <h3 id="dt-p3" class="ag-part">4. Pourquoi l'État emprunte sur les marchés</h3>
   <div class="callout small">
     <p style="margin-top:0"><b>Et la planche à billets ?</b></p>
     <ul>
@@ -2624,7 +2643,7 @@
     </ul>
   </div>
 
-  <h3 id="dt-p4" class="ag-part">4. Ce que finance l'argent public</h3>
+  <h3 id="dt-p4" class="ag-part">5. Ce que finance l'argent public</h3>
   <h3>Les dépenses publiques par fonction, en % du PIB</h3>
   <p class="lead">Chaque couche est une fonction (classification COFOG, toutes administrations publiques consolidées). Cliquez sur une fonction de la légende pour l'isoler.</p>
   <div id="fn-chart" class="chart"></div>
@@ -9181,12 +9200,12 @@ for snr_db in (10, 15, 20):
 <script src="prelevements.js?v=20261118d"></script>
 <script src="travailvie.js?v=20261118d"></script>
 <script src="niveauvie.js?v=20261118d"></script>
-<script src="prosperite.js?v=20261118d"></script>
-<script src="exterieur.js?v=20261127m"></script>
+<script src="prosperite.js?v=20261201x"></script>
+<script src="exterieur.js?v=20261201x"></script>
 <script src="desindus.js?v=20261118d"></script>
 <script src="retraites.js?v=20261118d"></script>
 <script src="energiecout.js?v=20261118d"></script>
-<script src="energieformation.js?v=20261118d"></script>
+<script src="energieformation.js?v=20261201x"></script>
 <script src="brouillons.js?v=20261118o"></script>
 <script src="decilesankey.js?v=20261119b"></script>
 <script src="immigration2.js?v=20261119a"></script>
