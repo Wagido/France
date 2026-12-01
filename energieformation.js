@@ -25,7 +25,12 @@ function stack(el, rows, postes, cols, opts = {}) {
 document.addEventListener("click", e => {
   const a = e.target.closest?.("a[data-to]"); if (!a) return;
   const t = document.getElementById(a.dataset.to); if (!t) return;
-  e.preventDefault(); e.stopPropagation(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+  e.preventDefault(); e.stopPropagation();
+  const panel = t.closest("section.panel"), cur = location.hash.slice(1);
+  if (panel && panel.id && panel.id !== cur && (panel.hidden || !panel.offsetParent)) {
+    location.hash = "#" + panel.id;
+    setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+  } else t.scrollIntoView({ behavior: "smooth", block: "start" });
 }, true);
 async function init() {
   if (!window.TH || !$("#ff-capex")) { setTimeout(init, 100); return; }
