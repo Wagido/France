@@ -210,8 +210,13 @@ const MODES = {
     "Cabernet sauvignon": "#1e3a8a", "Merlot": "#7c2d12", "Malbec, tannat, cépages du Sud-Ouest": "#4d7c0f", "Syrah": "#4c1d95", "Grenache et cépages méditerranéens": "#dc2626",
     "Nielluccio, sciaccarellu": "#0891b2", "Clairette, muscat": "#fde047" } },
   geologie: { l: "Géologie dominante", k: s => GEOL[s.geo][0], c: Object.fromEntries(Object.values({}).concat()) },
-  climat: { l: "Climat", k: s => CL[s.climat][0], c: {} }
+  climat: { l: "Climat", k: s => CL[s.climat][0], c: {} },
+  temperature: { l: "Température avril-oct. (fond)", k: () => "Vignes délimitées", c: { "Vignes délimitées": "#1a1a1f" } }
 };
+// classes de température moyenne d'avril à octobre (Jones), pour le fond de carte
+const GST = [[-99, 13, "Moins de 13 °C : trop froid", "#cbd5e1"], [13, 15, "13-15 °C : frais", "#93c5fd"], [15, 17, "15-17 °C : intermédiaire", "#86efac"],
+  [17, 19, "17-19 °C : chaud", "#fcd34d"], [19, 21, "19-21 °C : très chaud", "#fdba74"], [21, 99, "Plus de 21 °C : trop chaud", "#f87171"]];
+const gstCl = v => GST.find(([a, b]) => v >= a && v < b);
 const GEOL = { craie: ["Craie", "#e7e2b5"], calcaire: ["Calcaires (et marnes)", "#3b82f6"], marne: ["Marnes et argiles", "#a78bfa"], granite: ["Granite, roches cristallines", "#f472b6"],
   schiste: ["Schistes, gneiss", "#475569"], graves: ["Graves (galets et graviers)", "#f59e0b"], galets: ["Galets roulés, sables", "#b45309"], argile: ["Argilo-calcaires, argiles", "#65a30d"],
   tuffeau: ["Tuffeau, argiles à silex", "#facc15"], mosaique: ["Mosaïque (granit, grès, calcaires)", "#fb923c"] };
@@ -236,12 +241,12 @@ const NEZ = { "champagne": "Pomme, agrumes, brioche, pain grillé ; bulles fines
 const VILLES = [["Paris", 2.35, 48.86], ["Reims", 4.03, 49.26], ["Strasbourg", 7.75, 48.58], ["Colmar", 7.36, 48.08], ["Dijon", 5.04, 47.32], ["Beaune", 4.84, 47.02], ["Mâcon", 4.83, 46.31],
   ["Lyon", 4.84, 45.76], ["Valence", 4.89, 44.93], ["Avignon", 4.81, 43.95], ["Montpellier", 3.88, 43.61], ["Perpignan", 2.9, 42.7], ["Marseille", 5.37, 43.3], ["Bordeaux", -0.58, 44.84],
   ["Toulouse", 1.44, 43.6], ["Nantes", -1.55, 47.22], ["Angers", -0.55, 47.47], ["Tours", 0.69, 47.39], ["Chambéry", 5.92, 45.57], ["Ajaccio", 8.74, 41.93], ["Bastia", 9.45, 42.7]];
-let GEO = null, VC = null, mapMode = "region", mapSel = null, mapZoom = null, mapK = 1;
+let VCL = null, GEO = null, VC = null, mapMode = "region", mapSel = null, mapZoom = null, mapK = 1;
 const opt = { app: true, fleuves: true, villes: true };
 const fha = v => f0(v) + " ha";
 async function carte() {
   const el = $("#vn-map"); if (!el) return;
-  if (!GEO || !VC) { try { [GEO, VC] = await Promise.all(["data/departements.geo.json", "data/vin_carte.json"].map(u => fetch(u).then(r => r.json()))); } catch (e) { el.innerHTML = `<p class="muted">Carte indisponible.</p>`; return; } }
+  if (!GEO || !VC || !VCL) { try { [GEO, VC, VCL] = await Promise.all(["data/departements.geo.json", "data/vin_carte.json", "data/vin_climat.json"].map(u => fetch(u).then(r => r.json()))); } catch (e) { el.innerHTML = `<p class="muted">Carte indisponible.</p>`; return; } }
   if (!VC._ok) { // sens des anneaux : d3 attend l'extérieur dans le sens horaire ; un polygone inversé couvrirait toute la sphère
     VC.zones.forEach(z => { z.geometry.coordinates.forEach(poly => { if (d3.geoArea({ type: "Polygon", coordinates: poly }) > 2 * Math.PI) poly.forEach(r => r.reverse()); }); });
     VC._ok = true;
@@ -253,6 +258,17 @@ async function carte() {
   const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`).style("touch-action", "none").style("cursor", "grab");
   const g = svg.append("g");
   g.append("g").selectAll("path").data(fr.features).join("path").attr("d", path).attr("fill", css("--soft")).attr("stroke", css("--line")).attr("stroke-width", .6).attr("vector-effect", "non-scaling-stroke");
+  if (mapMode === "temperature") {
+    const cid = "vn-clip-fr";
+    svg.append("defs").append("clipPath").attr("id", cid).append("path").attr("d", path({ type: "FeatureCollection", features: fr.features }));
+    const gt = g.append("g").attr("clip-path", `url(#${cid})`);
+    VCL.mailles.forEach(([lo, la, z, gst, pl, ray]) => {
+      const a = VCL.dx / 2, b = VCL.dy / 2, ring = [[lo - a, la - b], [lo + a, la - b], [lo + a, la + b], [lo - a, la + b], [lo - a, la - b]].map(p => proj(p));
+      gt.append("path").attr("d", d3.line()(ring)).attr("fill", gstCl(gst)[3]).attr("stroke", gstCl(gst)[3]).attr("stroke-width", .5)
+        .on("pointermove", e => tip(`<b>${f1(gst)} °C</b> en moyenne d'avril à octobre<br>${gstCl(gst)[2]}<br>Pluie d'avril à octobre : ${pl == null ? "–" : f0(pl) + " mm"}<br>Rayonnement : ${f1(ray)} MJ/m²/jour<br><span style="opacity:.75">Maille d'environ 50 km, altitude moyenne ${f0(z)} m</span>`, e))
+        .on("pointerleave", untip);
+    });
+  }
   if (opt.fleuves) {
     const gf = g.append("g").attr("fill", "none").attr("stroke", "#60a5fa").attr("stroke-opacity", .8).attr("stroke-width", 1.1).attr("vector-effect", "non-scaling-stroke");
     VC.fleuves.forEach(f => f.l.forEach(l => gf.append("path").attr("d", d3.line()(l.map(p => proj(p)))).attr("vector-effect", "non-scaling-stroke")));
@@ -261,7 +277,7 @@ async function carte() {
   const gz = g.append("g");
   VC.zones.forEach(z => {
     const id = z.properties.id, on = mapSel === id;
-    gz.append("path").attr("d", path(z)).attr("fill", col(id)).attr("fill-opacity", mapSel && !on ? .35 : .9)
+    gz.append("path").attr("d", path(z)).attr("fill", col(id)).attr("fill-opacity", mapMode === "temperature" ? .8 : mapSel && !on ? .35 : .9)
       .attr("stroke", on ? css("--ink") : col(id)).attr("stroke-width", on ? 1.6 : 1.2).attr("data-on", on ? 1 : null).attr("vector-effect", "non-scaling-stroke").style("cursor", "pointer")
       .on("pointermove", e => { const a = proche(e, id); tip(`<b>${S[id].nom}</b>${a ? `<br>${a.n} (${fha(a.ha)})` : ""}<br><span style="opacity:.75">${MODES[mapMode].l} : ${M.k(S[id], id)}</span>`, e); })
       .on("pointerleave", untip).on("click", () => { mapSel = on ? null : id; untip(); carte(); });
@@ -313,7 +329,17 @@ async function carte() {
     VC.appellations.forEach(a => { if (a.sz !== id) return; const [x, y] = proj([a.x, a.y]), d = (x - px) ** 2 + (y - py) ** 2; if (d < bd) { bd = d; best = a; } });
     return best;
   }
-  controles(); fiche();
+  controles(); fiche(); tableauIci();
+}
+const VILLES_CMP = [["Brest", -4.49, 48.39, "non"], ["Caen", -0.37, 49.18, "non"], ["Rouen", 1.1, 49.44, "non"], ["Rennes", -1.68, 48.11, "non"], ["Paris", 2.35, 48.86, "disparu"],
+  ["Limoges", 1.26, 45.83, "non"], ["Reims (Champagne)", 4.03, 49.25, "oui"], ["Dijon (Bourgogne)", 5.04, 47.32, "oui"], ["Colmar (Alsace)", 7.36, 48.08, "oui"], ["Nantes (Muscadet)", -1.55, 47.22, "oui"],
+  ["Clermont-Ferrand (Côtes d'Auvergne)", 3.08, 45.78, "oui"], ["Bordeaux", -0.58, 44.84, "oui"], ["Montpellier (Languedoc)", 3.88, 43.61, "oui"]];
+function tableauIci() {
+  const el = $("#vn-ici-tab"); if (!el || !VCL) return;
+  const pres = ([, x, y]) => VCL.mailles.reduce((b, m) => (m[0] - x) ** 2 + (m[1] - y) ** 2 < (b[0] - x) ** 2 + (b[1] - y) ** 2 ? m : b);
+  const V = { oui: ["vignoble d'appellation", "#15803d"], non: ["pas de vignoble d'appellation", "#b91c1c"], disparu: ["vignoble disparu, IGP depuis 2020", "#b45309"] };
+  el.innerHTML = `<div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Ville (maille la plus proche)</th><th>Vigne aujourd'hui</th><th>Température avril-oct.</th><th>Pluie avril-oct.</th><th>Rayonnement</th></tr></thead><tbody>${VILLES_CMP.map(v => { const m = pres(v), c = gstCl(m[3]);
+    return `<tr><td><b>${v[0]}</b></td><td><span style="color:${V[v[3]][1]};font-weight:600">${V[v[3]][0]}</span></td><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c[3]};margin-right:6px"></span>${f1(m[3])} °C</td><td>${m[4] == null ? "–" : f0(m[4]) + " mm"}</td><td>${f1(m[5])} MJ/m²/j</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 function controles() {
   const C = $("#vn-map-ctl"); if (!C) return;
@@ -330,7 +356,7 @@ function controles() {
   });
   const L = $("#vn-map-legend"); if (!L) return;
   const M = MODES[mapMode], present = new Set(Object.keys(VC.sousRegions).map(id => M.k(VC.sousRegions[id], id)));
-  L.innerHTML = Object.entries(M.c).filter(([l]) => present.has(l)).map(([l, c]) => `<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};border:0;opacity:1"></i>${l}</span>`).join("")
+  L.innerHTML = (mapMode === "temperature" ? GST.map(([, , l, c]) => `<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};border:0;opacity:1"></i>${l}</span>`).join("") : "") + Object.entries(M.c).filter(([l]) => present.has(l)).map(([l, c]) => `<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};border:0;opacity:1"></i>${l}</span>`).join("")
     + (opt.fleuves ? `<span><i style="border-top:2px solid #60a5fa;width:16px;opacity:1"></i>Fleuves</span>` : "");
 }
 function fiche() {
