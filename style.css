@@ -673,3 +673,6 @@ body.sr-open { overflow: hidden; }
 .mo-boe .b span { line-height: 1.15; }
 .mo-boe .b.ch { outline: 2.5px solid var(--ink); opacity: 1; }
 .mo-boe i { font-size: .75rem; color: var(--muted); text-align: center; }
+/* Monnaie : sous-parties issues des anciens encadrés */
+h4.mo-h4 { margin: 20px 0 6px; font-size: 1.02rem; color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 700; }
+p.mo-suite { margin: 22px 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent, #2563eb); background: color-mix(in srgb, var(--accent, #2563eb) 6%, transparent); border-radius: 0 8px 8px 0; font-size: .95rem; }
