@@ -182,7 +182,7 @@ function futur() {
     row(`Part du revenu réclamée à long terme par le capital (rendement de ${f2(k)} %)`, isFinite(alpha) ? n0(alpha) + " %" + (alpha > 100 ? " : impossible" : "") : "sans limite : impossible", isFinite(alpha) && alpha <= 32 ? "var(--pos)" : "var(--neg)") + `</div>` +
     `<p class="in-verdict">${g >= 2 ? "Une croissance solide : le système actuel tient sans difficulté, si ce découplage entre énergie et production se réalise vraiment, ce qui n'a jamais été observé à ce rythme."
       : g >= 1 ? "Une croissance modeste mais réelle : le système actuel tient, à condition que l'efficacité progresse vraiment à ce rythme."
-      : g > 0 ? "Une croissance très faible : les dettes demandent un effort, et le rendement exigé du capital devient trop élevé. Il faudra qu'il baisse (partie 8, levier ①) ou que sa part grandisse (inégalités)."
+      : g > 0 ? "Une croissance très faible : les dettes demandent un effort, et le rendement exigé du capital devient trop élevé. Il faudra qu'il baisse (partie 9, levier ①) ou que sa part grandisse (inégalités)."
       : effort <= 0.05 ? "<span style=\"color:var(--neg)\">La production baisse</span>, mais l'inflation fait fondre la dette publique : ce sont les épargnants qui paient, par une perte de pouvoir d'achat de leur épargne. C'est la voie ② de la partie 7, subie plutôt que choisie, et le rendement du capital ne peut pas être tenu."
       : "<span style=\"color:var(--neg)\">La production baisse</span> : avec les règles actuelles, dettes et rendement du capital ne peuvent plus être honorés. Sans les leviers de la partie 8, ils s'ajusteront par l'inflation, les défauts ou les krachs."}</p>`;
 }
