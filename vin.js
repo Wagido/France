@@ -487,6 +487,63 @@ function styles() {
   const N = $("#vn-styles-notes"); if (N) N.innerHTML = NOTES.map(([, k, t]) => `<li><b style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1a1a1f;color:#fff;font-size:.72rem;margin-right:6px">${k}</b>${t}</li>`).join("");
 }
 
+/* ---------------------------------------------------------------- 4. alcool minimum des appellations, du nord au sud */
+// [appellation, latitude (centre de l'aire INAO), degré naturel minimum (%), couleur de référence, classe de climat, texte]
+const ALC = [["Champagne", 48.80, 9, "eff", "frais", "vin de base, 143 g/L de sucre"], ["Alsace (riesling)", 48.11, 10.5, "bl", "frais", "168 g/L"], ["Chablis", 47.80, 10, "bl", "frais", "161 g/L"],
+  ["Sancerre", 47.36, 10.5, "bl", "frais", "blanc 170 g/L"], ["Muscadet Sèvre et Maine", 47.22, 10, "bl", "frais", ""], ["Chinon", 47.16, 10.5, "rg", "inter", "rouge 180 g/L"],
+  ["Mercurey", 46.83, 10.5, "rg", "inter", "rouge 180 g/L"], ["Beaujolais", 45.96, 10, "rg", "inter", "rouge 171 g/L"], ["Côte-Rôtie", 45.49, 10.5, "rg", "chaud", "171 g/L"],
+  ["Pauillac", 45.21, 11, "rg", "inter", "180 à 189 g/L"], ["Côtes du Rhône (nord)", 44.90, 10.5, "rg", "chaud", ""], ["Côtes du Rhône (sud)", 44.14, 11, "rg", "tchaud", ""],
+  ["Gigondas", 44.14, 12.5, "rg", "tchaud", "rouge, 202 à 210 g/L"], ["Madiran", 43.49, 11.5, "rg", "chaud", "tannat 198 g/L"], ["Bandol", 43.15, 12, "rg", "chaud", "rouge 207 g/L"]];
+function alcool() {
+  const el = $("#vn-alcool"); if (!el) return;
+  const w = Math.min(W(el), 860), narrow = w < 560, h = 420, m = { t: 16, r: narrow ? 12 : 230, b: 40, l: 54 };
+  const x = d3.scaleLinear([8.5, 13], [m.l, w - m.r]), y = d3.scaleLinear([43, 49.1], [h - m.b, m.t]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`);
+  svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(9)).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", h - m.b);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 5 : 9).tickFormat(v => f1(v).replace(",0", "") + " %"));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(v => v + "° N")).call(g => g.select(".domain").remove());
+  svg.append("text").attr("x", (m.l + w - m.r) / 2).attr("y", h - 6).attr("text-anchor", "middle").attr("font-size", 12).style("fill", css("--muted")).text("degré naturel minimum imposé par l'appellation");
+  // tendance : régression linéaire simple degré ~ latitude
+  const n = ALC.length, mx = d3.mean(ALC, d => d[1]), my = d3.mean(ALC, d => d[2]);
+  const pente = d3.sum(ALC, d => (d[1] - mx) * (d[2] - my)) / d3.sum(ALC, d => (d[1] - mx) ** 2), b0 = my - pente * mx;
+  svg.append("line").attr("x1", x(b0 + pente * 49)).attr("y1", y(49)).attr("x2", x(b0 + pente * 43.1)).attr("y2", y(43.1)).attr("stroke", css("--muted")).attr("stroke-dasharray", "5 4").attr("stroke-width", 1.5);
+  svg.append("text").attr("x", x(b0 + pente * 48.7) + 10).attr("y", y(48.7)).attr("font-size", 11.5).style("fill", css("--muted"))
+    .text(`tendance : +${f1(-pente)} point par degré de latitude vers le sud`);
+  ALC.forEach(([nom, lat, v, ty, cl, txt]) => {
+    const px = x(v), py = y(lat);
+    const g = svg.append("g").on("pointermove", e => tip(`<b>${nom}</b><br>${f1(v)} % minimum${txt ? `<br>${txt} de sucre minimum` : ""}<br>${CL[cl][0]}`, e)).on("pointerleave", untip);
+    g.append("circle").attr("cx", px).attr("cy", py).attr("r", 7).attr("fill", CL[cl][1]).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    if (ty !== "rg") g.append("circle").attr("cx", px).attr("cy", py).attr("r", 2.6).attr("fill", "#fff");
+    const o = { "Muscadet Sèvre et Maine": [-11, 0, "end"], "Sancerre": [11, -8], "Chinon": [11, 5], "Côtes du Rhône (sud)": [-11, 0, "end"], "Chablis": [-11, 0, "end"], "Beaujolais": [-11, 0, "end"] }[nom] || [11, 0];
+    if (!narrow) g.append("text").attr("x", px + o[0]).attr("y", py + o[1]).attr("text-anchor", o[2] || "start").attr("dy", ".35em").attr("font-size", 11.5).attr("paint-order", "stroke").attr("stroke", css("--bg") || "#fff").attr("stroke-width", 3).text(nom);
+  });
+  el.replaceChildren(svg.node());
+  const L = $("#vn-alcool-legend"); if (L) L.innerHTML = Object.values(CL).map(([l, c]) => `<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${c};border:0;opacity:1"></i>${l.replace(/ \(.*/, "")}</span>`).join("")
+    + `<span>point blanc au centre : vin blanc ou effervescent ; sinon rouge</span>` + (narrow ? `<span>Survolez un point pour son nom.</span>` : "");
+}
+
+/* ---------------------------------------------------------------- 5. la bière, étape par étape */
+function biereFlux() {
+  const el = $("#vn-biere-flux"); if (!el) return;
+  const E = [["Trempe", "on mouille l'orge", "#65a30d"], ["Germination", "4-5 jours : le grain fabrique ses enzymes", "#65a30d"], ["Touraillage", "on sèche : c'est le malt", "#a16207"],
+    ["Empâtage", "malt + eau chaude : l'amidon devient sucre", "#ca8a04"], ["Ébullition", "avec le houblon : amertume, arômes", "#15803d"], ["Fermentation", "la levure : sucre → alcool + CO₂", "#2563eb"], ["Garde", "quelques semaines", "#475569"]];
+  const w = W(el), narrow = w < 640;
+  if (narrow) { el.innerHTML = `<ol style="margin:6px 0 10px;padding-left:1.3em">${E.map(([a, b, c]) => `<li><b style="color:${c}">${a}</b> : ${b}</li>`).join("")}</ol>`; return; }
+  const h = 150, x = d3.scalePoint(d3.range(E.length), [60, w - 60]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`);
+  svg.append("text").attr("x", (x(0) + x(2)) / 2).attr("y", 18).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 700).style("fill", "#a16207").text("MALTAGE (malterie)");
+  svg.append("text").attr("x", (x(3) + x(6)) / 2).attr("y", 18).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 700).style("fill", "#2563eb").text("BRASSAGE (brasserie)");
+  svg.append("line").attr("x1", (x(2) + x(3)) / 2).attr("x2", (x(2) + x(3)) / 2).attr("y1", 6).attr("y2", h - 6).attr("stroke", css("--line")).attr("stroke-dasharray", "4 4");
+  svg.append("path").attr("d", d3.line()(E.map((_, i) => [x(i), 60]))).attr("stroke", css("--line")).attr("stroke-width", 3).attr("fill", "none");
+  E.forEach(([a, b, c], i) => {
+    svg.append("circle").attr("cx", x(i)).attr("cy", 60).attr("r", 9).attr("fill", c);
+    svg.append("text").attr("x", x(i)).attr("y", 90).attr("text-anchor", "middle").attr("font-size", 12.5).attr("font-weight", 700).text(a);
+    const mots = b.split(" "), mid = Math.ceil(mots.length / 2);
+    [mots.slice(0, mid).join(" "), mots.slice(mid).join(" ")].forEach((l, k) => svg.append("text").attr("x", x(i)).attr("y", 107 + k * 14).attr("text-anchor", "middle").attr("font-size", 10.5).style("fill", css("--muted")).text(l));
+  });
+  el.replaceChildren(svg.node());
+}
+
 /* ---------------------------------------------------------------- 13. vinification */
 function flux() {
   const el = $("#vn-flux"); if (!el) return;
@@ -523,7 +580,7 @@ function flux() {
 /* ---------------------------------------------------------------- dessin */
 function draw() {
   if (!$("#vn-jones") || !window.d3 || !window.TH) return;
-  [baie, cycle, jones, maturation, frise, matrice, styles, flux].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+  [baie, cycle, jones, alcool, maturation, frise, matrice, styles, flux, biereFlux].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
   carte();
 }
 function init() {
