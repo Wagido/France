@@ -134,7 +134,23 @@ taux_bce = {}
 with open(os.path.join(SRC, "monnaie", "ecb_taux.csv"), encoding="utf-8") as fh:
     for r in csv.DictReader(fh):
         if r["OBS_VALUE"]:
-            taux_bce.setdefault("depot" if "DFR" in r["KEY"] else "refi", []).append([r["TIME_PERIOD"], float(r["OBS_VALUE"])])
+            nom = "depot" if ".DFR." in r["KEY"] else "pret_marginal" if ".MLFR." in r["KEY"] else "refi"
+            taux_bce.setdefault(nom, []).append([r["TIME_PERIOD"], float(r["OBS_VALUE"])])   # refi : taux fixe (1999-2000, depuis 2008) ou taux minimal des enchères (2000-2008)
+for k in taux_bce: taux_bce[k].sort()
+# taux de marché, moyennes mensuelles : Euribor 3 mois ; taux au jour le jour entre banques (EONIA jusqu'en 09/2019, puis €STR)
+marche = {"euribor3m": [], "jour": []}
+jour = {}
+with open(os.path.join(SRC, "monnaie", "taux_marche_ze.csv"), encoding="utf-8") as fh:
+    for r in csv.DictReader(fh):
+        if not r["OBS_VALUE"]: continue
+        if "EURIBOR3MD_" in r["KEY"]: marche["euribor3m"].append([r["TIME_PERIOD"], round(float(r["OBS_VALUE"]), 3)])
+        elif r["TIME_PERIOD"] < "2019-10": jour[r["TIME_PERIOD"]] = [float(r["OBS_VALUE"])]
+with open(os.path.join(SRC, "monnaie", "estr.csv"), encoding="utf-8") as fh:
+    for r in csv.DictReader(fh):
+        if r["OBS_VALUE"]: jour.setdefault(r["TIME_PERIOD"][:7], []).append(float(r["OBS_VALUE"]))
+marche["jour"] = [[m, round(sum(v) / len(v), 3)] for m, v in sorted(jour.items())]
+marche["euribor3m"].sort()
+taux_bce["marche"] = marche
 
 # où va la monnaie ? (JST, France) : monnaie au sens large, production en volume, prix à la consommation, prix des logements
 wb4 = openpyxl.load_workbook(os.path.join(SRC, "histoire", "jst_macrohistory.xlsx"), read_only=True, data_only=True)

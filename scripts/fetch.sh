@@ -78,7 +78,7 @@ get agri/cult_pays.json "$E/apro_cpsh1?strucpro=MAR_THS_HA&sinceTimePeriod=2022&
 mkdir -p monnaie
 get monnaie/ecb_agregats.csv "https://data-api.ecb.europa.eu/service/data/BSI/M.U2.Y.V.M10+M20+M30+L10.X.1.U2.2300.Z01.E?format=csvdata&detail=dataonly"
 get monnaie/ecb_target2.csv "https://data-api.ecb.europa.eu/service/data/TGB/M.DE+FR+IT+ES+NL+GR.N.A094T.U2.EUR.E?format=csvdata&detail=dataonly"
-get monnaie/ecb_taux.csv "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR+MRR_FR.LEV?format=csvdata&detail=dataonly"
+get monnaie/ecb_taux.csv "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR+MRR_FR+MRR_MBR+MLFR.LEV?format=csvdata&detail=dataonly"
 get monnaie/pib_zone_euro.json "$E/nama_10_gdp?geo=EA20&unit=CP_MEUR&na_item=B1GQ"
 # Limites à la croissance : séries mondiales (Banque mondiale, Our World in Data, lignes « World » seulement)
 mkdir -p limites
@@ -412,6 +412,9 @@ get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates
 B="https://data-api.ecb.europa.eu/service/data"
 get monnaie/credits_menages_fr.csv "$B/BSI/M.FR.N.A.A22+A21+A23.A.1.U2.2250.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
 get monnaie/credits_autres_fr.csv "$B/BSI/M.FR.N.A.A20.A.1.U2.2240+2100.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/credits_entreprises_duree_fr.csv "$B/BSI/M.FR.N.A.A20.A+F+I+J.1.U2.2240.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/taux_marche_ze.csv "$B/FM/M.U2.EUR.RT+4F.MM.EURIBOR3MD_+EONIA.HSTA?format=csvdata&detail=dataonly&startPeriod=1999-01"
+get monnaie/estr.csv "$B/EST/B.EU000A2X2A25.WT?format=csvdata&detail=dataonly"
 get monnaie/credits_nouveaux_menages_fr.csv "$B/MIR/M.FR.B.A2C+A2B+A2D.A.B.A.2250.EUR.N?format=csvdata&detail=dataonly&startPeriod=2003-01"
 get monnaie/credits_nouveaux_entreprises_fr.csv "$B/MIR/M.FR.B.A2A.A.B.0+1+2+3.2240.EUR.N?format=csvdata&detail=dataonly&startPeriod=2003-01"
 get monnaie/banques_fr.csv "$B/BSI/M.FR.N.A.T00+L60.A+X.1.Z5.0000.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"

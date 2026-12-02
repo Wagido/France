@@ -58,5 +58,9 @@ nh = somme_an([N["MIR.M.FR.B.A2C.A.B.A.2250.EUR.N"]]); nc = somme_an([N["MIR.M.F
 ne = somme_an([NE[f"MIR.M.FR.B.A2A.A.B.{i}.2240.EUR.N"] for i in range(4)])
 nouveaux = [{"annee": y, "mois": ne[y][1], "habitat": round(nh[y][0] / 1000), "conso": round(nc[y][0] / 1000), "autres_menages": round(no.get(y, (0, 0))[0] / 1000), "entreprises": round(ne[y][0] / 1000)}
             for y in sorted(ne) if y >= 2010 and y in nh and y in nc]
-json.dump({"nouveaux": nouveaux, "credits": credits, "credits_mois": dernier_mois, "banques": banques, "base": base}, open(os.path.join(R, "data", "monnaie_credit.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+# crédits aux entreprises selon leur durée initiale (encours, fin d'année) : moins d'un an (F), 1 à 5 ans (I), plus de 5 ans (J)
+DU = lire("credits_entreprises_duree_fr.csv"); kd = lambda m: fin_annee(DU[f"BSI.M.FR.N.A.A20.{m}.1.U2.2240.Z01.E"])
+d1, d5, d9 = kd("F"), kd("I"), kd("J")
+duree_ent = [{"annee": y, "moins_1an": round(d1[y] / 1000), "de_1_a_5ans": round(d5[y] / 1000), "plus_5ans": round(d9[y] / 1000)} for y in sorted(d1) if y in d5 and y in d9]
+json.dump({"nouveaux": nouveaux, "duree_entreprises": duree_ent, "credits": credits, "credits_mois": dernier_mois, "banques": banques, "base": base}, open(os.path.join(R, "data", "monnaie_credit.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print("nouveaux", nouveaux[-2:]); print("monnaie_credit.json :", credits[-1], dernier_mois, "| banques FR", banques["FR"][-1], "ZE", banques["ZE"][-1], "| base", base[-1], base[0])
