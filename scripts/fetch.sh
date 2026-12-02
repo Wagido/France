@@ -418,6 +418,11 @@ get monnaie/banques_fr.csv "$B/BSI/M.FR.N.A.T00+L60.A+X.1.Z5.0000.Z01.E?format=c
 get monnaie/banques_ze.csv "$B/BSI/M.U2.N.A.T00+L60.A+X.1.Z5.0000.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
 get monnaie/reserves_ze.csv "$B/ILM/W.U2.C.L020100+L020200.U2.EUR?format=csvdata&detail=dataonly"
 get monnaie/billets_ze.csv "$B/ILM/W.U2.C.L010000.Z5.EUR?format=csvdata&detail=dataonly"
+# Tableau de bord de l'économie : actions de la zone euro, taux de change (BCE), or (FMI)
+mkdir -p marches
+get marches/eurostoxx.csv "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.DS.EI.DJEURST.HSTA?format=csvdata&detail=dataonly&startPeriod=1999-01"
+get marches/eurusd.csv "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A?format=csvdata&detail=dataonly&startPeriod=1999-01"
+get marches/or_usd.json "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.PGOLD.USD.M?dimensionAtObservation=TIME_PERIOD&startPeriod=1999-01"
 get pib_courant_fr.json "$E/nama_10_gdp?geo=FR&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=1975"
 get climats/contributions.json "$E/nama_10_gdp?geo=FR&unit=CON_PPCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P52_P53&na_item=P6&na_item=P7"
 get climats/volumes.json "$E/nama_10_gdp?geo=FR&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=1995"
