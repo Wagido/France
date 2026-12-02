@@ -665,3 +665,11 @@ body.sr-open { overflow: hidden; }
 .sr-flash { animation: srflash 2.2s ease-out; }
 @keyframes srflash { 0%, 40% { background: #fde68a; } 100% { background: transparent; } }
 #sr-btn { margin-left: auto; margin-right: 6px; }
+/* bilans façon Banque d'Angleterre (Monnaie 2.2) */
+.mo-boe { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; align-items: end; }
+.mo-boe > div { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 30px; }
+.mo-boe small { order: -1; font-size: .7rem; color: var(--muted); text-align: center; margin-top: 2px; }
+.mo-boe .b { color: #fff; border-radius: 4px; padding: 2px 5px; font-size: .68rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; overflow: hidden; opacity: .88; }
+.mo-boe .b span { line-height: 1.15; }
+.mo-boe .b.ch { outline: 2.5px solid var(--ink); opacity: 1; }
+.mo-boe i { font-size: .75rem; color: var(--muted); text-align: center; }
