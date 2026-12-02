@@ -408,6 +408,16 @@ get dette/detention_pays.json "https://api.imf.org/external/sdmx/3.0/data/datafl
 mkdir -p nucleaire
 get nucleaire/production_fr.json "$E/nrg_bal_peh?geo=FR&unit=GWH&nrg_bal=GEP&siec=TOTAL&siec=N900H&siec=RA000&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&sinceTimePeriod=1990"
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
+# Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
+B="https://data-api.ecb.europa.eu/service/data"
+get monnaie/credits_menages_fr.csv "$B/BSI/M.FR.N.A.A22+A21+A23.A.1.U2.2250.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/credits_autres_fr.csv "$B/BSI/M.FR.N.A.A20.A.1.U2.2240+2100.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/credits_nouveaux_menages_fr.csv "$B/MIR/M.FR.B.A2C+A2B+A2D.A.B.A.2250.EUR.N?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/credits_nouveaux_entreprises_fr.csv "$B/MIR/M.FR.B.A2A.A.B.0+1+2+3.2240.EUR.N?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/banques_fr.csv "$B/BSI/M.FR.N.A.T00+L60.A+X.1.Z5.0000.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/banques_ze.csv "$B/BSI/M.U2.N.A.T00+L60.A+X.1.Z5.0000.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
+get monnaie/reserves_ze.csv "$B/ILM/W.U2.C.L020100+L020200.U2.EUR?format=csvdata&detail=dataonly"
+get monnaie/billets_ze.csv "$B/ILM/W.U2.C.L010000.Z5.EUR?format=csvdata&detail=dataonly"
 get pib_courant_fr.json "$E/nama_10_gdp?geo=FR&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=1975"
 get climats/contributions.json "$E/nama_10_gdp?geo=FR&unit=CON_PPCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P52_P53&na_item=P6&na_item=P7"
 get climats/volumes.json "$E/nama_10_gdp?geo=FR&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=1995"

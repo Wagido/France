@@ -224,7 +224,12 @@ function stepper() {
   const S = ST[stI], P = ST[stI - 1], k = v => (v * 1000).toLocaleString("fr-FR") + " €";
   const col = rows => rows.map(([l, v, ch]) => `<div class="${ch ? "ch" : ""}"><span>${l}</span><b>${k(v)}</b></div>`).join("") || `<div class="vide">rien</div>`;
   const tot = rows => rows.reduce((a, r) => a + r[1], 0);
-  const box = (id, nom) => { const [ac, pa] = S.b[id]; return `<div class="mo-bil-c"><h4>${nom}</h4><div class="mo-bil-g"><div><small>Actif : ce qu'il possède</small>${col(ac)}</div><div><small>Passif : ce qu'il doit, et ce qui est à lui</small>${col(id === "v" && ac.length ? [...pa, ["Ce qui est à vous (patrimoine net)", tot(ac) - tot(pa)]] : pa)}</div></div></div>`; };
+  // vue « Banque d'Angleterre » : chaque bilan en deux colonnes de blocs, hauteur proportionnelle aux montants
+  const allTot = Object.keys(S.b).map(id => Math.max(tot(S.b[id][0]), tot(S.b[id][1]))), MX = Math.max(...allTot, 1);
+  const coul = l => /Dépôt|dépôt|Votre dépôt|Dépôts/.test(l) ? "#16a34a" : /Réserves/.test(l) ? "#7c3aed" : /Prêt|Dette envers/.test(l) ? "#2563eb" : /Fonds propres|patrimoine/.test(l) ? "#f59e0b" : /Emprunt|Prêt à la banque/.test(l) ? "#dc2626" : /Maison/.test(l) ? "#0d9488" : "#94a3b8";
+  const blocs = rows => rows.filter(r => r[1] > 0).map(([l, v, ch]) => { const h = Math.max(16, 150 * v / MX); return `<div class="b${ch ? " ch" : ""}" style="height:${h}px;background:${coul(l)}" title="${l} : ${k(v)}">${h >= 30 ? `<span>${l}</span>` : ""}<b>${(v).toLocaleString("fr-FR")}</b></div>`; }).join("");
+  const boe = (ac, pa) => `<div class="mo-boe"><div><small>Actif</small>${blocs(ac) || '<i>rien</i>'}</div><div><small>Passif</small>${blocs(pa) || '<i>rien</i>'}</div></div>`;
+  const box = (id, nom) => { const [ac, pa] = S.b[id]; return `<div class="mo-bil-c"><h4>${nom}</h4><div class="mo-bil-g"><div><small>Actif : ce qu'il possède</small>${col(ac)}</div><div><small>Passif : ce qu'il doit, et ce qui est à lui</small>${col(id === "v" && ac.length ? [...pa, ["Ce qui est à vous (patrimoine net)", tot(ac) - tot(pa)]] : pa)}</div></div>${boe(ac, id === "v" && ac.length ? [...pa, ["Ce qui est à vous (patrimoine net)", tot(ac) - tot(pa)]] : pa)}</div>`; };
   $("#mo-st-txt").innerHTML = S.t;
   $("#mo-st-bil").innerHTML = box("v", "Vous") + box("a", "Votre banque (A)") + box("b", "La banque du vendeur (B)") + box("c", "La banque centrale");
   const d = P ? S.m - P.m : 0;
