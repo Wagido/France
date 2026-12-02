@@ -962,16 +962,32 @@
   <p><b>Les réserves « fractionnaires »</b>, comme chez les orfèvres (1.1) : une banque ne garde en réserves qu'une petite fraction des dépôts de ses clients (le minimum obligatoire est de 1 % dans la zone euro, 0 % aux États-Unis depuis 2020). Et elle ne prête jamais ses réserves à un client : les réserves ne sortent pas du circuit des banques. Elle crée un dépôt, puis s'assure d'avoir assez de réserves pour les virements et les retraits. <b>La banque prête d'abord, et cherche les réserves ensuite.</b></p>
   <p><b>Des réserves rares, puis abondantes</b> : jusqu'en 2014, les banques avaient juste assez de réserves et en empruntaient chaque semaine à la BCE. De 2015 à 2022, la BCE a racheté massivement des obligations (l'« assouplissement quantitatif ») : quand la Banque de France rachète une obligation à un assureur, elle crédite le compte de la banque de cet assureur. Les réserves ont ainsi dépassé 4 000 milliards d'euros dans la zone euro en 2022, bien au-delà des 1 % obligatoires. Depuis, la BCE ne rachète plus et les laisse décroître. Ce changement compte pour comprendre lequel de ses deux taux pilote le crédit.</p>
 
-  <h4 class="mo-h4" id="mo-corridor">Les deux taux de la BCE, et comment ils pilotent tout le crédit</h4>
-  <p><b>Le taux de dépôt</b> (aujourd'hui <span class="mo-tx-dep"></span>) : ce que la BCE paie aux banques sur les réserves qu'elles laissent chez elle au-delà du minimum obligatoire.</p>
-  <p><b>Le taux de refinancement</b> (aujourd'hui <span class="mo-tx-refi"></span>) : ce que la BCE fait payer aux banques à qui elle <b>prête</b> des réserves pour une semaine, contre des garanties (obligations, créances). Un troisième taux, un peu plus haut, sert aux dépannages d'un jour au lendemain.</p>
-  <p><b>Le corridor</b> : les taux entre banques restent entre ces deux bornes, car aucune banque ne prête à une autre moins cher que ce que la BCE lui paierait sans risque, ni n'emprunte plus cher que ce que la BCE lui ferait payer. Quand les réserves étaient rares, les banques empruntaient et le taux de refinancement donnait le ton. Depuis qu'elles en ont en abondance, elles n'empruntent presque plus : c'est le <b>taux de dépôt</b> qui sert de plancher, et la BCE a resserré l'écart entre les deux taux à 0,15 point en 2024.</p>
+  <h4 class="mo-h4" id="mo-corridor">Les trois taux de la BCE, et tous les taux dont parlent les médias</h4>
+  <p>Les journaux parlent du « taux directeur », du « refi », de l'Euribor, de l'€STR, du taux de l'OAT, du taux d'usure… Ce ne sont pas des noms différents pour une même chose. Il y a deux familles : <b>les taux que fixe la BCE</b> (les trois « taux directeurs »), qui sont les prix auxquels elle rémunère ou prête des réserves aux banques ; et <b>les taux de marché</b>, auxquels les banques se prêtent entre elles ou l'État emprunte, qui découlent des premiers. S'y ajoutent deux taux fixés par l'administration, le livret A et le taux d'usure.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t" id="mo-taux-tab">
+    <thead><tr><th>Le nom entendu</th><th>Qui le fixe</th><th>Ce que c'est</th><th>Aujourd'hui</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4"><b>① Les trois taux directeurs : la BCE face aux banques</b></td></tr>
+      <tr><td><b>Taux de dépôt</b> (« facilité de dépôt »)</td><td>La BCE</td><td>Ce que la BCE <b>paie</b> aux banques, chaque nuit, sur les réserves qu'elles laissent chez elle. C'est le plancher du système et, depuis 2015, le taux qui donne le ton : quand on lit « la BCE baisse ses taux », c'est d'abord de lui qu'il s'agit.</td><td><span class="mo-tx-dep"></span></td></tr>
+      <tr><td><b>Taux de refinancement</b>, le « refi » (taux des « opérations principales de refinancement »)</td><td>La BCE</td><td>Ce que la BCE <b>fait payer</b> aux banques à qui elle prête des réserves pour une semaine, contre des garanties (obligations, créances). Avant 2008, c'était « le » taux directeur dont parlaient les journaux.</td><td><span class="mo-tx-refi"></span></td></tr>
+      <tr><td><b>Taux de prêt marginal</b> (« facilité de prêt marginal »)</td><td>La BCE</td><td>Le dépannage d'urgence : une banque à court de réserves en fin de journée peut toujours en emprunter jusqu'au lendemain, mais plus cher. C'est le plafond du système.</td><td><span class="mo-tx-mlf"></span></td></tr>
+      <tr><td colspan="4"><b>② Les taux du marché entre banques : les banques entre elles</b></td></tr>
+      <tr><td><b>€STR</b> (« ester », <i>euro short-term rate</i>), qui a remplacé l'<b>EONIA</b> en 2019</td><td>Personne : il est <b>mesuré</b> chaque jour par la BCE, à partir des emprunts réels des banques</td><td>Le prix de l'argent prêté pour une nuit, sans garantie. Il colle au taux de dépôt, puisqu'aucune banque ne prête moins cher que ce que la BCE lui paierait. Il sert de référence à de nombreux contrats, et entre pour moitié dans la formule du livret A.</td><td><span class="mo-tx-estr"></span></td></tr>
+      <tr><td><b>Euribor</b> (1, 3, 6 ou 12 mois)</td><td>Calculé chaque jour par un organisme des banques européennes (l'EMMI), à partir de leurs prêts</td><td>Le prix de l'argent prêté entre banques pour plusieurs mois, sans garantie. Il intègre ce que les banques attendent des prochaines décisions de la BCE. C'est l'indice des <b>crédits à taux variable</b> : la plupart des prêts aux entreprises, et les crédits immobiliers en Espagne ou en Italie (en France, ils sont surtout à taux fixe).</td><td><span class="mo-tx-eur"></span>, à 3 mois</td></tr>
+      <tr><td><b>Repo</b> ou « pension livrée »</td><td>Le marché</td><td>Un prêt de quelques jours <b>garanti</b> par des obligations que l'emprunteur met en gage. C'est le plus gros marché par les montants ; son taux est proche de l'€STR.</td><td>proche de l'€STR</td></tr>
+      <tr><td colspan="4"><b>③ Les taux qui en découlent pour l'État, les ménages et les entreprises</b></td></tr>
+      <tr><td><b>Taux de l'OAT à 10 ans</b></td><td>Le marché, lors des enchères de l'Agence France Trésor</td><td>Le taux auquel l'État emprunte pour dix ans : les taux de la BCE attendus sur dix ans, plus une prime (4.1). C'est la base des crédits immobiliers à taux fixe.</td><td>voir 4.1</td></tr>
+      <tr><td><b>Taux du livret A</b></td><td>Le gouvernement, sur proposition de la Banque de France</td><td>Calculé deux fois par an par une formule qui fait la moyenne de l'inflation et de l'€STR, avec un plancher de 0,5 %.</td><td>—</td></tr>
+      <tr><td><b>Taux d'usure</b></td><td>La Banque de France</td><td>Le taux maximal légal de chaque catégorie de crédit, calculé à partir des taux réellement pratiqués par les banques. Au-delà, un prêt est interdit.</td><td>—</td></tr>
+    </tbody></table></div>
+  <p><b>Ne pas confondre le refi et les taux entre banques</b> : le refi est le prix d'un prêt <b>de la BCE à une banque</b> ; l'€STR et l'Euribor sont les prix des prêts <b>d'une banque à une autre</b>. Les seconds suivent les premiers, parce qu'une banque peut toujours déposer ses réserves à la BCE ou y emprunter.</p>
+  <p><b>Le corridor</b> : les taux entre banques restent entre le taux de dépôt (en bas) et le taux de prêt marginal (en haut), car aucune banque ne prête à une autre moins cher que ce que la BCE lui paierait sans risque, ni n'emprunte plus cher que ce que la BCE lui ferait payer. Le refi est au milieu. Quand les réserves étaient rares, les banques en empruntaient chaque semaine et le taux entre banques suivait le refi. Depuis qu'elles en ont en abondance, elles n'empruntent presque plus : l'€STR colle au <b>taux de dépôt</b>, qui sert de plancher, et la BCE a resserré l'écart entre le dépôt et le refi à 0,15 point en 2024. Le graphique plus bas montre ce basculement.</p>
   <p><b>Pourquoi ce taux pèse encore quand les banques ont des réserves en trop</b> : on pourrait croire qu'une banque qui n'a pas besoin d'emprunter ne ressent plus le taux de la BCE. C'est l'inverse : une banque qui a 1 million de réserves gagne le taux de dépôt sans aucun risque. Si elle prête ce million à un client, il part vers d'autres banques dès qu'il est dépensé : elle renonce à ce revenu sûr. Elle ne prêtera donc pas moins cher que le taux de dépôt, plus le risque et ses frais. Une banque qui manque de réserves, elle, doit les emprunter au taux de la BCE ou attirer de l'épargne qu'elle doit rémunérer à peu près à ce taux. Et la concurrence empêche chacune de prêter beaucoup plus cher que ses voisines. Dans les deux cas, le taux de la BCE est le <b>coût de base de l'argent</b> pour toutes les banques.</p>
   <p><b>Freiner ou accélérer le crédit</b> : la banque centrale agit donc sur le <b>prix</b> de la monnaie, pas sur sa quantité. Quand elle monte son taux, prêter devient moins intéressant que garder ses réserves, et tous les taux suivent : entre banques, sur l'épargne, sur les crédits. Les ménages et les entreprises empruntent moins, moins de monnaie est créée, la demande et l'inflation ralentissent. La preuve : en 2022-2023, malgré plus de 4 000 milliards de réserves en trop, la hausse du taux de dépôt de −0,5 % à 4 % a fait passer les crédits immobiliers d'environ 1 % à plus de 4 %, et la production de crédits s'est effondrée.</p>
   <p><b>L'Eurosystème, ce n'est pas seulement la BCE</b> : c'est la BCE à Francfort plus les banques centrales nationales des pays de la zone euro, dont la Banque de France. La BCE décide (son conseil réunit les gouverneurs nationaux et six membres du directoire) ; ce sont les banques centrales nationales qui tiennent les comptes des banques de leur pays, leur prêtent et rachètent les titres.</p>
 
-  <h3>Le taux directeur de la BCE depuis 1999 (taux de la facilité de dépôt)</h3>
-  <div id="mo-tbce" class="chart"></div>
+  <h3>Les taux de la BCE et les taux entre banques depuis 1999</h3>
+  <div id="mo-tbce" class="chart"></div><div class="legend-row" id="mo-tbce-legend"></div>
   <div class="callout small" id="mo-tbce-txt"></div>
 
   <p>Reste à savoir sur quoi la banque centrale règle son taux. Son mandat est la stabilité des prix, définie dans la zone euro comme 2 % d'inflation par an. Pourquoi ce chiffre ?</p>
@@ -1048,6 +1064,48 @@
   </div>
   <div id="mo-k-out" class="callout small"></div>
 
+  <h4 class="mo-h4" id="mo-bnp">Un exemple réel : le bilan de BNP Paribas</h4>
+  <p>Tout ce qui précède se retrouve dans les comptes d'une vraie banque. Voici le bilan du groupe BNP Paribas, la première banque de la zone euro, au 31 décembre 2025, en milliards d'euros. À gauche ce qu'elle possède, à droite ce qu'elle doit et ce qui appartient à ses actionnaires ; les deux colonnes font le même total.</p>
+  <div class="grid2">
+    <div class="table-scroll"><table class="cmp-t ro-t">
+      <thead><tr><th>Ce qu'elle possède (actif)</th><th>Md€</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prêts aux clients</b> (ménages, entreprises, collectivités)</td><td><b>897</b></td></tr>
+        <tr><td><b>Réserves et billets</b> à la banque centrale</td><td><b>211</b></td></tr>
+        <tr><td>Titres : obligations d'États et d'entreprises, actions</td><td>552</td></tr>
+        <tr><td>Prêts aux autres banques et aux marchés, contre garantie (pensions)</td><td>281</td></tr>
+        <tr><td>Produits dérivés (contrats sur les taux, les devises, les actions)</td><td>295</td></tr>
+        <tr><td>Placements de ses filiales d'assurance</td><td>305</td></tr>
+        <tr><td>Autres (immeubles, impôts, comptes de régularisation…)</td><td>251</td></tr>
+        <tr><td><b>Total</b></td><td><b>2 793</b></td></tr>
+      </tbody></table></div>
+    <div class="table-scroll"><table class="cmp-t ro-t">
+      <thead><tr><th>Ce qu'elle doit (passif) et ses fonds propres</th><th>Md€</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dépôts des clients</b> (comptes courants, livrets, comptes à terme)</td><td><b>1 076</b></td></tr>
+        <tr><td>Obligations émises par la banque (y compris dette subordonnée)</td><td>338</td></tr>
+        <tr><td>Emprunts aux autres banques et aux marchés, contre garantie (pensions)</td><td>428</td></tr>
+        <tr><td><b>Emprunts à la banque centrale</b></td><td><b>4</b></td></tr>
+        <tr><td>Produits dérivés</td><td>281</td></tr>
+        <tr><td>Engagements envers les assurés</td><td>283</td></tr>
+        <tr><td>Autres</td><td>251</td></tr>
+        <tr><td><b>Fonds propres</b> (dont 126 aux actionnaires de BNP Paribas)</td><td><b>132</b></td></tr>
+        <tr><td><b>Total</b></td><td><b>2 793</b></td></tr>
+      </tbody></table></div>
+  </div>
+  <p><b>Ce que ces chiffres montrent</b>, dans l'ordre de cette partie :</p>
+  <ol style="margin:2px 0 6px 18px;padding:0">
+    <li><b>Les prêts aux clients ne sont qu'un tiers du bilan</b> (897 milliards). Une grande banque possède aussi des titres, des prêts aux marchés, une compagnie d'assurance. Le crédit aux clients reste toutefois ce qui crée la monnaie de leurs comptes (2.2).</li>
+    <li><b>Les dépôts (1 076 milliards) dépassent les prêts</b>. Cela ne veut pas dire que la banque prête l'argent de ses déposants : une partie de ces dépôts a été créée par ses propres prêts, une autre arrive par les paiements que ses clients reçoivent de clients d'autres banques. Ce qui compte pour elle, c'est que les dépôts restent : s'ils partaient, elle devrait trouver des réserves pour payer.</li>
+    <li><b>Elle a 211 milliards de réserves et de billets à la banque centrale</b>, soit environ 20 % de ses dépôts, vingt fois le minimum obligatoire de 1 %. C'est l'abondance de réserves décrite en 2.3.</li>
+    <li><b>Elle n'emprunte presque rien à la banque centrale</b> : 4 milliards sur un bilan de 2 793. Le taux de refinancement ne la touche donc pas directement. Ce qui fixe son coût de l'argent, c'est le taux de dépôt qu'elle touche sur ses réserves, et ce qu'elle paie à ses déposants et aux acheteurs de ses obligations, qui suivent les taux de la BCE (2.3).</li>
+    <li><b>Ses fonds propres (132 milliards) ne sont que 4,7 % du bilan</b>, et n'ont aucun rapport avec ses réserves (211 milliards). Mais rapportés aux prêts pondérés selon leur risque, ils donnent un ratio « CET1 » de 12,6 %, au-dessus des 10,5 % exigés d'elle par la BCE : c'est le frein ① de cette partie.</li>
+    <li><b>Elle tient la règle de liquidité</b> (frein ②) : 379 milliards d'actifs faciles à vendre, de quoi couvrir 134 % des sorties d'argent prévues sur trente jours de crise.</li>
+    <li><b>Ce que la banque gagne</b> : 51 milliards de revenus en 2025, intérêts et commissions moins le coût de ses ressources, et 12 milliards de bénéfice net, dont environ 60 % distribués aux actionnaires ; le reste grossit ses fonds propres, donc sa capacité à prêter.</li>
+  </ol>
+  <p class="muted" style="font-size:.82rem"><b>Ce que les comptes ne disent pas</b> : le montant total des crédits que la banque accorde chaque année. Les banques publient leurs encours (ce qui reste à rembourser), pas leurs crédits nouveaux. Pour l'ensemble des banques françaises, la BCE publie en revanche les crédits accordés chaque année : ils sont dans le graphique « À quoi sert le crédit ? » plus bas (2.6). Source : BNP Paribas, communiqué de résultats du 4e trimestre et de l'année 2025 (bilan consolidé au 31 décembre 2025, ratios de solvabilité et de liquidité) <a href="https://invest.bnpparibas/en/document/4q25-pr" target="_blank" rel="noopener">[BNP Paribas]</a>. Les lignes « titres », « dérivés », « pensions », « assurance » et « autres » regroupent plusieurs postes du bilan publié.</p>
+
+
   <h4 class="mo-h4" id="mo-profits">Une banque qui gagne de l'argent sur les marchés peut-elle prêter plus ?</h4>
   <p><b>En partie</b> : les bénéfices qu'elle ne distribue pas grossissent ses fonds propres, donc sa capacité à prêter (frein ①). Mais les activités de marché consomment elles-mêmes des fonds propres, et il faut toujours des emprunteurs solvables (frein ③). Une banque riche ne prête pas plus si personne ne veut emprunter.</p>
   <p><b>Le vrai danger est l'inverse</b> : que des pertes sur les marchés détruisent les fonds propres qui garantissent les dépôts et le crédit. C'est ce qui s'est passé en 2008, quand des banques ont perdu sur des produits liés aux crédits immobiliers américains et ont dû réduire brutalement leurs prêts à l'économie.</p>
@@ -1088,6 +1146,7 @@
   <div class="seg" id="mo-cr-mode" role="radiogroup" aria-label="Affichage" style="margin-bottom:6px"><button type="button" data-m="nouv" aria-pressed="true">Crédits accordés chaque année</button><button type="button" data-m="enc" aria-pressed="false">Encours (ce qui reste à rembourser)</button></div>
   <div id="mo-cr" class="chart"></div><div class="legend-row" id="mo-cr-legend"></div>
   <div class="callout small" id="mo-cr-txt"></div>
+  <div id="mo-cr-duree"></div>
 
   <h3>Où va la monnaie ? Monnaie, production, prix et logements depuis 1950</h3>
   <div id="mo-part" class="chart"></div><div class="legend-row" id="mo-part-legend"></div>

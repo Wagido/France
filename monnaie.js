@@ -252,29 +252,45 @@ function bale() {
     <ul><li><b>C'est un choix politique</b> : on considère que l'État ne peut pas faire défaut. La Grèce a pourtant restructuré sa dette en 2012, et les banques grecques, qui en détenaient beaucoup, ont dû être sauvées par l'État… grec. Ce lien entre les banques et leur État, qui se soutiennent mutuellement, est ce qu'on appelle la « boucle fatale » entre États et banques.</li></ul>`;
 }
 
-/* taux de dépôt de la BCE (en marches d'escalier) */
+/* les taux de la BCE (en marches d'escalier) et les taux de marché entre banques (moyennes mensuelles) */
 function tauxBce() {
-  const el = $("#mo-tbce"), T = M.taux_bce && M.taux_bce.depot; if (!el || !T || !el.clientWidth) return;
-  const { showTip, hideTip, css } = window.TH, P = d3.timeParse("%Y-%m-%d");
-  const D = T.map(([d, v]) => ({ d: P(d), v })).filter((x, i, a) => i === 0 || x.v !== a[i - 1].v); const now = new Date(); D.push({ d: now, v: D.at(-1).v });
-  const w = Math.max(320, el.clientWidth), h = 250, m = { t: 14, r: 14, b: 26, l: 40 };
-  const x = d3.scaleTime([D[0].d, now], [m.l, w - m.r]), y = d3.scaleLinear([-1, d3.max(D, d => d.v) + .5], [h - m.b, m.t]);
+  const el = $("#mo-tbce"), TB = M.taux_bce, T = TB && TB.depot; if (!el || !T || !el.clientWidth) return;
+  const { showTip, hideTip, css, legend } = window.TH, P = d3.timeParse("%Y-%m-%d"), PM = d3.timeParse("%Y-%m"), now = new Date();
+  const marches = arr => { const D = (arr || []).map(([d, v]) => ({ d: P(d), v })).filter((x, i, a) => i === 0 || x.v !== a[i - 1].v); if (D.length) D.push({ d: now, v: D.at(-1).v }); return D; };
+  const mois = arr => (arr || []).map(([d, v]) => ({ d: PM(d), v })).filter(x => x.d >= P("1999-01-01"));
+  const S = [
+    { k: "pret_marginal", l: "Prêt marginal (BCE, dépannage d'un jour)", c: "#dc2626", D: marches(TB.pret_marginal), step: 1, dash: "5 3" },
+    { k: "refi", l: "Refinancement, le « refi » (BCE, prêts d'une semaine)", c: "#f97316", D: marches(TB.refi), step: 1 },
+    { k: "depot", l: "Dépôt (BCE, réserves laissées par les banques)", c: "#2563eb", D: marches(T), step: 1, w: 2.4 },
+    { k: "euribor", l: "Euribor 3 mois (entre banques, sans garantie)", c: "#7c3aed", D: mois(TB.marche?.euribor3m) },
+    { k: "jour", l: "€STR (entre banques, au jour le jour ; EONIA avant 2019)", c: "#16a34a", D: mois(TB.marche?.jour) }
+  ].filter(x => x.D.length);
+  const D = S.find(x => x.k === "depot").D;
+  const w = Math.max(320, el.clientWidth), h = 290, m = { t: 14, r: 14, b: 26, l: 40 };
+  const all = S.flatMap(x => x.D.map(d => d.v));
+  const x = d3.scaleTime([P("1999-01-01"), now], [m.l, w - m.r]), y = d3.scaleLinear([Math.min(-1, d3.min(all) - .2), d3.max(all) + .3], [h - m.b, m.t]);
   const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`);
-  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(6)).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
   svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", css("--muted"));
-  svg.append("path").attr("fill", "none").attr("stroke", "#2563eb").attr("stroke-width", 2).attr("d", d3.line().curve(d3.curveStepAfter).x(d => x(d.d)).y(d => y(d.v))(D));
+  for (const s of S) svg.append("path").attr("fill", "none").attr("stroke", s.c).attr("stroke-width", s.w || (s.step ? 1.8 : 1.3)).attr("stroke-dasharray", s.dash || null).attr("opacity", s.step ? 1 : .9)
+    .attr("d", d3.line().curve(s.step ? d3.curveStepAfter : d3.curveMonotoneX).x(d => x(d.d)).y(d => y(d.v))(s.D));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(w < 560 ? 5 : 10));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => v + " %")).call(s => s.select(".domain").remove());
-  const bis = d3.bisector(d => d.d).right, F = d3.timeFormat("%d/%m/%Y");
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(v => v + " %")).call(s => s.select(".domain").remove());
+  const bis = d3.bisector(d => d.d).right, F = d3.timeFormat("%d/%m/%Y"), FM = d3.timeFormat("%m/%Y");
+  const val = (s, t) => { const i = bis(s.D, t) - 1; return i < 0 ? null : s.D[i].v; };
   svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent")
-    .on("pointermove", ev => { const d = D[Math.max(0, bis(D, x.invert(d3.pointer(ev)[0])) - 1)]; showTip(`Depuis le <b>${F(d.d)}</b> : ${f2(d.v)} %`, ev); }).on("pointerleave", hideTip);
+    .on("pointermove", ev => { const t = x.invert(d3.pointer(ev)[0]); showTip(`<b>${FM(t)}</b><br>` + S.map(s => { const v = val(s, t); return v == null ? "" : `<span style="color:${s.c}">■</span> ${s.l.split(" (")[0]} : ${f2(v)} %`; }).filter(Boolean).join("<br>"), ev); }).on("pointerleave", hideTip);
   el.replaceChildren(svg.node());
+  if (legend && $("#mo-tbce-legend")) legend("#mo-tbce-legend", S.map(s => [s.l, s.c]));
   const L = D.at(-2), neg = D.filter(d => d.v < 0), n0d = neg[0], n1d = D.find(d => d.d > n0d.d && d.v >= 0), mx = D.filter(d => d.d.getFullYear() >= 2022).reduce((a, d) => d.v > a.v ? d : a);
+  const ref = S.find(s => s.k === "refi"), pm = S.find(s => s.k === "pret_marginal"), eu = S.find(s => s.k === "euribor"), jo = S.find(s => s.k === "jour");
+  const dern = s => s && s.D.length ? s.D.at(s.step ? -2 : -1) : null, de = dern(eu), dj = dern(jo);
   $("#mo-tbce-txt").innerHTML = `<ul>
-    <li><b>Aujourd'hui : ${f2(L.v)} %</b>, depuis le ${F(L.d)}. C'est ce que rapporte aux banques l'argent laissé à la BCE, et le plancher de tous les taux de la zone euro.</li>
-    <li><b>De ${n0d.d.getFullYear()} à ${n1d.d.getFullYear()}, le taux a été négatif</b> (jusqu'à −0,50 %) : les banques payaient pour garder des réserves, afin de les pousser à prêter et de relancer une inflation trop faible.</li>
-    <li><b>En 2022-2023, la BCE l'a remonté jusqu'à ${f2(mx.v)} %</b> pour combattre l'inflation qui avait suivi le Covid et la guerre en Ukraine, la hausse la plus rapide de son histoire. Les crédits immobiliers sont passés d'environ 1 % à plus de 4 %, et la production de crédit s'est effondrée : c'est le frein monétaire en action.</li>
-  </ul>`;
+    <li><b>Aujourd'hui</b> : dépôt ${f2(L.v)} % (depuis le ${F(L.d)}), refinancement ${f2(dern(ref).v)} %, prêt marginal ${f2(dern(pm).v)} %${dj ? ` ; sur le marché, €STR ${f2(dj.v)} % et Euribor 3 mois ${f2(de.v)} % en moyenne en ${FM(dj.d)}` : ""}. Depuis 2015, le taux au jour le jour entre banques colle au taux de dépôt, quelques centièmes au-dessous ou au-dessus : c'est le signe que les banques ont des réserves en abondance, et que le taux de dépôt donne le ton.</li>
+    <li><b>Avant 2008, c'était l'inverse</b> : les réserves étaient rares, les banques en empruntaient chaque semaine, et le taux au jour le jour suivait le taux de refinancement, au milieu du corridor.</li>
+    <li><b>De ${n0d.d.getFullYear()} à ${n1d.d.getFullYear()}, le taux de dépôt a été négatif</b> (jusqu'à −0,50 %) : les banques payaient pour garder des réserves, afin de les pousser à prêter et de relancer une inflation trop faible.</li>
+    <li><b>En 2022-2023, la BCE l'a remonté jusqu'à ${f2(mx.v)} %</b> pour combattre l'inflation qui avait suivi le Covid et la guerre en Ukraine, la hausse la plus rapide de son histoire. L'Euribor 3 mois a suivi, et même devancé, chaque hausse : les banques anticipent les décisions de la BCE.</li>
+  </ul><p class="muted" style="font-size:.8rem;margin:4px 0 0">Source : BCE, taux directeurs (dates de changement), Euribor 3 mois, EONIA et €STR (moyennes mensuelles des taux quotidiens).</p>`;
 }
 
 /* soldes TARGET entre banques centrales */
