@@ -103,6 +103,7 @@
     </nav>
     <nav class="tabs" data-group="croissance" aria-label="Croissance" hidden>
       <a href="#monnaie">Monnaie et croissance</a>
+      <a href="#tdb-eco">Tableau de bord de l'économie</a>
       <a href="#limites">Limites physiques à la croissance</a>
       <a href="#climat-physique">Énergie et climat : la physique</a>
       <a href="#france2050">La France en 2050</a>
@@ -2154,6 +2155,48 @@
   </div>
   <p class="muted" style="font-size:.8rem">Sources : Eurostat (projections de population EUROPOP2023 ; naissances, décès et migrations ; solde migratoire par département, taux annuel moyen 2016-2022, migrations internes et internationales ensemble ; bilans énergétiques) ; Berkeley Earth (températures de la France) ; ministère de la Transition écologique, <a href="https://www.ecologie.gouv.fr/dossiers/france-sadapte/rechauffement-trajectoire-reference" target="_blank" rel="noopener">trajectoire de réchauffement de référence (TRACC)</a> et dossier de presse de janvier 2026 ; RTE, Futurs énergétiques 2050 ; Shift Project, Plan de transformation de l'économie française (2022) et Plan robuste (2026) ; COR, rapports annuels ; J. Pisani-Ferry et S. Mahfouz, Les incidences économiques de l'action pour le climat (2023) ; F. Brennetot, carte du solde migratoire des bassins de vie 2016-2022 (2026, données INSEE). Les contours des départements ne comprennent pas l'outre-mer.</p>
 </section>
+<section id="tdb-eco" class="panel">
+  <div class="panel-head">
+    <h2>Tableau de bord de l'économie : où en est-on ? <span class="geo-fixed">France et zone euro</span></h2>
+  </div>
+  <p class="lead">Une page pour voir d'un coup d'œil l'état de l'économie : les grands flux d'argent entre ménages, entreprises, État, banques et étranger ; la monnaie et le crédit ; la position dans les cycles ; et les grands placements (actions, or, obligations). Toutes les données viennent des comptes nationaux (Eurostat), de la BCE et du FMI, et se mettent à jour chaque mois. Pour comprendre les mécanismes, voir l'article <a href="#monnaie">Monnaie et croissance</a>.</p>
+  <div class="kpis" id="tdb-kpis"></div>
+  <nav class="li-toc" aria-label="Sommaire"><b>Sommaire</b><ol>
+    <li><a href="#tdb-eco" data-to="tdb-p1">Qui paie qui ? Les grands flux d'argent d'une année</a></li>
+    <li><a href="#tdb-eco" data-to="tdb-p2">La monnaie et le crédit</a></li>
+    <li><a href="#tdb-eco" data-to="tdb-p3">Où en est-on dans les cycles ?</a></li>
+    <li><a href="#tdb-eco" data-to="tdb-p4">Les grands placements : actions, or, obligations</a></li>
+  </ol></nav>
+
+  <h3 id="tdb-p1" class="ag-part">1. Qui paie qui ? Les grands flux d'argent d'une année</h3>
+  <p>À gauche, ceux qui paient ; à droite, ceux qui reçoivent. L'épaisseur de chaque flux est proportionnelle au montant, en milliards d'euros. Survolez un flux pour le détail.</p>
+  <div id="tdb-sankey" class="chart"></div>
+  <div class="callout small" id="tdb-sankey-txt"></div>
+
+  <h3 id="tdb-p2" class="ag-part">2. La monnaie et le crédit</h3>
+  <div class="grid2">
+    <div><h4>Croissance annuelle de la monnaie et du crédit (zone euro et France)</h4><div id="tdb-mon" class="chart"></div><div class="legend-row" id="tdb-mon-legend"></div></div>
+    <div><h4>Crédits nouveaux accordés par les banques françaises, en milliards d'euros</h4><div id="tdb-cred" class="chart"></div><div class="legend-row" id="tdb-cred-legend"></div></div>
+  </div>
+  <div class="callout small" id="tdb-mon-txt"></div>
+
+  <h3 id="tdb-p3" class="ag-part">3. Où en est-on dans les cycles ?</h3>
+  <div class="grid2">
+    <div><h4>Le chemin des derniers trimestres dans la grille de Gave</h4><div id="tdb-gave" class="chart"></div></div>
+    <div class="callout small" id="tdb-cycle-txt" style="margin-top:0"></div>
+  </div>
+
+  <h3 id="tdb-p4" class="ag-part">4. Les grands placements : actions, or, obligations</h3>
+  <div class="seg" id="tdb-per" role="radiogroup" aria-label="Période" style="margin-bottom:6px"><button type="button" data-p="5" aria-pressed="false">5 ans</button><button type="button" data-p="10" aria-pressed="true">10 ans</button><button type="button" data-p="99" aria-pressed="false">Depuis 1999</button></div>
+  <div class="grid2">
+    <div><h4>Actions de la zone euro (indice Euro Stoxx) et or en euros, base 100 au début de la période</h4><div id="tdb-actifs" class="chart"></div><div class="legend-row" id="tdb-actifs-legend"></div></div>
+    <div><h4>Taux d'intérêt : BCE, État français et État allemand à 10 ans</h4><div id="tdb-taux" class="chart"></div><div class="legend-row" id="tdb-taux-legend"></div></div>
+  </div>
+  <div class="table-scroll" id="tdb-perf"></div>
+  <div class="callout small" id="tdb-marches-txt"></div>
+  <p class="muted" style="font-size:.78rem">Sources : Eurostat, comptes nationaux par secteur (nasa_10_nf_tr, gov_10a_main, nama_10_gdp) ; BCE, statistiques monétaires, crédits nouveaux, indice Euro Stoxx, taux de change et taux directeurs ; FMI, cours de l'or (Primary Commodity Prices) ; Eurostat, taux des obligations d'État à 10 ans. Cette page décrit la situation ; elle ne constitue pas un conseil de placement.</p>
+</section>
+
 <section id="limites" class="panel">
   <div class="panel-head">
     <h2>Les limites physiques à la croissance : le modèle de 1972, les ressources, l'électrification <span class="geo-fixed">Monde</span></h2>
@@ -9426,6 +9469,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="agriculture" data-src="rendements.js?v=20261118d"></script>
 <script data-lazy="logement monnaie" data-src="monnaie.js?v=20261202a"></script>
 <script data-lazy="monnaie" data-src="monnaiecredit.js?v=20261202b"></script>
+<script data-lazy="tdb-eco" data-src="tdb.js?v=20261202b"></script>
 <script data-lazy="monnaie" data-src="monnaie2.js?v=20261119c"></script>
 <script data-lazy="agriculture climat france2050 limites monnaie" data-src="limites.js?v=20261118d"></script>
 <script data-lazy="electorat territoire" data-src="sociologie.js?v=20261118d"></script>
