@@ -9298,7 +9298,7 @@ for snr_db in (10, 15, 20):
   <ul class="mo-ul cr-toc">
     <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie1"><b>I. D'où vient le goût</b></a><ul><li><a href="#vin" data-vin="vn-modele">1. Le modèle : cinq variables d'entrée</a></li><li><a href="#vin" data-vin="vn-baie">2. La baie, une petite usine</a></li><li><a href="#vin" data-vin="vn-temp">3. Latitude et température</a></li><li><a href="#vin" data-vin="vn-physique">4. Nord vif, sud rond : la physique</a></li><li><a href="#vin" data-vin="vn-vinif">5. Vinifier : rouge, blanc, rosé, effervescent</a></li></ul></li>
     <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie2"><b>II. Histoire du vin et des grands crus</b></a><ul><li><a href="#vin" data-vin="vn-origines">6. Des Gaulois aux moines</a></li><li><a href="#vin" data-vin="vn-ducs">7. Les ducs de Bourgogne et le pinot noir</a></li><li><a href="#vin" data-vin="vn-xix">8. Le XIXᵉ siècle : classements et phylloxéra</a></li><li><a href="#vin" data-vin="vn-crus">9. Que veut dire « grand cru » ?</a></li></ul></li>
-    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie3"><b>III. La France : l'appellation encode le lieu</b></a><ul><li><a href="#vin" data-vin="vn-carte">10. La carte des vignobles</a></li><li><a href="#vin" data-vin="vn-matrice">11. La carte en tableau</a></li><li><a href="#vin" data-vin="vn-styles">12. Du lieu au goût : la carte des styles</a></li><li><a href="#vin" data-vin="vn-aoc">13. Zoom sur un point : pourquoi un Mercurey est du pinot noir</a></li><li><a href="#vin" data-vin="vn-etiquette">14. Lire une étiquette, le millésime</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie3"><b>III. La France : l'appellation encode le lieu</b></a><ul><li><a href="#vin" data-vin="vn-carte">10. La carte des vignobles</a></li><li><a href="#vin" data-vin="vn-matrice">11. La matrice : du lieu au verre</a></li><li><a href="#vin" data-vin="vn-styles">12. La carte des styles : voir le climat déplacer le vin</a></li><li><a href="#vin" data-vin="vn-aoc">13. Zoom sur un point : pourquoi un Mercurey est du pinot noir</a></li><li><a href="#vin" data-vin="vn-etiquette">14. Lire une étiquette, le millésime</a></li></ul></li>
     <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie5"><b>IV. Déguster</b></a><ul><li><a href="#vin" data-vin="vn-methode">15. La méthode en quatre étapes</a></li><li><a href="#vin" data-vin="vn-structure">16. La structure et l'équilibre</a></li><li><a href="#vin" data-vin="vn-defauts">17. Les défauts</a></li><li><a href="#vin" data-vin="vn-service">18. Service et accords</a></li></ul></li>
   </ul>
 
@@ -9414,7 +9414,7 @@ for snr_db in (10, 15, 20):
 
   <!-- ===================================================================== III -->
   <h2 id="vn-partie3" class="cr-partie">III. La France : l'appellation encode le lieu</h2>
-  <p>La partie I a donné les causes : le climat, le sol, le cépage. La partie II a montré comment l'histoire a fixé chaque cépage à son lieu. Cette partie les met ensemble sur une carte, puis descend vers le verre : la carte (10), la même information en tableau (11), sa traduction en goût (12), un exemple détaillé (13), et enfin la façon dont l'étiquette résume tout cela (14).</p>
+  <p>La partie I a donné les causes : le climat, le sol, le cépage. La partie II a montré comment l'histoire a fixé chaque cépage à son lieu. Cette partie les met ensemble sur une carte, puis descend vers le verre : la carte pour voir où (10), la matrice pour comprendre pourquoi (11), la carte des styles pour voir le résultat dans le verre (12), un exemple détaillé (13), et l'étiquette qui résume tout (14).</p>
 
   <h3 id="vn-carte" class="ag-part">10. La carte des vignobles</h3>
   <p>Les zones colorées sont les vignes réellement délimitées par l'INAO, appellation par appellation. Trois gradients se lisent sur la carte :</p>
@@ -9428,34 +9428,27 @@ for snr_db in (10, 15, 20):
   <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:999 1 520px;min-width:0"><div id="vn-map" class="chart" style="border:1px solid var(--line);border-radius:12px;overflow:hidden"></div><div class="legend-row" id="vn-map-legend"></div></div><div id="vn-map-fiche" class="callout small" style="margin:0;flex:1 1 260px;min-width:0"></div></div>
   <p class="muted" style="font-size:.8rem">Zones : INAO, <a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao" target="_blank" rel="noopener">délimitation parcellaire des AOC viticoles</a> (version du 30 novembre 2026), 355 appellations regroupées en sous-régions, contours simplifiés pour le web. La Champagne n'y figure pas à la parcelle : ses secteurs sont indiqués par des points. Fleuves : Natural Earth. Cépages, géologie et climat : un résumé par sous-région ; la géologie est simplifiée à la roche dominante (pour le détail, voir la carte géologique du BRGM).</p>
 
-  <h3 id="vn-matrice" class="ag-part">11. La carte en tableau</h3>
-  <p>Chaque ligne du tableau est une zone de la carte, décrite par les cinq variables du chapitre 1 : la géologie et le climat (le lieu), les cépages (le choix de l'homme, chapitre 3), l'élevage (le procédé), et ce qu'on sent dans le verre (la sortie). Les lignes vont du nord au sud, comme la carte se lit. Les arômes sont des repères, pas des garanties : le millésime et le producteur décalent tout.</p>
-  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Région, appellations repères</th><th>Géologie dominante</th><th>Climat</th><th>Cépages</th><th>Élevage typique</th><th>Ce qu'il faut sentir</th></tr></thead><tbody>
-    <tr><td><b>Champagne</b> (Reims, Épernay)</td><td>Craie</td><td>Frais, limite nord de la vigne</td><td>Chardonnay, pinot noir, meunier</td><td>Deuxième fermentation en bouteille, vieillissement sur lies</td><td>Pomme, agrumes, brioche, pain grillé ; bulles fines, grande acidité</td></tr>
-    <tr><td><b>Alsace</b></td><td>Mosaïque : granit, grès, calcaire, marnes</td><td>Continental sec, abrité par les Vosges</td><td>Riesling, gewurztraminer, pinot gris, sylvaner</td><td>Grands foudres anciens, peu de bois neuf</td><td>Riesling : citron, pierre à fusil, pétrole en vieillissant. Gewurztraminer : litchi, rose</td></tr>
-    <tr><td><b>Chablis</b></td><td>Calcaire marneux à fossiles d'huîtres (kimméridgien)</td><td>Frais, continental</td><td>Chardonnay</td><td>Surtout cuve inox</td><td>Citron, pomme verte, craie mouillée ; tranchant, salin</td></tr>
-    <tr><td><b>Côte d'Or</b> (Gevrey, Pommard, Meursault)</td><td>Calcaires et marnes de coteau, très morcelés</td><td>Continental, frais</td><td>Pinot noir, chardonnay</td><td>Fût de chêne, en partie neuf</td><td>Rouge : cerise, framboise, sous-bois. Blanc : beurre, noisette, vanille</td></tr>
-    <tr><td><b>Côte chalonnaise</b> (Mercurey, Givry, Rully)</td><td>Calcaires et marnes</td><td>Continental, un peu plus chaud</td><td>Pinot noir, chardonnay</td><td>Fût</td><td>Comme la Côte d'Or, plus rustique : fruits rouges et noirs, tanins plus fermes</td></tr>
-    <tr><td><b>Beaujolais</b> (Morgon, Fleurie)</td><td>Granite décomposé</td><td>Semi-continental, plus doux</td><td>Gamay</td><td>Macération semi-carbonique, cuve</td><td>Fraise, banane, bonbon ; crus : cerise, pivoine, plus de structure</td></tr>
-    <tr><td><b>Loire, est</b> (Sancerre, Pouilly-Fumé)</td><td>Silex, calcaire (« terres blanches »)</td><td>Frais</td><td>Sauvignon blanc</td><td>Inox</td><td>Pamplemousse, buis, bourgeon de cassis, fumé sur silex</td></tr>
-    <tr><td><b>Loire, centre</b> (Chinon, Vouvray)</td><td>Tuffeau (calcaire tendre), graviers, argiles</td><td>Tempéré, influence océanique</td><td>Cabernet franc, chenin</td><td>Cuve ou vieux foudre</td><td>Chinon : framboise, poivron, crayon. Vouvray : coing, miel, cire</td></tr>
-    <tr><td><b>Loire, ouest</b> (Muscadet)</td><td>Roches anciennes : gneiss, schiste</td><td>Océanique</td><td>Melon de Bourgogne</td><td>Sur lies, en cuve</td><td>Citron, iode, coquillage ; léger</td></tr>
-    <tr><td><b>Bordeaux rive gauche</b> (Médoc, Pessac)</td><td>Graves : galets et graviers, très drainants</td><td>Océanique tempéré</td><td>Cabernet sauvignon dominant, merlot</td><td>Barrique, souvent neuve</td><td>Cassis, cèdre, mine de crayon, tabac ; tanins serrés, garde longue</td></tr>
-    <tr><td><b>Bordeaux rive droite</b> (Saint-Émilion, Pomerol)</td><td>Argiles et calcaires</td><td>Océanique tempéré</td><td>Merlot dominant, cabernet franc</td><td>Barrique</td><td>Prune, mûre, truffe ; plus rond et souple</td></tr>
-    <tr><td><b>Rhône nord</b> (Côte-Rôtie, Hermitage, Crozes)</td><td>Granit et schiste en terrasses</td><td>Continental, chaud l'été</td><td>Syrah ; viognier en blanc</td><td>Fût</td><td>Mûre, violette, poivre noir, olive, lard fumé</td></tr>
-    <tr><td><b>Rhône sud</b> (Châteauneuf, Gigondas)</td><td>Galets roulés, sables, argiles</td><td>Méditerranéen, mistral</td><td>Grenache, syrah, mourvèdre</td><td>Cuve, foudre</td><td>Fruits noirs cuits, garrigue, réglisse ; chaleureux, alcool élevé</td></tr>
-    <tr><td><b>Languedoc-Roussillon</b></td><td>Schistes, calcaires, galets</td><td>Méditerranéen chaud et sec</td><td>Grenache, syrah, carignan, mourvèdre</td><td>Cuve ou fût</td><td>Fruits noirs mûrs, garrigue, épices</td></tr>
-    <tr><td><b>Provence</b></td><td>Calcaire au nord, schistes et granit vers la côte</td><td>Méditerranéen</td><td>Grenache, cinsault, mourvèdre (Bandol)</td><td>Cuve pour les rosés</td><td>Rosé : pêche, agrumes, groseille. Bandol rouge : cuir, mûre, garrigue</td></tr>
-    <tr><td><b>Jura</b></td><td>Marnes et argiles</td><td>Continental frais</td><td>Savagnin, chardonnay, poulsard, trousseau</td><td>Vin jaune : 6 ans en fût sous voile de levures</td><td>Vin jaune : noix, curry, pomme ; vif et oxydatif</td></tr>
-    <tr><td><b>Sud-Ouest</b> (Cahors, Madiran)</td><td>Calcaires, argiles, terrasses du Lot</td><td>Océanique chaud</td><td>Malbec, tannat</td><td>Fût</td><td>Cahors : prune, mûre. Madiran : tanins très puissants</td></tr>
-  </tbody></table></div>
-  <p>Exemple de lecture : un Mercurey « vieilles vignes » se lit sur la ligne Côte chalonnaise. Pinot noir, calcaire, climat continental, élevage en fût : cerise, fruits noirs, touche boisée, et des tanins plus fermes qu'un Pommard.</p>
+  <h3 id="vn-matrice" class="ag-part">11. La matrice : du lieu au verre</h3>
+  <p>La carte montre <b>où</b>. La matrice montre <b>pourquoi</b>. Chaque ligne est un vin typique, lu de gauche à droite comme le modèle du chapitre 1 : d'abord le lieu, qu'on subit (climat, sol) ; puis les choix de l'homme (cépage, élevage) ; enfin ce qui sort dans le verre. Les couleurs sont celles de la carte : bleu pour le frais, rouge pour le chaud.</p>
+  <div class="callout small"><p style="margin:0 0 4px"><b>Trois expériences à faire avec les boutons de tri</b></p><ol style="margin:0">
+    <li><b>Triez par fraîcheur.</b> La colonne Climat passe d'elle-même du bleu au rouge, et la jauge de corps grandit. Le climat explique l'essentiel du style (chapitres 3 et 4).</li>
+    <li><b>Triez par climat.</b> Les cépages se rangent aussi : pinot noir, chardonnay, sauvignon dans le frais ; syrah et grenache dans le chaud. Le cépage a été choisi pour le climat (chapitre 3).</li>
+    <li><b>Cherchez les lignes qui détonnent.</b> Le Beaujolais est léger malgré un climat intermédiaire, le Madiran très puissant : l'écart vient du cépage ou de l'élevage. Le chapitre suivant les montre sur une image.</li>
+  </ol></div>
+  <div id="vn-mat"></div>
+  <p class="muted" style="font-size:.8rem">Cliquez sur une ligne pour allumer le même vin dans la carte des styles ci-dessous ; « carte » le montre sur la carte des vignobles. Fraîcheur et corps : positions qualitatives pour un vin typique d'un millésime moyen, pas des mesures. Pour l'ensemble des 31 sous-régions, cliquez sur la carte du chapitre 10.</p>
 
-  <h3 id="vn-styles" class="ag-part">12. Du lieu au goût : la carte des styles</h3>
-  <p>Dernière étape : traduire le lieu en goût. On replace les vins du tableau sur deux axes, la fraîcheur (acidité, vivacité) et le corps (alcool, tanins, poids). Le résultat ressemble à la carte de France pliée en diagonale. Le climat, qui monte du nord au sud, pousse les vins vers le bas à droite, comme le prévoit la physique du chapitre 4. Le cépage et le sol déplacent ensuite chaque point : le Beaujolais, sur granite et en gamay, reste léger à la même latitude que le Mâconnais ; le Madiran, au tannat très tannique, est plus puissant que le climat ne le laisse prévoir.</p>
-  <div id="vn-carte-styles" class="chart" style="max-width:820px"></div>
+  <h3 id="vn-styles" class="ag-part">12. La carte des styles : voir le climat déplacer le vin</h3>
+  <p>Les mêmes vins, placés sur deux axes : la fraîcheur (de gauche à droite, du vif au mûr) et le corps (de haut en bas, du léger au puissant). La couleur est toujours le climat. Trois choses à voir :</p>
+  <ul>
+    <li><b>La diagonale.</b> Les points bleus sont en haut à gauche, les rouges en bas à droite. Plus de chaleur, c'est moins d'acidité et plus d'alcool : la flèche pointillée.</li>
+    <li><b>Les chemins de cépages.</b> Une ligne relie le même cépage d'une région fraîche à une région plus chaude. Le pinot noir glisse de la Champagne à la Côte de Nuits puis à Mercurey ; la syrah, de Côte-Rôtie au Languedoc. Même cépage, plus de chaleur : le vin descend la diagonale.</li>
+    <li><b>Les exceptions numérotées.</b> Un point loin de sa couleur s'explique par le cépage ou par le procédé :</li>
+  </ul>
+  <ol id="vn-styles-notes" style="list-style:none;padding-left:1.3em;font-size:.92rem"></ol>
+  <div id="vn-carte-styles" class="chart" style="max-width:900px"></div>
   <div class="legend-row" id="vn-carte-styles-legend"></div>
-  <p class="muted" style="font-size:.8rem">Positions qualitatives, pour un vin typique de l'appellation dans un millésime moyen. Ce ne sont pas des mesures : le producteur et l'année déplacent chaque point.</p>
+  <p class="muted" style="font-size:.8rem">Positions qualitatives, pour un vin typique de l'appellation dans un millésime moyen. Le producteur et l'année déplacent chaque point.</p>
 
   <h3 id="vn-aoc" class="ag-part">13. Zoom sur un point : pourquoi un Mercurey est du pinot noir</h3>
   <p>La carte, le tableau et la carte des styles relient un lieu à un goût. Mais qui garantit qu'un vin de ce lieu est bien fait de ce cépage ? L'appellation. Prenons un point de la carte : Mercurey, en <a href="#vin" data-carte="chalonnais">Côte chalonnaise</a>.</p>
@@ -9826,7 +9819,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="energie-physique" data-src="energiephys.js?v=20261118b"></script>
 <script data-lazy="telecom" data-src="telecom.js?v=20261118b"></script>
 <script data-lazy="voile" data-src="voile.js?v=20261118b"></script>
-<script data-lazy="vin" data-src="vin.js?v=20261202b"></script>
+<script data-lazy="vin" data-src="vin.js?v=20261202c"></script>
 <script data-lazy="meteo" data-src="parapente.js?v=20261118b"></script>
 <script data-lazy="nucleaire" data-src="nucleairefr.js?v=20261201a"></script>
 <script data-lazy="nucleaire" data-src="nucleaire.js?v=20261118d"></script>

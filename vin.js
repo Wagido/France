@@ -350,41 +350,115 @@ function fiche() {
   const b = $("#vn-zoomto"); if (b) b.onclick = () => $("#vn-map").__zoomTo?.(mapSel);
 }
 
-/* ---------------------------------------------------------------- 12. carte des styles */
-// [appellation, fraîcheur 1-5, corps 1-5, type] : positions qualitatives
-const STY = [["Champagne", 4.9, 1.6, "eff"], ["Muscadet", 4.7, 1.2, "bl"], ["Chablis", 4.5, 2.0, "bl"], ["Sancerre", 4.4, 2.2, "bl"], ["Riesling d'Alsace", 4.3, 2.6, "bl", "g"],
-  ["Vouvray", 4.15, 2.85, "bl", "g"], ["Vin jaune", 4.0, 3.4, "bl"], ["Meursault", 3.3, 3.6, "bl"], ["Gewurztraminer", 2.5, 3.6, "bl"],
-  ["Beaujolais", 3.8, 1.8, "rg"], ["Côte d'Or rouge", 3.75, 3.05, "rg", "g"], ["Mercurey", 3.5, 3.2, "rg"], ["Chinon", 3.6, 2.5, "rg"],
-  ["Médoc", 3.1, 4.1, "rg"], ["Saint-Émilion", 2.7, 3.8, "rg"], ["Côte-Rôtie", 3.0, 3.9, "rg"], ["Cahors", 2.6, 4.2, "rg"], ["Madiran", 2.8, 4.8, "rg"],
-  ["Rhône sud", 1.7, 4.6, "rg"], ["Languedoc", 1.9, 4.0, "rg"], ["Provence rosé", 3.4, 1.7, "ro"], ["Bandol", 2.4, 4.3, "rg"]];
-const TY = { eff: ["Effervescent", "#ca8a04"], bl: ["Blanc", "#65a30d"], ro: ["Rosé", "#ec4899"], rg: ["Rouge", "#9f1239"] };
+/* ---------------------------------------------------------------- 11 et 12. la matrice reliée et la carte des styles */
+// un vin typique par ligne : [nom, sous-région (carte), climat, sol (clé GEOL), cépage (catégorie de la carte), cépage écrit, élevage, fraîcheur 1-5, corps 1-5, ce qu'on sent, type]
+const VINS = [
+  ["Champagne", "champagne", "frais", "craie", "Pinot noir et chardonnay", "chardonnay, pinot noir, meunier", "2ᵉ fermentation en bouteille, sur lies", 4.9, 1.6, "Pomme, agrumes, brioche", "eff"],
+  ["Muscadet", "nantais", "frais", "schiste", "Melon de Bourgogne", "melon de Bourgogne", "Sur lies, en cuve", 4.7, 1.2, "Citron, iode, coquillage", "bl"],
+  ["Chablis", "chablis", "frais", "calcaire", "Chardonnay", "chardonnay", "Cuve inox", 4.5, 2.0, "Citron, pomme verte, craie mouillée", "bl"],
+  ["Sancerre", "centre-loire", "frais", "calcaire", "Sauvignon", "sauvignon blanc", "Cuve inox", 4.4, 2.2, "Pamplemousse, buis, fumé", "bl"],
+  ["Riesling d'Alsace", "alsace", "frais", "mosaique", "Riesling et cépages d'Alsace", "riesling", "Grands foudres anciens", 4.3, 2.6, "Citron, pierre à fusil", "bl"],
+  ["Vin jaune (Jura)", "jura", "frais", "marne", "Savagnin, poulsard", "savagnin", "6 ans en fût sous voile de levures", 4.0, 3.4, "Noix, curry, pomme", "bl"],
+  ["Côte de Nuits rouge", "cote-nuits", "frais", "calcaire", "Pinot noir et chardonnay", "pinot noir", "Fût, en partie neuf", 3.85, 3.05, "Cerise, framboise, sous-bois", "rg"],
+  ["Meursault", "cote-beaune", "frais", "calcaire", "Chardonnay", "chardonnay", "Fût, malolactique", 3.3, 3.6, "Beurre, noisette, vanille", "bl"],
+  ["Vouvray", "touraine", "inter", "tuffeau", "Chenin et cabernet franc", "chenin", "Cuve ou vieux foudre", 4.15, 2.85, "Coing, miel, cire", "bl"],
+  ["Chinon", "touraine", "inter", "tuffeau", "Chenin et cabernet franc", "cabernet franc", "Cuve ou vieux foudre", 3.6, 2.5, "Framboise, poivron, crayon", "rg"],
+  ["Mercurey", "chalonnais", "inter", "calcaire", "Pinot noir et chardonnay", "pinot noir", "Fût", 3.5, 3.2, "Fruits rouges et noirs", "rg"],
+  ["Beaujolais", "beaujolais", "inter", "granite", "Gamay", "gamay", "Macération semi-carbonique", 3.8, 1.8, "Fraise, banane, bonbon", "rg"],
+  ["Médoc", "rive-gauche", "inter", "graves", "Cabernet sauvignon", "cabernet sauvignon, merlot", "Barrique, souvent neuve", 3.1, 4.1, "Cassis, cèdre, mine de crayon", "rg"],
+  ["Saint-Émilion", "rive-droite", "inter", "argile", "Merlot", "merlot, cabernet franc", "Barrique", 2.7, 3.8, "Prune, mûre, truffe", "rg"],
+  ["Côte-Rôtie", "rhone-nord", "chaud", "granite", "Syrah", "syrah", "Fût", 3.0, 3.9, "Mûre, violette, poivre noir", "rg"],
+  ["Cahors", "cahors", "chaud", "calcaire", "Malbec, tannat, cépages du Sud-Ouest", "malbec", "Fût", 2.6, 4.2, "Prune, mûre", "rg"],
+  ["Madiran", "pyrenees", "chaud", "argile", "Malbec, tannat, cépages du Sud-Ouest", "tannat", "Fût", 2.8, 4.8, "Fruits noirs ; tanins très puissants", "rg"],
+  ["Provence rosé", "provence", "chaud", "calcaire", "Grenache et cépages méditerranéens", "grenache, cinsault", "Cuve, pressurage direct", 3.4, 1.7, "Pêche, agrumes, groseille", "ro"],
+  ["Bandol rouge", "provence", "chaud", "calcaire", "Grenache et cépages méditerranéens", "mourvèdre", "Foudre, 18 mois au moins", 2.4, 4.3, "Cuir, mûre, garrigue", "rg"],
+  ["Châteauneuf-du-Pape", "rhone-sud", "tchaud", "galets", "Grenache et cépages méditerranéens", "grenache, syrah, mourvèdre", "Cuve, foudre", 1.7, 4.6, "Fruits noirs cuits, garrigue", "rg"],
+  ["Languedoc rouge", "languedoc", "tchaud", "calcaire", "Grenache et cépages méditerranéens", "grenache, syrah, carignan", "Cuve ou fût", 1.9, 4.0, "Fruits noirs mûrs, épices", "rg"]];
+const ORDRE_CL = { frais: 0, inter: 1, chaud: 2, tchaud: 3 };
+const TYPE = { eff: "effervescent", bl: "blanc", ro: "rosé", rg: "rouge" };
+let triMat = "climat", selVin = null;
+const tint = (c, a) => c + Math.round(a * 255).toString(16).padStart(2, "0");
+function puce(lab, c) { return `<span style="display:inline-flex;align-items:center;gap:6px;background:${tint(c, .16)};border-radius:6px;padding:3px 8px;font-size:.8rem;line-height:1.25"><i style="width:9px;height:9px;border-radius:50%;background:${c};flex:none"></i>${lab}</span>`; }
+function jauge(v, c) { const p = Math.round((v - 1) / 4 * 100); return `<span style="display:inline-block;width:72px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;position:relative"><span style="position:absolute;left:0;top:0;bottom:0;width:${p}%;border-radius:4px;background:${c}"></span></span>`; }
+function matrice() {
+  const el = $("#vn-mat"); if (!el) return;
+  const tris = { climat: ["Climat (nord → sud)", (a, b) => ORDRE_CL[a[2]] - ORDRE_CL[b[2]] || b[7] - a[7]], fraicheur: ["Fraîcheur", (a, b) => b[7] - a[7]], corps: ["Corps", (a, b) => a[8] - b[8]],
+    cepage: ["Cépage", (a, b) => a[4].localeCompare(b[4]) || ORDRE_CL[a[2]] - ORDRE_CL[b[2]]], sol: ["Sol", (a, b) => GEOL[a[3]][0].localeCompare(GEOL[b[3]][0])] };
+  const rows = [...VINS].sort(tris[triMat][1]);
+  const bt = (k, l) => `<button type="button" data-tri="${k}" style="border:1px solid ${triMat === k ? "var(--ink)" : "var(--line)"};background:${triMat === k ? "var(--ink)" : "transparent"};color:${triMat === k ? "var(--bg)" : "inherit"};border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;font:inherit;font-size:.82rem">${l}</button>`;
+  const th = "padding:6px 8px;text-align:left;font-size:.72rem;font-weight:600;color:var(--muted)";
+  const grp = (t, sub, n, c) => `<th colspan="${n}" style="padding:8px;text-align:left;border-bottom:3px solid ${c};font-size:.8rem"><b>${t}</b> <span style="font-weight:400;color:var(--muted)">${sub}</span></th>`;
+  el.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px"><span class="muted" style="font-size:.82rem">Trier par :</span>${Object.entries(tris).map(([k, [l]]) => bt(k, l)).join("")}</div>
+  <div class="table-scroll"><table style="border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:.84rem">
+    <thead><tr><th></th>${grp("Le lieu", "on le subit", 2, "#2563eb")}${grp("Le choix", "l'homme", 2, "#a16207")}${grp("Le verre", "le résultat", 3, "#9f1239")}</tr>
+    <tr><th style="${th}">Vin typique</th><th style="${th}">Climat</th><th style="${th}">Sol</th><th style="${th}">Cépage</th><th style="${th}">Élevage</th><th style="${th}">Fraîcheur</th><th style="${th}">Corps</th><th style="${th}">Ce qu'on sent</th></tr></thead>
+    <tbody>${rows.map(r => { const [n, sz, cl, geo, cat, cep, el2, fr, co, nez, ty] = r, on = selVin === n, c = CL[cl][1];
+      return `<tr data-vin-row="${n}" style="cursor:pointer;background:${on ? tint(c, .14) : "transparent"};outline:${on ? "2px solid " + c : "none"};outline-offset:-2px">
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap"><b>${n}</b><br><span class="muted" style="font-size:.74rem">${TYPE[ty]} · <a href="#vin" data-carte="${sz}" title="Voir sur la carte" style="font-size:.74rem">carte</a></span></td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line)">${puce(CL[cl][0].replace(/ \(.*/, ""), c)}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line)">${puce(GEOL[geo][0].replace(/ \(.*/, ""), GEOL[geo][1])}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line)">${puce(cep, MODES.cepage.c[cat] || "#999")}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--muted);max-width:170px">${el2}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap">${jauge(fr, "#2563eb")}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap">${jauge(co, "#9f1239")}</td>
+        <td style="padding:7px 8px;border-bottom:1px solid var(--line);font-size:.8rem;max-width:200px">${nez}</td></tr>`; }).join("")}</tbody></table></div>`;
+  el.querySelectorAll("[data-tri]").forEach(b => b.onclick = () => { triMat = b.dataset.tri; matrice(); });
+  el.querySelectorAll("[data-vin-row]").forEach(tr => tr.onclick = e => { if (e.target.closest("a")) return; selVin = selVin === tr.dataset.vinRow ? null : tr.dataset.vinRow; matrice(); styles(); });
+}
+// chemins : un même cépage, du frais au chaud
+const CHEMINS = [["Pinot noir", "#9f1239", ["Champagne", "Côte de Nuits rouge", "Mercurey"]], ["Chardonnay", "#ca8a04", ["Chablis", "Meursault"]],
+  ["Syrah", "#4c1d95", ["Côte-Rôtie", "Languedoc rouge"]]];
+// exceptions expliquées : [vin, numéro, explication]
+const NOTES = [["Beaujolais", 1, "Beaujolais : climat intermédiaire, mais le gamay et la macération semi-carbonique donnent un vin léger, peu tannique."],
+  ["Madiran", 2, "Madiran : le tannat est le cépage le plus tannique de France ; le corps dépasse ce que le climat prévoit."],
+  ["Provence rosé", 3, "Rosé de Provence : climat chaud, mais le jus quitte les peaux en quelques heures ; ni tanins ni lourdeur."],
+  ["Meursault", 4, "Meursault : même cépage et même climat que Chablis à peu près, mais le fût et la malolactique ajoutent du gras."]];
+let voirChemins = true;
 function styles() {
   const el = $("#vn-carte-styles"); if (!el) return;
-  const w = Math.min(W(el), 820), narrow = w < 560, h = narrow ? 420 : 470, m = { t: 18, r: 18, b: 44, l: 44 };
-  // abscisse : fraîcheur décroissante de gauche à droite, pour que le chaud soit en bas à droite
+  const w = Math.min(W(el), 900), narrow = w < 560, h = narrow ? 680 : 520, m = { t: 20, r: 20, b: 46, l: 46 };
   const x = d3.scaleLinear([5.2, 1.3], [m.l, w - m.r]), y = d3.scaleLinear([0.8, 5.2], [m.t, h - m.b]);
+  const pos = Object.fromEntries(VINS.map(v => [v[0], [x(v[7]), y(v[8])]]));
   const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`);
-  const def = svg.append("defs").append("linearGradient").attr("id", "vn-grad").attr("x1", "0").attr("y1", "0").attr("x2", "1").attr("y2", "1");
-  def.append("stop").attr("offset", 0).attr("stop-color", CL.frais[1]).attr("stop-opacity", .12);
-  def.append("stop").attr("offset", 1).attr("stop-color", CL.tchaud[1]).attr("stop-opacity", .14);
-  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "url(#vn-grad)");
-  svg.append("text").attr("x", m.l + 8).attr("y", m.t + 16).attr("font-size", 11).attr("fill", CL.frais[1]).attr("font-weight", 600).text("climat frais");
-  svg.append("text").attr("x", w - m.r - 8).attr("y", h - m.b - 8).attr("text-anchor", "end").attr("font-size", 11).attr("fill", CL.tchaud[1]).attr("font-weight", 600).text("climat chaud");
+  // la diagonale du climat : quatre bandes colorées, perpendiculaires à la direction frais → chaud
+  const D = svg.append("defs").append("linearGradient").attr("id", "vn-grad2").attr("x1", "0").attr("y1", "0").attr("x2", "1").attr("y2", "1");
+  [["frais", 0], ["inter", .38], ["chaud", .64], ["tchaud", 1]].forEach(([k, o]) => D.append("stop").attr("offset", o).attr("stop-color", CL[k][1]).attr("stop-opacity", .13));
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("rx", 8).attr("fill", "url(#vn-grad2)");
+  svg.append("defs").html(`<marker id="vn-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${css("--muted")}"></path></marker>`);
+  svg.append("line").attr("x1", x(4.9)).attr("y1", y(1.05)).attr("x2", x(1.6)).attr("y2", y(5.05)).attr("stroke", css("--muted")).attr("stroke-width", 1.5).attr("stroke-dasharray", "6 5").attr("marker-end", "url(#vn-fl)").attr("opacity", .6);
+  svg.append("text").attr("x", x(2.05)).attr("y", y(5.05) - 8).attr("text-anchor", "end").attr("font-size", 12).attr("font-weight", 600).attr("fill", css("--muted")).text("plus de chaleur");
   const ax = (x0, y0, rot, a, b, c) => { const g = svg.append("g").attr("transform", `translate(${x0},${y0})${rot ? " rotate(-90)" : ""}`).attr("font-size", 12).attr("fill", css("--muted"));
     const L = rot ? (h - m.t - m.b) / 2 : (w - m.l - m.r) / 2;
     g.append("text").attr("x", -L).attr("text-anchor", "start").text(a); g.append("text").attr("text-anchor", "middle").attr("font-weight", 600).text(b); g.append("text").attr("x", L).attr("text-anchor", "end").text(c); };
-  ax((m.l + w - m.r) / 2, h - 10, false, "← vif, tendu", "fraîcheur", "plat, mûr →");
+  ax((m.l + w - m.r) / 2, h - 12, false, "← vif, tendu", "fraîcheur", "plat, mûr →");
   ax(16, (m.t + h - m.b) / 2, true, "← puissant", "corps", "léger →");
-  STY.forEach(([n, f, c, t, side]) => {
-    const px = x(f), py = y(c);
-    svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 6).attr("fill", TY[t][1]).attr("stroke", "#fff").attr("stroke-width", 1.2)
-      .on("pointermove", e => tip(`<b>${n}</b><br>${TY[t][0]}`, e)).on("pointerleave", untip);
-    const right = side !== "g" && px < w - 120;
-    svg.append("text").attr("x", px + (right ? 9 : -9)).attr("y", py).attr("dy", ".35em").attr("text-anchor", right ? "start" : "end").attr("font-size", narrow ? 10.5 : 12)
-      .attr("paint-order", "stroke").attr("stroke", css("--bg") || "#fff").attr("stroke-width", 3).text(n);
+  if (voirChemins) CHEMINS.forEach(([n, c, vs]) => {
+    svg.append("path").attr("d", d3.line().curve(d3.curveCatmullRom)(vs.map(v => pos[v]))).attr("fill", "none").attr("stroke", c).attr("stroke-width", 3).attr("opacity", .55).attr("marker-end", "url(#vn-fl)");
+  });
+  VINS.forEach(([n, , cl, , , cep, , , , nez, ty]) => {
+    const [px, py] = pos[n], on = selVin === n, dim = selVin && !on, note = NOTES.find(t => t[0] === n);
+    const g = svg.append("g").attr("opacity", dim ? .35 : 1).style("cursor", "pointer")
+      .on("pointermove", e => tip(`<b>${n}</b> (${TYPE[ty]})<br>${CL[cl][0]}<br>${cep}<br><span style="opacity:.75">${nez}</span>`, e)).on("pointerleave", untip)
+      .on("click", () => { selVin = on ? null : n; untip(); styles(); matrice(); });
+    g.append("circle").attr("cx", px).attr("cy", py).attr("r", on ? 9 : 7).attr("fill", CL[cl][1]).attr("stroke", on ? css("--ink") : "#fff").attr("stroke-width", on ? 2.5 : 1.5);
+    if (ty === "eff" || ty === "ro" || ty === "bl") g.append("circle").attr("cx", px).attr("cy", py).attr("r", 2.6).attr("fill", "#fff"); // point blanc au centre : vin blanc, rosé ou effervescent
+    const right = !["Riesling d'Alsace", "Vouvray", "Côte de Nuits rouge", "Rhône sud", "Châteauneuf-du-Pape"].includes(n) && px < w - 140;
+    g.append("text").attr("x", px + (right ? 11 : -11)).attr("y", py).attr("dy", ".35em").attr("text-anchor", right ? "start" : "end").attr("font-size", narrow ? 10.5 : 12)
+      .attr("font-weight", on ? 700 : 500).attr("paint-order", "stroke").attr("stroke", css("--bg") || "#fff").attr("stroke-width", 3).text(n);
+    if (note) { const nx = px + (right ? -12 : 12), ny = py - 13;
+      g.append("circle").attr("cx", nx).attr("cy", ny).attr("r", 8.5).attr("fill", "#1a1a1f").attr("stroke", "#fff").attr("stroke-width", 1.2);
+      g.append("text").attr("x", nx).attr("y", ny).attr("dy", ".35em").attr("text-anchor", "middle").attr("font-size", 10.5).attr("font-weight", 700).style("fill", "#fff").text(note[1]); }
   });
   el.replaceChildren(svg.node());
-  const L = $("#vn-carte-styles-legend"); if (L) L.innerHTML = legendHTML(Object.values(TY).map(([l, c]) => [l, c, "dot"]));
+  const L = $("#vn-carte-styles-legend");
+  if (L) {
+    L.innerHTML = `<span class="muted">Couleur = climat :</span>` + Object.values(CL).map(([l, c]) => `<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${c};border:0;opacity:1"></i>${l.replace(/ \(.*/, "")}</span>`).join("")
+      + `<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#94a3b8;border:0;opacity:1;box-shadow:inset 0 0 0 3.5px #94a3b8, inset 0 0 0 6px #fff"></i>point blanc au centre : blanc, rosé, effervescent</span>`
+      + `<button type="button" id="vn-chemins" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">${voirChemins ? "Masquer" : "Afficher"} les chemins de cépages</button>`
+      + (voirChemins ? CHEMINS.map(([n, c, vs]) => `<span><i style="border-top:3px solid ${c};width:18px;opacity:.8"></i>${n} : ${vs.join(" → ")}</span>`).join("") : "");
+    $("#vn-chemins").onclick = () => { voirChemins = !voirChemins; styles(); };
+  }
+  const N = $("#vn-styles-notes"); if (N) N.innerHTML = NOTES.map(([, k, t]) => `<li><b style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1a1a1f;color:#fff;font-size:.72rem;margin-right:6px">${k}</b>${t}</li>`).join("");
 }
 
 /* ---------------------------------------------------------------- 13. vinification */
@@ -423,7 +497,7 @@ function flux() {
 /* ---------------------------------------------------------------- dessin */
 function draw() {
   if (!$("#vn-jones") || !window.d3 || !window.TH) return;
-  [baie, cycle, jones, maturation, frise, styles, flux].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+  [baie, cycle, jones, maturation, frise, matrice, styles, flux].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
   carte();
 }
 function init() {
