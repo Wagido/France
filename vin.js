@@ -14,6 +14,8 @@ const legendHTML = items => items.map(([l, c, k]) => `<span><i style="border-top
 
 /* ---------------------------------------------------------------- sommaire */
 document.addEventListener("click", e => {
+  const z = e.target.closest?.("a[data-carte]");
+  if (z) { e.preventDefault(); mapSel = z.dataset.carte; $("#vn-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); carte().then(() => setTimeout(() => $("#vn-map").__zoomTo?.(mapSel), 400)); return; }
   const a = e.target.closest?.("a[data-vin]"); if (!a) return;
   const t = document.getElementById(a.dataset.vin); if (!t) return;
   e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -198,83 +200,154 @@ function frise() {
   // ruptures d'échelle : les intervalles ne sont pas proportionnels au temps
 }
 
-/* ---------------------------------------------------------------- 10. carte */
-// [nom, longitude, latitude, classe de climat, cépages]
-const REG = [["Champagne", 4.0, 49.05, "frais", "chardonnay, pinot noir, meunier"], ["Alsace", 7.3, 48.15, "frais", "riesling, gewurztraminer, pinot gris"],
-  ["Chablis", 3.8, 47.8, "frais", "chardonnay"], ["Sancerre", 2.84, 47.33, "frais", "sauvignon blanc"], ["Côte d'Or", 4.85, 47.1, "frais", "pinot noir, chardonnay"],
-  ["Côte chalonnaise", 4.68, 46.8, "inter", "pinot noir, chardonnay"], ["Jura", 5.75, 46.85, "frais", "savagnin, chardonnay, poulsard"],
-  ["Beaujolais", 4.65, 46.12, "inter", "gamay"], ["Muscadet", -1.4, 47.15, "frais", "melon de Bourgogne"], ["Chinon, Vouvray", 0.5, 47.3, "inter", "cabernet franc, chenin"],
-  ["Médoc, Pessac", -0.8, 45.15, "inter", "cabernet sauvignon, merlot"], ["Saint-Émilion, Pomerol", -0.15, 44.92, "inter", "merlot, cabernet franc"],
-  ["Rhône nord", 4.82, 45.25, "chaud", "syrah, viognier"], ["Rhône sud", 4.85, 44.05, "tchaud", "grenache, syrah, mourvèdre"],
-  ["Languedoc-Roussillon", 3.2, 43.35, "tchaud", "grenache, syrah, carignan"], ["Provence", 6.1, 43.45, "chaud", "grenache, cinsault, mourvèdre"],
-  ["Cahors", 1.35, 44.45, "chaud", "malbec"], ["Madiran", -0.05, 43.55, "chaud", "tannat"]];
-// fiche de chaque vignoble : [appellations repères, sol, climat, élevage, ce qu'il faut sentir]
-const FICHE = {
-  "Champagne": ["Reims, Épernay, Côte des Bar", "Craie", "Frais, limite nord de la vigne", "Deuxième fermentation en bouteille, vieillissement sur lies", "Pomme, agrumes, brioche, pain grillé ; bulles fines, grande acidité"],
-  "Alsace": ["Alsace, Alsace grand cru", "Mosaïque : granit, grès, calcaire, marnes", "Continental sec, abrité par les Vosges", "Grands foudres anciens", "Riesling : citron, pierre à fusil. Gewurztraminer : litchi, rose"],
-  "Chablis": ["Petit Chablis, Chablis, premier cru, grand cru", "Calcaire marneux à fossiles d'huîtres (kimméridgien)", "Frais, continental", "Surtout cuve inox", "Citron, pomme verte, craie mouillée ; tranchant, salin"],
-  "Sancerre": ["Sancerre, Pouilly-Fumé", "Silex, calcaire (« terres blanches »)", "Frais", "Inox", "Pamplemousse, buis, bourgeon de cassis, fumé sur silex"],
-  "Côte d'Or": ["Gevrey-Chambertin, Vosne-Romanée, Pommard, Meursault", "Calcaires et marnes de coteau, très morcelés", "Continental, frais", "Fût de chêne, en partie neuf", "Rouge : cerise, framboise, sous-bois. Blanc : beurre, noisette"],
-  "Côte chalonnaise": ["Mercurey, Givry, Rully, Montagny", "Calcaires et marnes", "Continental, un peu plus chaud", "Fût", "Fruits rouges et noirs, tanins plus fermes qu'en Côte d'Or"],
-  "Jura": ["Arbois, Château-Chalon, Côtes du Jura", "Marnes et argiles", "Continental frais", "Vin jaune : 6 ans en fût sous voile de levures", "Vin jaune : noix, curry, pomme ; vif et oxydatif"],
-  "Beaujolais": ["Beaujolais, Morgon, Fleurie, Moulin-à-Vent", "Granite décomposé", "Semi-continental, plus doux", "Macération semi-carbonique, cuve", "Fraise, banane, bonbon ; crus : cerise, pivoine"],
-  "Muscadet": ["Muscadet Sèvre et Maine", "Roches anciennes : gneiss, schiste", "Océanique", "Sur lies, en cuve", "Citron, iode, coquillage ; léger"],
-  "Chinon, Vouvray": ["Chinon, Bourgueil, Vouvray", "Tuffeau (calcaire tendre), graviers, argiles", "Tempéré, influence océanique", "Cuve ou vieux foudre", "Chinon : framboise, poivron, crayon. Vouvray : coing, miel, cire"],
-  "Médoc, Pessac": ["Pauillac, Margaux, Saint-Julien, Pessac-Léognan", "Graves : galets et graviers, très drainants", "Océanique tempéré", "Barrique, souvent neuve", "Cassis, cèdre, mine de crayon, tabac ; tanins serrés"],
-  "Saint-Émilion, Pomerol": ["Saint-Émilion grand cru, Pomerol", "Argiles et calcaires", "Océanique tempéré", "Barrique", "Prune, mûre, truffe ; plus rond et souple"],
-  "Rhône nord": ["Côte-Rôtie, Hermitage, Crozes-Hermitage, Condrieu", "Granit et schiste en terrasses", "Continental, chaud l'été", "Fût", "Mûre, violette, poivre noir, olive"],
-  "Rhône sud": ["Châteauneuf-du-Pape, Gigondas, Tavel", "Galets roulés, sables, argiles", "Méditerranéen, mistral", "Cuve, foudre", "Fruits noirs cuits, garrigue, réglisse ; alcool élevé"],
-  "Languedoc-Roussillon": ["Pic-Saint-Loup, Faugères, Corbières, Collioure", "Schistes, calcaires, galets", "Méditerranéen chaud et sec", "Cuve ou fût", "Fruits noirs mûrs, garrigue, épices"],
-  "Provence": ["Côtes de Provence, Bandol, Cassis", "Calcaire au nord, schistes et granit vers la côte", "Méditerranéen", "Cuve pour les rosés", "Rosé : pêche, agrumes. Bandol rouge : cuir, mûre, garrigue"],
-  "Cahors": ["Cahors", "Calcaires, argiles, terrasses du Lot", "Océanique chaud", "Fût", "Prune, mûre ; sombre et tannique"],
-  "Madiran": ["Madiran", "Argiles et galets", "Océanique chaud", "Fût", "Tanins très puissants, fruits noirs"] };
-let GEO = null, mapSel = null, mapFiltre = null;
+/* ---------------------------------------------------------------- 9. carte interactive des vignobles (data/vin_carte.json) */
+// couleurs par mode : région, cépage principal, géologie dominante, climat
+const MODES = {
+  region: { l: "Région", k: s => s.region, c: { "Champagne": "#ca8a04", "Alsace": "#f97316", "Lorraine": "#94a3b8", "Bourgogne": "#be123c", "Beaujolais": "#ec4899", "Jura": "#8b5cf6",
+    "Savoie": "#0e7490", "Loire": "#14b8a6", "Bordeaux": "#7f1d1d", "Sud-Ouest": "#84cc16", "Rhône": "#b45309", "Languedoc-Roussillon": "#1d4ed8", "Provence": "#38bdf8", "Corse": "#4d7c0f" } },
+  cepage: { l: "Cépage principal", k: (s, id) => CEP[id], c: { "Pinot noir et chardonnay": "#9f1239", "Chardonnay": "#eab308", "Gamay": "#ec4899", "Riesling et cépages d'Alsace": "#f97316",
+    "Savagnin, poulsard": "#8b5cf6", "Jacquère, mondeuse": "#0e7490", "Melon de Bourgogne": "#94a3b8", "Chenin et cabernet franc": "#14b8a6", "Sauvignon": "#84cc16",
+    "Cabernet sauvignon": "#1e3a8a", "Merlot": "#7c2d12", "Malbec, tannat, cépages du Sud-Ouest": "#4d7c0f", "Syrah": "#4c1d95", "Grenache et cépages méditerranéens": "#dc2626",
+    "Nielluccio, sciaccarellu": "#0891b2", "Clairette, muscat": "#fde047" } },
+  geologie: { l: "Géologie dominante", k: s => GEOL[s.geo][0], c: Object.fromEntries(Object.values({}).concat()) },
+  climat: { l: "Climat", k: s => CL[s.climat][0], c: {} }
+};
+const GEOL = { craie: ["Craie", "#e7e2b5"], calcaire: ["Calcaires (et marnes)", "#3b82f6"], marne: ["Marnes et argiles", "#a78bfa"], granite: ["Granite, roches cristallines", "#f472b6"],
+  schiste: ["Schistes, gneiss", "#475569"], graves: ["Graves (galets et graviers)", "#f59e0b"], galets: ["Galets roulés, sables", "#b45309"], argile: ["Argilo-calcaires, argiles", "#65a30d"],
+  tuffeau: ["Tuffeau, argiles à silex", "#facc15"], mosaique: ["Mosaïque (granit, grès, calcaires)", "#fb923c"] };
+MODES.geologie.c = Object.fromEntries(Object.values(GEOL));
+MODES.climat.c = Object.fromEntries(Object.values(CL));
+const CEP = { "cote-nuits": "Pinot noir et chardonnay", "cote-beaune": "Pinot noir et chardonnay", "chalonnais": "Pinot noir et chardonnay", "bourgogne": "Pinot noir et chardonnay", "champagne": "Pinot noir et chardonnay",
+  "chablis": "Chardonnay", "maconnais": "Chardonnay", "limoux": "Chardonnay", "beaujolais": "Gamay", "loire-amont": "Gamay", "lorraine": "Gamay", "alsace": "Riesling et cépages d'Alsace",
+  "jura": "Savagnin, poulsard", "savoie": "Jacquère, mondeuse", "nantais": "Melon de Bourgogne", "anjou": "Chenin et cabernet franc", "touraine": "Chenin et cabernet franc",
+  "centre-loire": "Sauvignon", "rive-gauche": "Cabernet sauvignon", "rive-droite": "Merlot", "bordeaux": "Merlot", "bergerac": "Merlot", "cahors": "Malbec, tannat, cépages du Sud-Ouest",
+  "pyrenees": "Malbec, tannat, cépages du Sud-Ouest", "toulousain": "Malbec, tannat, cépages du Sud-Ouest", "rhone-nord": "Syrah", "rhone-sud": "Grenache et cépages méditerranéens",
+  "rhone": "Grenache et cépages méditerranéens", "languedoc": "Grenache et cépages méditerranéens", "roussillon": "Grenache et cépages méditerranéens", "provence": "Grenache et cépages méditerranéens",
+  "corse": "Nielluccio, sciaccarellu", "diois": "Clairette, muscat" };
+// ce qu'il faut sentir, par sous-région (repris de la matrice, chapitre 10)
+const NEZ = { "champagne": "Pomme, agrumes, brioche, pain grillé ; bulles fines, grande acidité", "alsace": "Riesling : citron, pierre à fusil. Gewurztraminer : litchi, rose",
+  "chablis": "Citron, pomme verte, craie mouillée ; tranchant, salin", "cote-nuits": "Cerise, framboise, sous-bois", "cote-beaune": "Rouge : cerise, sous-bois. Blanc : beurre, noisette",
+  "chalonnais": "Fruits rouges et noirs, tanins plus fermes qu'en Côte d'Or", "maconnais": "Fruits blancs, fleurs, rondeur", "beaujolais": "Fraise, banane ; crus : cerise, pivoine",
+  "jura": "Vin jaune : noix, curry, pomme ; vif et oxydatif", "nantais": "Citron, iode, coquillage ; léger", "anjou": "Chenin : coing, miel, acidité vive", "touraine": "Chinon : framboise, poivron, crayon. Vouvray : coing, miel",
+  "centre-loire": "Pamplemousse, buis, bourgeon de cassis, fumé", "rive-gauche": "Cassis, cèdre, mine de crayon ; tanins serrés", "rive-droite": "Prune, mûre, truffe ; rond et souple",
+  "rhone-nord": "Mûre, violette, poivre noir, olive", "rhone-sud": "Fruits noirs cuits, garrigue, réglisse ; alcool élevé", "rhone": "Fruits rouges mûrs, épices",
+  "languedoc": "Fruits noirs mûrs, garrigue, épices", "roussillon": "Fruits noirs, épices ; vins doux naturels", "provence": "Rosé : pêche, agrumes. Bandol : cuir, mûre, garrigue",
+  "cahors": "Prune, mûre ; sombre et tannique", "pyrenees": "Madiran : tanins puissants. Jurançon : fruits exotiques, acidité" };
+const VILLES = [["Paris", 2.35, 48.86], ["Reims", 4.03, 49.26], ["Strasbourg", 7.75, 48.58], ["Colmar", 7.36, 48.08], ["Dijon", 5.04, 47.32], ["Beaune", 4.84, 47.02], ["Mâcon", 4.83, 46.31],
+  ["Lyon", 4.84, 45.76], ["Valence", 4.89, 44.93], ["Avignon", 4.81, 43.95], ["Montpellier", 3.88, 43.61], ["Perpignan", 2.9, 42.7], ["Marseille", 5.37, 43.3], ["Bordeaux", -0.58, 44.84],
+  ["Toulouse", 1.44, 43.6], ["Nantes", -1.55, 47.22], ["Angers", -0.55, 47.47], ["Tours", 0.69, 47.39], ["Chambéry", 5.92, 45.57], ["Ajaccio", 8.74, 41.93], ["Bastia", 9.45, 42.7]];
+let GEO = null, VC = null, mapMode = "region", mapSel = null, mapZoom = null, mapK = 1;
+const opt = { app: true, fleuves: true, villes: true };
+const fha = v => f0(v) + " ha";
 async function carte() {
   const el = $("#vn-map"); if (!el) return;
-  if (!GEO) { try { GEO = await fetch("data/departements.geo.json").then(r => r.json()); } catch (e) { return; } }
-  const w = Math.min(W(el), 720), h = Math.round(w * 0.92), narrow = w < 520;
+  if (!GEO || !VC) { try { [GEO, VC] = await Promise.all(["data/departements.geo.json", "data/vin_carte.json"].map(u => fetch(u).then(r => r.json()))); } catch (e) { el.innerHTML = `<p class="muted">Carte indisponible.</p>`; return; } }
+  if (!VC._ok) { // sens des anneaux : d3 attend l'extérieur dans le sens horaire ; un polygone inversé couvrirait toute la sphère
+    VC.zones.forEach(z => { z.geometry.coordinates.forEach(poly => { if (d3.geoArea({ type: "Polygon", coordinates: poly }) > 2 * Math.PI) poly.forEach(r => r.reverse()); }); });
+    VC._ok = true;
+  }
+  const S = VC.sousRegions, M = MODES[mapMode], col = id => M.c[M.k(S[id], id)] || "#999";
+  const w = W(el), h = Math.round(Math.min(w * 0.95, 900)), narrow = w < 560;
   const fr = { type: "FeatureCollection", features: GEO.features.filter(f => !/^97/.test(f.properties.code)) };
-  const proj = d3.geoConicConformal().parallels([44, 49]).rotate([-3, 0]).fitExtent([[8, 8], [w - 8, h - 8]], fr), path = d3.geoPath(proj);
-  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`);
-  svg.append("g").selectAll("path").data(fr.features).join("path").attr("d", path).attr("fill", css("--soft")).attr("stroke", css("--line")).attr("stroke-width", .6);
-  [44, 46, 48, 50].forEach(lat => { // parallèles
-    const pts = d3.range(-5, 9.6, .5).map(lo => proj([lo, lat]));
-    svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", css("--muted")).attr("stroke-dasharray", "2 4").attr("stroke-opacity", .6);
-    const p = proj([-4.6, lat]); svg.append("text").attr("x", Math.max(2, p[0])).attr("y", p[1] - 3).attr("font-size", 10.5).attr("fill", css("--muted")).text(lat + "° N");
+  const proj = d3.geoConicConformal().parallels([44, 49]).rotate([-3, 0]).fitExtent([[6, 6], [w - 34, h - 6]], fr), path = d3.geoPath(proj);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`).style("touch-action", "none").style("cursor", "grab");
+  const g = svg.append("g");
+  g.append("g").selectAll("path").data(fr.features).join("path").attr("d", path).attr("fill", css("--soft")).attr("stroke", css("--line")).attr("stroke-width", .6).attr("vector-effect", "non-scaling-stroke");
+  if (opt.fleuves) {
+    const gf = g.append("g").attr("fill", "none").attr("stroke", "#60a5fa").attr("stroke-opacity", .8).attr("stroke-width", 1.1).attr("vector-effect", "non-scaling-stroke");
+    VC.fleuves.forEach(f => f.l.forEach(l => gf.append("path").attr("d", d3.line()(l.map(p => proj(p)))).attr("vector-effect", "non-scaling-stroke")));
+  }
+  // zones délimitées
+  const gz = g.append("g");
+  VC.zones.forEach(z => {
+    const id = z.properties.id, on = mapSel === id;
+    gz.append("path").attr("d", path(z)).attr("fill", col(id)).attr("fill-opacity", mapSel && !on ? .35 : .9)
+      .attr("stroke", on ? css("--ink") : col(id)).attr("stroke-width", on ? 1.6 : 1.2).attr("data-on", on ? 1 : null).attr("vector-effect", "non-scaling-stroke").style("cursor", "pointer")
+      .on("pointermove", e => { const a = proche(e, id); tip(`<b>${S[id].nom}</b>${a ? `<br>${a.n} (${fha(a.ha)})` : ""}<br><span style="opacity:.75">${MODES[mapMode].l} : ${M.k(S[id], id)}</span>`, e); })
+      .on("pointerleave", untip).on("click", () => { mapSel = on ? null : id; untip(); carte(); });
   });
-  const dx = { "Côte d'Or": [8, -2], "Côte chalonnaise": [-8, 6, "end"], "Jura": [8, 2], "Beaujolais": [8, 4], "Chablis": [8, -2], "Sancerre": [-8, -2, "end"], "Rhône nord": [8, 2],
-    "Médoc, Pessac": [-8, 0, "end"], "Saint-Émilion, Pomerol": [8, 10], "Muscadet": [-8, -2, "end"], "Chinon, Vouvray": [0, -10, "middle"], "Madiran": [-8, 2, "end"], "Cahors": [8, 2] };
-  const COURT = { "Chinon, Vouvray": "Chinon", "Saint-Émilion, Pomerol": "St-Émilion", "Languedoc-Roussillon": "Languedoc", "Médoc, Pessac": "Médoc", "Côte chalonnaise": "Chalonnais" };
-  const dxn = { "Sancerre": [0, 12, "middle"], "Saint-Émilion, Pomerol": [-6, 12, "end"], "Languedoc-Roussillon": [-8, 4, "end"] };
-  const gD = svg.append("g"), gT = svg.append("g"), gH = svg.append("g");
-  REG.forEach(([n, lo, la, k, c]) => {
-    const [px, py] = proj([lo, la]), d = (narrow && dxn[n]) || dx[n] || [8, 3];
-    const off = mapFiltre && mapFiltre !== k, on = mapSel === n;
-    gH.append("circle").attr("cx", px).attr("cy", py).attr("r", 14).attr("fill", "transparent").style("cursor", "pointer")
-      .on("pointermove", e => tip(`<b>${n}</b><br>${CL[k][0]}<br>${c}<br><span style="opacity:.75">Cliquer pour la fiche</span>`, e)).on("pointerleave", untip)
-      .on("click", () => { mapSel = n; untip(); carte(); });
-    gD.append("circle").attr("cx", px).attr("cy", py).attr("r", (narrow ? 5 : 6.5) + (on ? 3 : 0)).attr("fill", CL[k][1]).attr("opacity", off ? .2 : 1)
-      .attr("stroke", on ? css("--ink") : (css("--surface") || "#fff")).attr("stroke-width", on ? 2.5 : 1.5).attr("pointer-events", "none");
-    gT.append("text").attr("x", px + d[0]).attr("y", py + d[1]).attr("dy", ".35em").attr("text-anchor", d[2] || "start").attr("font-size", narrow ? 10 : 12).attr("font-weight", 600)
-      .attr("paint-order", "stroke").attr("stroke", css("--bg") || "#fff").attr("stroke-width", 3).attr("opacity", off ? .25 : 1).attr("pointer-events", "none").text(narrow ? COURT[n] || n : n);
+  // Champagne : secteurs (pas de délimitation parcellaire dans le jeu INAO)
+  VC.champagne.forEach(([n, lo, la]) => {
+    const [x, y] = proj([lo, la]);
+    g.append("circle").attr("cx", x).attr("cy", y).attr("r", 5).attr("data-r", 5).attr("fill", col("champagne")).attr("stroke", "#fff").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke").attr("class", "vn-pt").style("cursor", "pointer")
+      .on("pointermove", e => tip(`<b>Champagne : ${n}</b><br><span style="opacity:.75">secteur (aire non délimitée à la parcelle dans le jeu INAO)</span>`, e)).on("pointerleave", untip)
+      .on("click", () => { mapSel = "champagne"; carte(); });
   });
-  el.replaceChildren(svg.node());
-  const L = $("#vn-map-legend");
-  if (L) { L.innerHTML = `<span class="muted">Filtrer :</span>` + Object.entries(CL).map(([k, [l, c]]) => `<button type="button" data-k="${k}" class="vn-f" style="border:1px solid ${mapFiltre === k ? c : "var(--line)"};background:${mapFiltre === k ? c + "22" : "transparent"};color:inherit;border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit;font-size:.8rem"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:5px;border:0"></i>${l}</button>`).join("")
-      + (mapFiltre ? `<button type="button" data-k="" class="vn-f" style="border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:.8rem">tout afficher</button>` : "");
-    L.querySelectorAll(".vn-f").forEach(b => b.onclick = () => { mapFiltre = b.dataset.k || null; carte(); }); }
+  // villes
+  const gv = g.append("g").attr("pointer-events", "none");
+  if (opt.villes) VILLES.forEach(([n, lo, la]) => { const [x, y] = proj([lo, la]);
+    gv.append("circle").attr("cx", x).attr("cy", y).attr("r", 2.5).attr("data-r", 2.5).attr("fill", css("--ink")).attr("class", "vn-pt");
+    gv.append("text").attr("x", x).attr("y", y).attr("data-x", x).attr("data-y", y).attr("font-size", 10.5).attr("fill", css("--muted")).attr("class", "vn-lab").attr("paint-order", "stroke").attr("stroke", css("--bg")).attr("stroke-width", 3).text(n); });
+  // noms d'appellations : plus on zoome, plus on en montre
+  const ga = g.append("g").attr("pointer-events", "none");
+  const drawApps = () => {
+    ga.selectAll("*").remove(); if (!opt.app) return;
+    const seuil = (narrow ? 9000 : 5000) / (mapK * mapK), placed = [];
+    VC.appellations.forEach(a => {
+      if (a.ha < seuil && !(mapSel && a.sz === mapSel && a.ha * 4 > seuil)) return;
+      const [x, y] = proj([a.x, a.y]), fs = 11 / mapK, wd = a.n.length * fs * .52;
+      if (placed.some(p => Math.abs(p[0] - x) < (p[2] + wd) / 2 && Math.abs(p[1] - y) < fs * 1.2)) return;
+      placed.push([x, y, wd]);
+      ga.append("text").attr("x", x).attr("y", y).attr("text-anchor", "middle").attr("font-size", fs).attr("font-weight", 600).attr("paint-order", "stroke")
+        .attr("stroke", css("--bg")).attr("stroke-width", 2.6 / mapK).text(a.n.replace(/ ou .*/, ""));
+    });
+  };
+  const rescale = k => { mapK = k; g.selectAll(".vn-pt").attr("r", function () { return +this.dataset.r / k; });
+    g.selectAll(".vn-lab").attr("font-size", 10.5 / k).attr("stroke-width", 3 / k).attr("x", function () { return +this.dataset.x + 5 / k; }).attr("y", function () { return +this.dataset.y - 4 / k; });
+    gz.selectAll("path").attr("stroke-width", function () { return this.dataset.on ? 1.6 : 1.2; }); drawApps(); };
+  mapZoom = d3.zoom().scaleExtent([1, 14]).translateExtent([[0, 0], [w, h]]).on("zoom", e => { g.attr("transform", e.transform); if (Math.abs(e.transform.k - mapK) > .05) rescale(e.transform.k); })
+    .on("start", () => svg.style("cursor", "grabbing")).on("end", () => svg.style("cursor", "grab"));
+  svg.call(mapZoom).on("dblclick.zoom", null);
+  const prev = el.__t; el.replaceChildren(svg.node());
+  if (prev) svg.call(mapZoom.transform, prev); else rescale(1);
+  svg.on("wheel.save mouseup.save touchend.save", () => { el.__t = d3.zoomTransform(svg.node()); });
+  el.__zoomTo = id => { // centrer sur une sous-région
+    const z = VC.zones.find(f => f.properties.id === id); if (!z) return;
+    const [[x0, y0], [x1, y1]] = path.bounds(z), k = Math.min(10, .8 / Math.max((x1 - x0) / w, (y1 - y0) / h));
+    const t = d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    svg.transition().duration(600).call(mapZoom.transform, t).on("end", () => { el.__t = t; });
+  };
+  function proche(e, id) { // appellation la plus proche du pointeur dans la sous-région
+    const t = d3.zoomTransform(svg.node()), [px, py] = t.invert(d3.pointer(e, svg.node()));
+    let best = null, bd = Infinity;
+    VC.appellations.forEach(a => { if (a.sz !== id) return; const [x, y] = proj([a.x, a.y]), d = (x - px) ** 2 + (y - py) ** 2; if (d < bd) { bd = d; best = a; } });
+    return best;
+  }
+  controles(); fiche();
+}
+function controles() {
+  const C = $("#vn-map-ctl"); if (!C) return;
+  const btn = (on, attrs, txt) => `<button type="button" ${attrs} style="border:1px solid ${on ? "var(--ink)" : "var(--line)"};background:${on ? "var(--ink)" : "transparent"};color:${on ? "var(--bg)" : "inherit"};border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;font:inherit;font-size:.82rem">${txt}</button>`;
+  C.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="muted" style="font-size:.82rem">Colorer par :</span>${Object.entries(MODES).map(([k, m]) => btn(mapMode === k, `data-mode="${k}"`, m.l)).join("")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px"><span class="muted" style="font-size:.82rem">Afficher :</span>${[["app", "Appellations"], ["fleuves", "Fleuves"], ["villes", "Villes"]].map(([k, l]) => btn(opt[k], `data-opt="${k}"`, (opt[k] ? "✓ " : "") + l)).join("")}
+    <span style="flex:1"></span>${btn(false, 'data-z="in" aria-label="Zoomer"', "+")}${btn(false, 'data-z="out" aria-label="Dézoomer"', "−")}${btn(false, 'data-z="reset"', "France entière")}</div>`;
+  C.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mapMode = b.dataset.mode; carte(); });
+  C.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { opt[b.dataset.opt] = !opt[b.dataset.opt]; carte(); });
+  C.querySelectorAll("[data-z]").forEach(b => b.onclick = () => {
+    const s = d3.select("#vn-map svg"); if (!mapZoom || s.empty()) return;
+    const z = b.dataset.z; if (z === "reset") { mapSel = null; $("#vn-map").__t = null; carte(); return; }
+    s.transition().duration(300).call(mapZoom.scaleBy, z === "in" ? 1.8 : 1 / 1.8).on("end", () => { $("#vn-map").__t = d3.zoomTransform(s.node()); });
+  });
+  const L = $("#vn-map-legend"); if (!L) return;
+  const M = MODES[mapMode], present = new Set(Object.keys(VC.sousRegions).map(id => M.k(VC.sousRegions[id], id)));
+  L.innerHTML = Object.entries(M.c).filter(([l]) => present.has(l)).map(([l, c]) => `<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${c};border:0;opacity:1"></i>${l}</span>`).join("")
+    + (opt.fleuves ? `<span><i style="border-top:2px solid #60a5fa;width:16px;opacity:1"></i>Fleuves</span>` : "");
+}
+function fiche() {
   const F = $("#vn-map-fiche"); if (!F) return;
-  const r = REG.find(x => x[0] === mapSel);
-  if (!r) { F.innerHTML = `<p class="muted" style="margin:0">Cliquer sur un vignoble pour afficher sa fiche.</p>`; return; }
-  const [n, , , k, cep] = r, f = FICHE[n] || [];
-  F.innerHTML = `<p style="margin:0 0 6px"><b style="font-size:1.05rem">${n}</b> <span style="color:${CL[k][1]};font-weight:600;margin-left:6px">${CL[k][0]}</span></p>
+  if (!mapSel) { F.innerHTML = `<p style="margin:0 0 6px"><b>Mode d'emploi</b></p><ul style="margin:0;padding-left:1.1em"><li>Cliquer sur une zone pour sa fiche : cépages, géologie, climat, appellations.</li><li>Molette ou pincement pour zoomer ; les noms des appellations apparaissent en zoomant.</li><li>Changer la couleur : région, cépage, géologie, climat.</li></ul>
+    <p class="muted" style="margin:8px 0 0;font-size:.8rem">${VC.appellations.length} appellations délimitées à la parcelle, regroupées en ${VC.zones.length} sous-régions.</p>`; return; }
+  const s = VC.sousRegions[mapSel], apps = VC.appellations.filter(a => a.sz === mapSel);
+  F.innerHTML = `<p style="margin:0 0 4px"><b style="font-size:1.05rem">${s.nom}</b></p><p class="muted" style="margin:0 0 8px;font-size:.82rem">${s.region}</p>
     <ul style="margin:0;padding-left:1.1em">
-      <li><b>Appellations repères</b> : ${f[0] || "–"}</li>
-      <li><b>Cépages</b> : ${cep}</li>
-      <li><b>Sol</b> : ${f[1] || "–"}</li>
-      <li><b>Climat</b> : ${f[2] || "–"}</li>
-      <li><b>Élevage typique</b> : ${f[3] || "–"}</li>
-      <li><b>Ce qu'il faut sentir</b> : ${f[4] || "–"}</li></ul>`;
+      <li><b>Cépages</b> : ${s.cepages}</li>
+      <li><b>Géologie</b> : ${s.geol}</li>
+      <li><b>Climat</b> : <span style="color:${CL[s.climat][1]};font-weight:600">${CL[s.climat][0]}</span></li>
+      ${NEZ[mapSel] ? `<li><b>Ce qu'il faut sentir</b> : ${NEZ[mapSel]}</li>` : ""}</ul>
+    ${apps.length ? `<p style="margin:10px 0 4px"><b>${apps.length} appellation${apps.length > 1 ? "s" : ""}</b> <span class="muted" style="font-size:.8rem">(surface délimitée)</span></p>
+    <p style="margin:0;font-size:.85rem;line-height:1.6">${apps.slice(0, 24).map(a => `${a.n.replace(/ ou .*/, "")} <span class="muted">${fha(a.ha)}</span>`).join(" · ")}${apps.length > 24 ? ` · <span class="muted">et ${apps.length - 24} autres</span>` : ""}</p>` : `<p class="muted" style="margin:10px 0 0;font-size:.85rem">Pas de délimitation parcellaire publiée dans le jeu de l'INAO : secteurs indiqués par des points.</p>`}
+    <p style="margin:10px 0 0"><button type="button" id="vn-zoomto" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;font:inherit;font-size:.82rem">Zoomer sur cette zone</button></p>`;
+  const b = $("#vn-zoomto"); if (b) b.onclick = () => $("#vn-map").__zoomTo?.(mapSel);
 }
 
 /* ---------------------------------------------------------------- 12. carte des styles */
