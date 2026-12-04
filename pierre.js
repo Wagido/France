@@ -101,12 +101,57 @@ function coupe() {
   el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${col},minmax(0,1fr));gap:14px">${titres.map((t, k) => `<figure style="margin:0"><figcaption style="font-size:.85rem;font-weight:600;margin:0 0 6px">${t}</figcaption>${panneau(k, w)}</figure>`).join("")}</div>`;
 }
 
+// le cycle des deux croûtes : dorsale (croûte océanique) → subduction (eau, fusion) → granite du continent
+function cycle() {
+  const el = $("#ro-cycle"); if (!el) return;
+  const w = Math.min(W(el), 960), narrow = w < 640, k = 1000 / w, fs = px => (px * k).toFixed(1), H = 380, mer = 70;
+  const C = { mer: COUL.mer, ocea: COUL.ocea, cont: COUL.cont, contT: COUL.contTrait, man: "#e7ebe2", manT: "#c9d1bf", magma: "#dc2626", gran: "#e7b9a6", eau: "#2563eb" };
+  const ink = css("--ink"), mut = css("--muted");
+  const line = d3.line().curve(d3.curveMonotoneX), lc = d3.line().curve(d3.curveBasis);
+  // fond océanique : haut à la dorsale (x=170), plus profond en s'éloignant, fosse à x=640
+  const fond = [[0, 150], [90, 138], [170, 112], [250, 138], [420, 158], [600, 168]];
+  const slabTop = [[600, 168], [640, 178], [700, 200], [780, 240], [860, 300], [920, 380]];
+  const cont = [[700, 196], [668, 100], [676, 70], [700, 58], [740, 54], [785, 26], [800, 26], [830, 52], [1000, 52], [1000, 222], [900, 228], [800, 214], [720, 196]];
+  const plaque = lc([...fond.slice(0, -1), [560, 166], ...slabTop.slice(1)].map(([x, y]) => [x, y + 8]));
+  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${fs(o.s || 12)}" font-weight="${o.b ? 650 : 450}" style="fill:${o.c || ink}"${o.halo ? ` paint-order="stroke" stroke="${o.halo}" stroke-width="${fs(3)}"` : ""}>${t}</text>`;
+  const N = (x, y, n) => `<circle cx="${x}" cy="${y}" r="${fs(11)}" fill="${ink}"></circle><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="${fs(12)}" font-weight="700" style="fill:${css("--bg") || "#fff"}">${n}</text>`;
+  const fl = (d, c, wd = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${fs(wd)}" marker-end="url(#ro-cy-${c === C.eau ? "e" : c === C.magma ? "m" : "g"})"></path>`;
+  const mk = (id, c) => `<marker id="ro-cy-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" fill="${c}"></path></marker>`;
+  const eau = `M0,${mer}L676,${mer}L668,100L700,200L640,190` + "L" + [...fond].reverse().map(([x, y]) => [x, y + 10].join(",")).join("L") + "Z";
+  let s = `<svg viewBox="0 0 1000 ${H}" role="img" aria-label="Coupe : dorsale, plaque océanique, subduction sous un continent">
+    <defs>${mk("e", C.eau)}${mk("m", C.magma)}${mk("g", mut)}<clipPath id="ro-cy-clip"><rect width="1000" height="${H}" rx="${fs(10)}"></rect></clipPath></defs>
+    <g clip-path="url(#ro-cy-clip)">
+    <rect width="1000" height="${H}" fill="${C.man}"></rect>
+    <path d="${eau}" fill="${C.mer}"></path>
+    <path d="M0,${mer}L1000,${mer}" stroke="${COUL.merTrait}" stroke-width="${fs(1.2)}" stroke-dasharray="4 3"></path>
+    <path d="${plaque}" fill="none" stroke="${C.ocea}" stroke-width="16" stroke-linejoin="round"></path>
+    <path d="M${cont.map(p => p.join(",")).join("L")}Z" fill="${C.cont}" stroke="${C.contT}" stroke-width="${fs(1)}"></path>
+    <ellipse cx="860" cy="150" rx="46" ry="30" fill="${C.gran}" stroke="#c98f78" stroke-width="${fs(1)}"></ellipse>
+    <path d="M170,113 L140,260 L200,260 Z" fill="${C.magma}" opacity=".18"></path>
+    <path d="M170,128 C160,150 155,175 170,200 C185,175 180,150 170,128Z" fill="${C.magma}" opacity=".85"></path>
+    ${fl("M120,330 C130,280 150,240 162,210", mut, 1.6)}${fl("M220,330 C210,280 190,240 178,210", mut, 1.6)}
+    ${fl("M240,100 L330,100", mut)}${fl("M100,100 L30,100", mut)}${fl("M450,140 L540,146", mut)}
+    <g fill="${C.eau}">${[[770, 252], [785, 240], [800, 262], [812, 248]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${fs(3.2)}"></circle>`).join("")}</g>
+    ${fl("M800,236 C796,226 794,222 792,216", C.eau, 1.6)}
+    <path d="M790,212 C780,200 786,190 795,188 C806,190 812,200 802,212Z" fill="${C.magma}" opacity=".85"></path>
+    ${fl("M800,186 C815,175 828,168 836,162", C.magma, 1.8)}${fl("M792,186 C792,120 792,70 792,34", C.magma, 1.8)}
+    </g>`;
+  if (!narrow) s += T(170, 100, "dorsale", { b: 1, halo: C.mer }) + T(420, 92, "océan", { b: 1, c: "#1e3a8a" }) + T(620, 160, "fosse", { b: 1, a: "end", halo: C.mer })
+    + T(900, 44, "continent", { b: 1 }) + T(860, 154, "granite", { b: 1 }) + T(790, 16, "volcan", { b: 1 })
+    + T(400, 192, "croûte océanique : basalte, ≈ 5 km", { s: 11.5 }) + T(930, 200, "croûte continentale", { s: 11.5, a: "end" })
+    + T(14, 372, "manteau : péridotite, plus dense", { s: 11.5, a: "start", c: mut }) + T(30, 92, "", {})
+  s += N(220, 200, 1) + N(500, 125, 2) + N(840, 270, 3) + N(905, 105, 4) + N(960, 180, 5);
+  const L = [["Croûte océanique (basalte)", C.ocea], ["Croûte continentale", C.cont], ["Granite", C.gran], ["Magma", C.magma], ["Eau relâchée", C.eau], ["Manteau (péridotite)", C.man]];
+  const leg = `<div class="legend" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;margin-top:8px">${L.map(([l, c]) => `<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${c};border:1px solid ${css("--line")};margin-right:5px;vertical-align:-1px"></i>${l}</span>`).join("")}</div>`;
+  el.innerHTML = s + "</svg>" + leg;
+}
+
 async function init() {
   if (!window.d3 || !window.TH) { setTimeout(init, 100); return; }
   if (!$("#ro-pierres")) return;
-  try { coupe(); } catch (e) { console.error(e); }
+  try { coupe(); cycle(); } catch (e) { console.error(e); }
   if (!(await charger())) return;
-  const draw = () => { try { coupe(); carte(); co2(); } catch (e) { console.error(e); } };
+  const draw = () => { try { coupe(); cycle(); carte(); co2(); } catch (e) { console.error(e); } };
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
   draw();
 }
