@@ -2043,19 +2043,19 @@
   "fr": [
    {
     "annee": 1980,
-    "pertes": 165
+    "pertes": 166
    },
    {
     "annee": 1981,
-    "pertes": 57
+    "pertes": 58
    },
    {
     "annee": 1982,
-    "pertes": 523
+    "pertes": 529
    },
    {
     "annee": 1983,
-    "pertes": 3567
+    "pertes": 3606
    },
    {
     "annee": 1984,
@@ -2063,351 +2063,355 @@
    },
    {
     "annee": 1985,
-    "pertes": 407
+    "pertes": 412
    },
    {
     "annee": 1986,
-    "pertes": 88
+    "pertes": 89
    },
    {
     "annee": 1987,
-    "pertes": 2788
+    "pertes": 2820
    },
    {
     "annee": 1988,
-    "pertes": 1163
+    "pertes": 1177
    },
    {
     "annee": 1989,
-    "pertes": 2667
+    "pertes": 2697
    },
    {
     "annee": 1990,
-    "pertes": 5575
+    "pertes": 5638
    },
    {
     "annee": 1991,
-    "pertes": 1466
+    "pertes": 1482
    },
    {
     "annee": 1992,
-    "pertes": 1438
+    "pertes": 1453
    },
    {
     "annee": 1993,
-    "pertes": 2950
+    "pertes": 2983
    },
    {
     "annee": 1994,
-    "pertes": 12383
+    "pertes": 12525
    },
    {
     "annee": 1995,
-    "pertes": 2742
+    "pertes": 2772
    },
    {
     "annee": 1996,
-    "pertes": 897
+    "pertes": 907
    },
    {
     "annee": 1997,
-    "pertes": 616
+    "pertes": 623
    },
    {
     "annee": 1998,
-    "pertes": 949
+    "pertes": 960
    },
    {
     "annee": 1999,
-    "pertes": 19205
+    "pertes": 19410
    },
    {
     "annee": 2000,
-    "pertes": 1192
+    "pertes": 1204
    },
    {
     "annee": 2001,
-    "pertes": 927
+    "pertes": 937
    },
    {
     "annee": 2002,
-    "pertes": 2254
+    "pertes": 2279
    },
    {
     "annee": 2003,
-    "pertes": 6820
+    "pertes": 7639
    },
    {
     "annee": 2004,
-    "pertes": 51
+    "pertes": 52
    },
    {
     "annee": 2005,
-    "pertes": 3594
+    "pertes": 3634
    },
    {
     "annee": 2006,
-    "pertes": 255
+    "pertes": 257
    },
    {
     "annee": 2007,
-    "pertes": 571
+    "pertes": 577
    },
    {
     "annee": 2008,
-    "pertes": 538
+    "pertes": 544
    },
    {
     "annee": 2009,
-    "pertes": 3205
+    "pertes": 6273
    },
    {
     "annee": 2010,
-    "pertes": 5377
+    "pertes": 5438
    },
    {
     "annee": 2011,
-    "pertes": 2345
+    "pertes": 2370
    },
    {
     "annee": 2012,
-    "pertes": 1709
+    "pertes": 1729
    },
    {
     "annee": 2013,
-    "pertes": 1919
+    "pertes": 1941
    },
    {
     "annee": 2014,
-    "pertes": 2937
+    "pertes": 2971
    },
    {
     "annee": 2015,
-    "pertes": 829
+    "pertes": 838
    },
    {
     "annee": 2016,
-    "pertes": 3061
+    "pertes": 3094
    },
    {
     "annee": 2017,
-    "pertes": 6433
+    "pertes": 6504
    },
    {
     "annee": 2018,
-    "pertes": 3468
+    "pertes": 3507
    },
    {
     "annee": 2019,
-    "pertes": 5807
+    "pertes": 5873
    },
    {
     "annee": 2020,
-    "pertes": 4848
+    "pertes": 4900
    },
    {
     "annee": 2021,
-    "pertes": 6203
+    "pertes": 6271
    },
    {
     "annee": 2022,
-    "pertes": 8915
+    "pertes": 9432
    },
    {
     "annee": 2023,
-    "pertes": 3258
+    "pertes": 4799
    },
    {
     "annee": 2024,
-    "pertes": 1942
+    "pertes": 1952
+   },
+   {
+    "annee": 2025,
+    "pertes": 10296
    }
   ],
   "pays": [
    {
     "code": "EU27_2020",
     "nom": "Moyenne de l'Union européenne",
-    "annee": 2024,
-    "v": 49.0
+    "annee": 2025,
+    "v": 55.0
    },
    {
     "code": "BE",
     "nom": "Belgique",
-    "annee": 2024,
-    "v": 47.0
+    "annee": 2025,
+    "v": 49.0
    },
    {
     "code": "BG",
     "nom": "Bulgarie",
-    "annee": 2024,
-    "v": 29.0
+    "annee": 2025,
+    "v": 37.0
    },
    {
     "code": "CZ",
     "nom": "Tchéquie",
-    "annee": 2024,
-    "v": 63.0
+    "annee": 2025,
+    "v": 74.0
    },
    {
     "code": "DK",
     "nom": "Danemark",
-    "annee": 2024,
-    "v": 39.0
+    "annee": 2025,
+    "v": 40.0
    },
    {
     "code": "DE",
     "nom": "Allemagne",
-    "annee": 2024,
-    "v": 67.0
+    "annee": 2025,
+    "v": 70.0
    },
    {
     "code": "EE",
     "nom": "Estonie",
-    "annee": 2024,
-    "v": 9.0
+    "annee": 2025,
+    "v": 18.0
    },
    {
     "code": "IE",
     "nom": "Irlande",
-    "annee": 2024,
-    "v": 25.0
+    "annee": 2025,
+    "v": 34.0
    },
    {
     "code": "EL",
     "nom": "Grèce",
-    "annee": 2024,
-    "v": 40.0
+    "annee": 2025,
+    "v": 60.0
    },
    {
     "code": "ES",
     "nom": "Espagne",
-    "annee": 2024,
-    "v": 50.0
+    "annee": 2025,
+    "v": 63.0
    },
    {
     "code": "FR",
     "nom": "France",
-    "annee": 2024,
-    "v": 50.0
+    "annee": 2025,
+    "v": 57.0
    },
    {
     "code": "HR",
     "nom": "Croatie",
-    "annee": 2024,
-    "v": 41.0
+    "annee": 2025,
+    "v": 44.0
    },
    {
     "code": "IT",
     "nom": "Italie",
-    "annee": 2024,
-    "v": 68.0
+    "annee": 2025,
+    "v": 78.0
    },
    {
     "code": "CY",
     "nom": "Chypre",
-    "annee": 2024,
-    "v": 15.0
+    "annee": 2025,
+    "v": 33.0
    },
    {
     "code": "LV",
     "nom": "Lettonie",
-    "annee": 2024,
-    "v": 22.0
+    "annee": 2025,
+    "v": 33.0
    },
    {
     "code": "LT",
     "nom": "Lituanie",
-    "annee": 2024,
-    "v": 24.0
+    "annee": 2025,
+    "v": 28.0
    },
    {
     "code": "LU",
     "nom": "Luxembourg",
-    "annee": 2024,
+    "annee": 2025,
     "v": 27.0
    },
    {
     "code": "HU",
     "nom": "Hongrie",
-    "annee": 2024,
-    "v": 28.0
+    "annee": 2025,
+    "v": 29.0
    },
    {
     "code": "MT",
     "nom": "Malte",
-    "annee": 2024,
+    "annee": 2025,
     "v": 5.0
    },
    {
     "code": "NL",
     "nom": "Pays-Bas",
-    "annee": 2024,
-    "v": 18.0
+    "annee": 2025,
+    "v": 15.0
    },
    {
     "code": "AT",
     "nom": "Autriche",
-    "annee": 2024,
-    "v": 67.0
+    "annee": 2025,
+    "v": 72.0
    },
    {
     "code": "PL",
     "nom": "Pologne",
-    "annee": 2024,
-    "v": 19.0
+    "annee": 2025,
+    "v": 20.0
    },
    {
     "code": "PT",
     "nom": "Portugal",
-    "annee": 2024,
-    "v": 51.0
+    "annee": 2025,
+    "v": 53.0
    },
    {
     "code": "RO",
     "nom": "Roumanie",
-    "annee": 2024,
-    "v": 41.0
+    "annee": 2025,
+    "v": 53.0
    },
    {
     "code": "SI",
     "nom": "Slovénie",
-    "annee": 2024,
-    "v": 240.0
+    "annee": 2025,
+    "v": 248.0
    },
    {
     "code": "SK",
     "nom": "Slovaquie",
-    "annee": 2024,
-    "v": 15.0
+    "annee": 2025,
+    "v": 16.0
    },
    {
     "code": "FI",
     "nom": "Finlande",
-    "annee": 2024,
-    "v": 4.0
+    "annee": 2025,
+    "v": 5.0
    },
    {
     "code": "SE",
     "nom": "Suède",
-    "annee": 2024,
-    "v": 12.0
+    "annee": 2025,
+    "v": 13.0
    },
    {
     "code": "NO",
     "nom": "Norvège",
-    "annee": 2024,
-    "v": 17.0
+    "annee": 2025,
+    "v": 15.0
    },
    {
     "code": "CH",
     "nom": "Suisse",
-    "annee": 2024,
-    "v": 58.0
+    "annee": 2025,
+    "v": 60.0
    },
    {
     "code": "IS",
     "nom": "Islande",
-    "annee": 2024,
-    "v": 2.0
+    "annee": 2025,
+    "v": 3.0
    }
   ]
  },
