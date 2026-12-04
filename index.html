@@ -140,6 +140,7 @@
       <a href="#voile">Voile et aérodynamique</a>
       <a href="#vin">Le vin</a>
       <a href="#fromage">Le fromage</a>
+      <a href="#pain">Le pain</a>
     </nav>
     <nav class="tabs" data-group="sources-g" aria-label="Sources" hidden>
       <a href="#sources">Sources</a>
@@ -9702,6 +9703,69 @@ for snr_db in (10, 15, 20):
   </ul>
 </section>
 
+<section id="pain" class="panel">
+  <div class="panel-head"><h2>Le pain expliqué à un ingénieur : farine, eau, sel et microbes <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Le pain est le cousin de la bière : de l'amidon de céréale, de l'eau et une levure. Mais au lieu de dissoudre les sucres dans un liquide, on enferme le gaz de la fermentation dans une pâte élastique, puis on la cuit. Quatre ingrédients, trois transformations : le gluten, la fermentation, la cuisson.</p>
+
+  <h2 id="pa-partie1" class="cr-partie">I. Ce qui se passe dans la pâte</h2>
+
+  <h3 id="pa-modele" class="ag-part">1. Le modèle : un ballon qui se gonfle, puis se fige</h3>
+  <p>La farine de blé contient surtout de l'amidon, et des protéines qui, mouillées et travaillées, s'accrochent les unes aux autres : c'est le <b>gluten</b>. Il forme un réseau élastique, comme la paroi d'un ballon. La levure produit du gaz carbonique, que ce réseau retient : la pâte gonfle. À la cuisson, la chaleur dilate le gaz, l'amidon se gélifie et fige la mie, et la surface brunit en croûte.</p>
+  <div id="pa-flux" class="chart"></div>
+  <ul>
+    <li><b>Sans gluten, pas de mie alvéolée.</b> Le seigle, le riz ou le sarrasin forment un réseau faible ou nul : leurs pains sont denses.</li>
+    <li><b>Le sel</b> donne du goût, mais aussi de la tenue au réseau de gluten et ralentit un peu la fermentation.</li>
+    <li><b>La croûte</b> est la seule partie qui dépasse 100 °C : l'eau de la mie l'empêche de chauffer davantage. C'est là que se forment les arômes grillés, par les mêmes réactions que dans une viande saisie.</li>
+  </ul>
+
+  <h3 id="pa-levain" class="ag-part">2. Levure ou levain : une espèce ou une communauté</h3>
+  <p><b>La levure de boulanger</b> est une seule espèce, <i>Saccharomyces cerevisiae</i>, la même que celle du vin et de la bière, cultivée en usine. Elle est rapide et régulière. <b>Le levain</b> est un mélange de farine et d'eau qu'on entretient en le nourrissant : une communauté sauvage. Les bactéries y sont dix à cent fois plus nombreuses que les levures ; elles produisent des acides lactique et acétique, qui donnent au pain son goût acidulé et l'aident à se conserver, tandis que les levures font le gaz (<a href="https://espace-sciences.org/sciences-ouest/338/dossier/le-monde-des-pains-au-levain" target="_blank" rel="noopener">Espace des sciences, d'après INRAE, 2017</a>).</p>
+  <p>On trouve dans la plupart des levains français la bactérie <i>Lactobacillus sanfranciscensis</i>, et, à côté de la levure classique, des levures du genre <i>Kazachstania</i> ; les chercheurs en ont découvert deux espèces nouvelles dans des levains d'artisans. Ils étudient même s'il existe un « terroir du pain », selon la variété de blé (Espace des sciences, 2017).</p>
+
+  <h2 id="pa-partie2" class="cr-partie">II. La farine et la loi</h2>
+
+  <h3 id="pa-types" class="ag-part">3. Lire un type de farine</h3>
+  <p>Le chiffre d'une farine (T55, T65…) mesure ses <b>cendres</b> : ce qu'il reste quand on la brûle, c'est-à-dire les minéraux, surtout présents dans l'enveloppe du grain, le son. Plus le chiffre est élevé, plus la farine garde d'enveloppe : plus elle est bise, riche en fibres et en minéraux, et moins elle lève.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Type</th><th>Cendres (% de la matière sèche)</th><th>Nom</th><th>Usage</th></tr></thead><tbody>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fbf7ee;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T45</b></td><td>moins de 0,50</td><td>Farine blanche</td><td>Pâtisserie</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#f6efe0;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T55</b></td><td>0,50 à 0,60</td><td>Farine blanche</td><td>Pain courant, biscottes, viennoiseries</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#efe4cc;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T65</b></td><td>0,62 à 0,75</td><td>Farine blanche</td><td>Pain de tradition française</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#dcc9a3;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T80</b></td><td>0,75 à 0,90</td><td>Farine bise</td><td>Pain bis, pain de campagne</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#c2a578;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T110</b></td><td>1,00 à 1,20</td><td>Farine semi-complète</td><td>Pains bis et complets</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#9c7b4f;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T150</b></td><td>plus de 1,40</td><td>Farine complète</td><td>Pain complet</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Types définis par l'arrêté du 13 juillet 1963 ; tableau du <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-2d4af2a0-4aa8-4ae2-9182-a99510800702/telechargement" target="_blank" rel="noopener">cahier des charges du Label Rouge LA 05/14</a> (2025).</p>
+
+  <h3 id="pa-loi" class="ag-part">4. Ce que garantit le nom du pain</h3>
+  <ul>
+    <li><b>« Pain de tradition française »</b> : le décret n° 93-1074 du 13 septembre 1993 interdit pour ce nom la surgélation et les additifs (émulsifiants, colorants, conservateurs). Le même décret encadre « pain maison » et « au levain » (<a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE9814.pdf" target="_blank" rel="noopener">réponse du ministère à la question n° 9814, Assemblée nationale</a>).</li>
+    <li><b>Le pain courant</b>, sans mention, peut contenir jusqu'à 14 additifs : acide ascorbique, lécithine de soja, mono- et diglycérides d'acides gras, acides lactique ou acétique contre la mie « filante » (<a href="https://info.agriculture.gouv.fr/boagri/document_administratif-66627156-d9d7-48b6-890e-6493e926e70f/telechargement" target="_blank" rel="noopener">cahier des charges du Label Rouge LA 20/06</a>).</li>
+    <li><b>Ce que la loi ne dit pas</b> : rien sur la qualité nutritionnelle. La plupart des pains sont faits de farine blanche ; des députés demandent un nom qui imposerait une farine T80 au moins, un levain naturel et moins de sel (même question parlementaire).</li>
+  </ul>
+
+  <h2 id="pa-partie3" class="cr-partie">III. En pratique</h2>
+
+  <h3 id="pa-calcul" class="ag-part">5. Le calculateur du boulanger</h3>
+  <p>Les boulangers comptent tout en pourcentage du poids de farine : c'est le « pourcentage du boulanger ». Le réglage clé est l'<b>hydratation</b>, l'eau rapportée à la farine. Plus il y a d'eau, plus la mie est alvéolée, et plus la pâte est difficile à travailler. Commencez vers 65 %, montez par pas de 5 points.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:8px 0">
+    <label>Farine <input type="range" id="pa-farine" min="250" max="2000" step="50" value="500" style="width:160px;vertical-align:middle"> <b id="pa-farine-v"></b></label>
+    <label>Hydratation <input type="range" id="pa-hyd" min="55" max="85" step="1" value="68" style="width:160px;vertical-align:middle"> <b id="pa-hyd-v"></b></label>
+    <label>Ferment <select id="pa-ferm" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"><option value="levure">Levure fraîche</option><option value="levain">Levain liquide</option></select></label>
+  </div>
+  <div id="pa-calc"></div>
+  <p class="muted" style="font-size:.8rem">Repères courants de boulangerie (sel à 1,8 %, levure fraîche à 1,5 %, levain liquide à 30 %), pas une norme ; la farine, la température et le levain changent les durées. Le pain perd environ 15 % de son poids d'eau à la cuisson.</p>
+
+  <h3 id="pa-erreurs" class="ag-part">6. Diagnostiquer son pain</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Ce qu'on voit</th><th>Cause probable</th><th>Correction</th></tr></thead><tbody>
+    <tr><td>Pain plat, qui s'étale</td><td>Pâte trop fermentée, ou trop hydratée pour la force de la farine</td><td>Raccourcir l'apprêt, baisser l'hydratation de 5 points, mieux tendre au façonnage</td></tr>
+    <tr><td>Mie dense et serrée</td><td>Pas assez de fermentation, ou gluten peu développé</td><td>Allonger le pointage, pétrir plus longtemps ou faire des rabats</td></tr>
+    <tr><td>Croûte pâle et molle</td><td>Four pas assez chaud, pas de vapeur</td><td>Préchauffer plus longtemps, mettre de l'eau dans un plat chaud au début de la cuisson</td></tr>
+    <tr><td>Goût fade</td><td>Fermentation trop rapide, pas assez de sel</td><td>Moins de levure et plus de temps (une nuit au froid), vérifier le sel</td></tr>
+    <tr><td>Goût très acide (levain)</td><td>Levain trop vieux ou trop de temps à chaud</td><td>Nourrir le levain plus souvent, raccourcir la fermentation</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Diagnostics courants de boulangerie domestique, donnés comme points de départ.</p>
+</section>
+
 <section id="meteo" class="panel">
   <div class="panel-head"><h2>La météo : fronts, nuages, dépressions et vent <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Comment lire le ciel ? Pourquoi la pluie arrive-t-elle avec un front chaud et les averses avec un front froid ? Comment un marin peut-il prévoir le vent en sachant où est la dépression ? Cet article, écrit pour des ingénieurs, explique la mécanique de l'atmosphère aux latitudes moyennes avec les équations et les ordres de grandeur, une maquette 3D d'une dépression et deux simulateurs (ascension d'une particule d'air, vent autour d'une dépression).</p>
@@ -9985,6 +10049,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="vin" data-src="vin.js?v=20261202e"></script>
 <script data-lazy="roches" data-src="pierre.js?v=20261204c"></script>
 <script data-lazy="fromage" data-src="fromage.js?v=20261204a"></script>
+<script data-lazy="pain" data-src="pain.js?v=20261204a"></script>
 <script data-lazy="meteo" data-src="parapente.js?v=20261118b"></script>
 <script data-lazy="nucleaire" data-src="nucleairefr.js?v=20261201a"></script>
 <script data-lazy="nucleaire" data-src="nucleaire.js?v=20261118d"></script>
