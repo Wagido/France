@@ -407,6 +407,10 @@ get dette/detention_pays.json "https://api.imf.org/external/sdmx/3.0/data/datafl
 # Nucléaire : production d'électricité par source en France (Eurostat) ; décès par TWh selon la source (Our World in Data)
 mkdir -p nucleaire
 get nucleaire/production_fr.json "$E/nrg_bal_peh?geo=FR&unit=GWH&nrg_bal=GEP&siec=TOTAL&siec=N900H&siec=RA000&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&sinceTimePeriod=1990"
+# Roches : CO2 de procédé du ciment (Our World in Data, Global Carbon Project)
+mkdir -p beton
+get beton/annual-co2-cement.csv "https://ourworldindata.org/grapher/annual-co2-cement.csv?v=1&csvType=full&useColumnShortNames=false"
+get beton/annual-co2-emissions-per-country.csv "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?v=1&csvType=full&useColumnShortNames=false"
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
 # Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
 B="https://data-api.ecb.europa.eu/service/data"

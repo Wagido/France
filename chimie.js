@@ -180,7 +180,7 @@ function production() {
   const P = [["Ciment", 4000, "#78716c"], ["Acier brut", 1900, "#475569"], ["Chaux", 420, "#a8a29e"], ["Plastiques (ordre de grandeur)", 400, "#7c3aed"], ["Sel", 280, "#0ea5e9"], ["Ammoniac (≈ 150 Mt d'azote)", 182, "#16a34a"], ["Soufre", 85, "#eab308"], ["Carbonate de sodium (verre)", 73, "#06b6d4"], ["Aluminium", 72, "#94a3b8"]];
   const lo = 1, hi = 3.7, p = v => (Math.log10(v) - lo) / (hi - lo) * 100;
   el.innerHTML = `<div class="bars">${P.map(([l, v, c]) => `<div class="bar-row"><span class="lab">${l}</span><span class="val">${fr(v)} Mt</span><span class="track"><span class="fill" style="width:${p(v).toFixed(1)}%;background:${c}"></span></span></div>`).join("")}</div><div style="position:relative;height:16px;font-size:.72rem;color:#64748b">${[10, 100, 1000].map(v => `<span style="position:absolute;left:${p(v)}%;transform:translateX(-50%)">${fr(v)} Mt</span>`).join("")}</div>`;
-  window.TH.kpis("#ch-kpis", [["4 000 Mt", ["de ciment par an", "le produit le plus fabriqué au monde"], "Ciment"], ["1 900 Mt", ["d'acier brut par an"], "Acier"], ["≈ 150 Mt", ["d'azote fixé en ammoniac", "la base des engrais"], "Ammoniac"], ["945 kJ/mol", ["la triple liaison N≡N", "l'une des plus fortes"], "Azote de l'air"]]);
+  window.TH.kpis("#chim-kpis", [["4 000 Mt", ["de ciment par an", "le produit le plus fabriqué au monde"], "Ciment"], ["1 900 Mt", ["d'acier brut par an"], "Acier"], ["≈ 150 Mt", ["d'azote fixé en ammoniac", "la base des engrais"], "Ammoniac"], ["945 kJ/mol", ["la triple liaison N≡N", "l'une des plus fortes"], "Azote de l'air"]]);
 }
 
 /* tables standard (25 °C, 1 bar) : ΔfH° (kJ/mol), S° (J/mol/K) */
