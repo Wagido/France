@@ -141,6 +141,7 @@
       <a href="#vin">Le vin</a>
       <a href="#fromage">Le fromage</a>
       <a href="#pain">Le pain</a>
+      <a href="#cuisine">La cuisine</a>
     </nav>
     <nav class="tabs" data-group="sources-g" aria-label="Sources" hidden>
       <a href="#sources">Sources</a>
@@ -9766,6 +9767,110 @@ for snr_db in (10, 15, 20):
   <p class="muted" style="font-size:.8rem">Diagnostics courants de boulangerie domestique, donnés comme points de départ.</p>
 </section>
 
+<section id="cuisine" class="panel">
+  <div class="panel-head"><h2>La cuisine expliquée à un ingénieur : comprendre plutôt que suivre <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Une recette est une solution particulière ; la cuisine est le problème général. Derrière les milliers de recettes, il y a une poignée de décisions (quel produit, quelle chaleur, quel assaisonnement) et une poignée de phénomènes physiques (l'eau qui s'évapore, les protéines qui coagulent, l'amidon qui gonfle, les sucres qui brunissent). Cet article donne la carte d'ensemble, pour lire n'importe quelle recette et savoir quoi corriger.</p>
+  <ul class="mo-ul cr-toc">
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie1"><b>I. Le modèle et la chaleur</b></a> : 1. une recette en six décisions · 2. le thermomètre · 3. les modes de cuisson</li>
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie2"><b>II. Les ingrédients et les fondamentaux</b></a> : 4. les ingrédients · 5. les sauces · 6. les pâtes de base</li>
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie3"><b>III. Goûter, comprendre, progresser</b></a> : 7. assaisonner · 8. la cuisine française · 9. lire une recette, progresser</li>
+  </ul>
+
+  <h2 id="cu-partie1" class="cr-partie">I. Le modèle et la chaleur</h2>
+
+  <h3 id="cu-modele" class="ag-part">1. Une recette, c'est six décisions</h3>
+  <p>Toute recette répond, souvent sans le dire, aux mêmes six questions. Les repérer, c'est comprendre la recette et pouvoir la changer.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Décision</th><th>La question</th><th>Exemple : un bœuf bourguignon</th></tr></thead><tbody>
+    <tr><td><b>1. Le produit</b></td><td>De quoi est-il fait : eau, protéines, collagène, amidon, fibres, gras ?</td><td>Un morceau riche en collagène (paleron, joue) : dur cru, fondant après une longue cuisson</td></tr>
+    <tr><td><b>2. La chaleur</b></td><td>Quelle température, sèche ou humide, combien de temps ?</td><td>Saisir à feu vif (croûte), puis mijoter longtemps sous l'ébullition (fondre le collagène)</td></tr>
+    <tr><td><b>3. Le sel</b></td><td>Quand et combien ?</td><td>Au début sur la viande, puis à la fin après réduction</td></tr>
+    <tr><td><b>4. Le gras</b></td><td>Pour saisir, pour porter les arômes, pour lier ?</td><td>Lardons et un peu d'huile pour saisir</td></tr>
+    <tr><td><b>5. L'acide et les arômes</b></td><td>Qu'est-ce qui équilibre et parfume ?</td><td>Le vin rouge (acide et tanins), l'oignon, le thym, le laurier</td></tr>
+    <tr><td><b>6. La liaison</b></td><td>Comment la sauce prend-elle du corps ?</td><td>La farine du début, puis la gélatine du collagène, puis la réduction</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-thermo-ch" class="ag-part">2. Le thermomètre de la cuisine</h3>
+  <p>Cuire, c'est faire monter la température d'un aliment jusqu'à ce que quelque chose change. Presque tout se joue entre 60 et 180 °C. Survolez les points : les points pleins sont des mesures publiées, les points pointillés des ordres de grandeur.</p>
+  <div id="cu-thermo" class="chart"></div>
+  <ul>
+    <li><b>Les protéines prennent par paliers.</b> Dans le blanc d'œuf, chaque protéine coagule à sa température : vers 63 °C pour la plus fragile, 74 °C, puis 85 °C pour l'ovalbumine, qui fait plus de la moitié du blanc. D'où l'œuf parfait cuit longtemps à 63-65 °C : blanc à peine pris, jaune crémeux (<a href="https://hal.inrae.fr/hal-02664566" target="_blank" rel="noopener">Anton et al., « Les ovoproduits », INRA Productions animales, 2010</a>).</li>
+    <li><b>Plus c'est chaud, plus ça sèche.</b> Les protéines de la viande se contractent en cuisant et expulsent leur eau : 21,5 % du poids perdu après 30 min à 70 °C, 31,5 % à 100 °C, 58,2 % à 140 °C (<a href="https://hal.inrae.fr/hal-04661089" target="_blank" rel="noopener">INRAE, Innovations agronomiques, 2013</a>). Une viande tendre se cuit donc vite et pas trop : la cuisson à cœur compte plus que la durée.</li>
+    <li><b>L'eau plafonne à 100 °C.</b> Tant qu'il y a de l'eau, la surface ne dépasse guère 100 °C, et rien ne brunit. Pour une croûte, il faut sécher la surface : éponger la viande, ne pas surcharger la poêle (sinon elle bout dans son jus), chauffer fort.</li>
+    <li><b>Le brunissement, c'est le goût.</b> Au-delà de 140 °C environ, sucres et protéines réagissent ensemble (réactions de Maillard) et créent des centaines d'arômes : croûte du pain, viande saisie, café torréfié. Seul, le sucre caramélise vers 160 à 180 °C.</li>
+  </ul>
+
+  <h3 id="cu-modes-ch" class="ag-part">3. Les modes de cuisson : deux curseurs</h3>
+  <p>Tous les modes de cuisson se placent sur deux axes : la température du milieu, et sa nature (sec ou humide). À gauche, dans l'eau ou la vapeur, on cuit sans croûte et en douceur. À droite, à sec, on obtient une croûte mais on risque de dessécher.</p>
+  <div id="cu-modes" class="chart" style="max-width:860px"></div>
+  <p><b>La règle qui en découle : traiter séparément la surface et le cœur.</b> On saisit à feu vif pour la croûte, puis on finit doucement pour le cœur (viande rôtie, puis repos). Ou l'inverse : cuisson douce, puis coup de chaleur final. Les plats mijotés font la même chose : saisir d'abord, braiser ensuite. Températures : ordres de grandeur de la pratique courante.</p>
+
+  <h2 id="cu-partie2" class="cr-partie">II. Les ingrédients et les fondamentaux</h2>
+
+  <h3 id="cu-ingredients" class="ag-part">4. Les ingrédients, vus par un ingénieur</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Ingrédient</th><th>Ce qui compte</th><th>Ce qu'on en déduit</th></tr></thead><tbody>
+    <tr><td><b>Viande tendre</b> (filet, entrecôte)</td><td>Peu de collagène : la tendreté est déjà là</td><td>Cuisson courte et vive ; le danger est de trop cuire</td></tr>
+    <tr><td><b>Viande à braiser</b> (joue, paleron, jarret)</td><td>Beaucoup de collagène, qui se transforme en gélatine avec le temps, dans l'humide</td><td>Cuisson longue sous l'ébullition ; c'est le temps qui attendrit</td></tr>
+    <tr><td><b>Poisson</b></td><td>Peu de collagène, protéines fragiles</td><td>Cuisson très courte ou douce (pocher, vapeur, unilatéral)</td></tr>
+    <tr><td><b>Œuf</b></td><td>Protéines qui prennent par paliers de 60 à 85 °C ; jaune émulsifiant</td><td>La température fait la texture ; le jaune lie les sauces (mayonnaise, hollandaise)</td></tr>
+    <tr><td><b>Légumes</b></td><td>Fibres et pectine qui ramollissent ; chlorophylle qui ternit à la chaleur longue ou à l'acide</td><td>Verts : eau bouillante salée, cuisson courte, refroidir aussitôt. Racines : départ à l'eau froide</td></tr>
+    <tr><td><b>Féculents</b> (riz, pâtes, pommes de terre, farine)</td><td>L'amidon gonfle et se gélifie dans l'eau chaude</td><td>C'est un épaississant : risotto crémeux, sauce liée à la farine, purée</td></tr>
+    <tr><td><b>Matières grasses</b></td><td>Montent bien plus haut que 100 °C ; portent les arômes</td><td>Saisir, frire, parfumer (beurre noisette), donner du moelleux</td></tr>
+    <tr><td><b>Sel</b></td><td>Renforce les goûts, attire l'eau</td><td>Saler une viande à l'avance la rend plus juteuse ; saler des légumes crus les fait dégorger</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-sauces-ch" class="ag-part">5. Les sauces : cinq mères et deux familles</h3>
+  <p>La cuisine classique française range les sauces en arbre : quelques sauces « mères », dont dérivent des dizaines de « filles » par un ingrédient ajouté. C'est la classification d'Auguste Escoffier, au début du XXᵉ siècle. Apprendre les mères, c'est apprendre toutes les filles.</p>
+  <div id="cu-sauces" class="chart"></div>
+  <p>Derrière l'arbre, deux familles seulement, selon ce qui donne du corps :</p>
+  <ul>
+    <li><b>Les sauces liées</b> : un épaississant gonfle dans le liquide. Le <b>roux</b> (beurre et farine cuits ensemble) apporte l'amidon de la farine ; plus on le cuit, plus il colore et moins il épaissit. Autres liaisons : la fécule, le jaune d'œuf, la réduction (on évapore l'eau), la gélatine d'un fond.</li>
+    <li><b>Les émulsions</b> : des gouttelettes de gras dispersées dans un peu d'eau, tenues par un émulsifiant. Le jaune d'œuf en contient (la lécithine) : c'est le secret de la mayonnaise (froide) et de la hollandaise (chaude, à ne pas trop chauffer sous peine de cuire l'œuf). La vinaigrette, sans émulsifiant, se sépare vite ; une pointe de moutarde la stabilise.</li>
+  </ul>
+
+  <h3 id="cu-pates" class="ag-part">6. Les pâtes de base : gérer le gluten et la vapeur</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Pâte</th><th>Le principe</th><th>Erreur classique</th></tr></thead><tbody>
+    <tr><td><b>Brisée</b> (tartes salées)</td><td>Le beurre enrobe la farine pour <i>limiter</i> le gluten : la pâte reste friable</td><td>Trop la travailler : elle devient élastique et dure</td></tr>
+    <tr><td><b>Sablée</b> (biscuits, tartes sucrées)</td><td>Encore plus de beurre et du sucre : texture qui s'effrite</td><td>Pâte trop chaude, qui colle et se déforme à la cuisson</td></tr>
+    <tr><td><b>Feuilletée</b></td><td>Des centaines de couches de pâte et de beurre ; au four, l'eau de la pâte devient vapeur et soulève chaque couche</td><td>Beurre qui fond pendant le tourage : les couches se mélangent</td></tr>
+    <tr><td><b>À choux</b></td><td>Pâte cuite d'abord (l'amidon gonfle), puis des œufs ; au four, l'eau se vaporise et gonfle une coque creuse</td><td>Ouvrir le four trop tôt : les choux retombent</td></tr>
+    <tr><td><b>À pain</b></td><td>On <i>développe</i> le gluten pour retenir le gaz</td><td>Voir l'article sur le pain</td></tr>
+  </tbody></table></div>
+
+  <h2 id="cu-partie3" class="cr-partie">III. Goûter, comprendre, progresser</h2>
+
+  <h3 id="cu-assaisonner" class="ag-part">7. Assaisonner : goûter, puis corriger</h3>
+  <p>Le geste qui sépare un cuisinier d'un exécutant de recette : goûter à chaque étape et corriger. Cinq leviers, qui se compensent entre eux :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Si c'est…</th><th>Essayer d'ajouter…</th><th>Pourquoi</th></tr></thead><tbody>
+    <tr><td>Fade</td><td>Du sel, par petites pincées</td><td>Le sel renforce tous les autres goûts</td></tr>
+    <tr><td>Lourd, plat, « gras »</td><td>Un acide : citron, vinaigre, vin</td><td>L'acidité réveille et coupe le gras (comme dans les accords mets-vins)</td></tr>
+    <tr><td>Trop acide</td><td>Une pointe de sucre ou de gras (beurre, crème)</td><td>Le sucre et le gras arrondissent</td></tr>
+    <tr><td>Trop salé</td><td>Diluer (plus de liquide, de féculent), de l'acide</td><td>On ne retire pas le sel ; on le dilue ou on le masque un peu</td></tr>
+    <tr><td>Sans relief</td><td>Un peu d'amertume ou de fraîcheur : herbes, zeste, poivre au dernier moment</td><td>Le contraste donne du relief</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-france" class="ag-part">8. La cuisine française : un repas, des terroirs</h3>
+  <ul>
+    <li><b>Un patrimoine de l'humanité, mais pas celui qu'on croit.</b> Le 16 novembre 2010, l'UNESCO a inscrit le « repas gastronomique des Français » au patrimoine culturel immatériel : une pratique sociale pour célébrer les moments importants de la vie, le plaisir de bien manger, de bien boire et d'être ensemble. Pas la haute cuisine en tant que telle (<a href="https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28404.pdf" target="_blank" rel="noopener">réponse du ministère de la Culture, Assemblée nationale, question n° 28404</a>).</li>
+    <li><b>Des cuisines régionales qui suivent les produits</b>, comme les vins et les fromages : le beurre et la crème dans l'Ouest et le Nord herbagers, l'huile d'olive en Provence, la graisse de canard dans le Sud-Ouest. Les appellations des vins, des fromages et des volailles en gardent la trace (voir les articles sur le vin, le fromage et le pain).</li>
+  </ul>
+
+  <h3 id="cu-progresser" class="ag-part">9. Lire une recette, et progresser</h3>
+  <p><b>Une grille en cinq questions, à poser à n'importe quelle recette</b> : 1) quel est le produit, et de quoi est-il fait ? 2) que veut-on de la chaleur : une croûte, un cœur tendre, faire fondre du collagène, gonfler de l'amidon ? 3) qu'est-ce qui lie ou épaissit ? 4) où sont le sel, l'acide, le gras ? 5) à quel moment faut-il goûter ? Si une recette ne répond pas, c'est à vous de le faire.</p>
+  <p><b>Dix exercices, un principe chacun.</b> Cochez au fur et à mesure (la progression reste sur cet appareil). <span class="muted" id="cu-parcours-compte"></span></p>
+  <div id="cu-parcours" class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th></th><th>Exercice</th><th>Le principe qu'il enseigne</th></tr></thead><tbody>
+    <tr><td><input type="checkbox" data-k="oeuf" aria-label="Fait"></td><td>Œufs à 3, 6 et 9 minutes</td><td>Les protéines prennent par paliers</td></tr>
+    <tr><td><input type="checkbox" data-k="vinaigrette" aria-label="Fait"></td><td>Vinaigrette, puis mayonnaise</td><td>L'émulsion, et le rôle de l'émulsifiant</td></tr>
+    <tr><td><input type="checkbox" data-k="legumes" aria-label="Fait"></td><td>Haricots verts croquants et verts</td><td>Eau bouillante salée, cuisson courte, refroidissement</td></tr>
+    <tr><td><input type="checkbox" data-k="steak" aria-label="Fait"></td><td>Un steak avec une vraie croûte</td><td>Surface sèche, poêle très chaude, repos</td></tr>
+    <tr><td><input type="checkbox" data-k="bechamel" aria-label="Fait"></td><td>Béchamel, puis gratin</td><td>La liaison à l'amidon (roux)</td></tr>
+    <tr><td><input type="checkbox" data-k="risotto" aria-label="Fait"></td><td>Risotto</td><td>L'amidon qui épaissit, le bouillon ajouté peu à peu</td></tr>
+    <tr><td><input type="checkbox" data-k="poulet" aria-label="Fait"></td><td>Poulet rôti</td><td>Surface et cœur ; la cuisson à cœur, le repos</td></tr>
+    <tr><td><input type="checkbox" data-k="braise" aria-label="Fait"></td><td>Bœuf bourguignon ou daube</td><td>Saisir, puis braiser : le collagène devient gélatine</td></tr>
+    <tr><td><input type="checkbox" data-k="brisee" aria-label="Fait"></td><td>Pâte brisée, tarte</td><td>Limiter le gluten avec le gras</td></tr>
+    <tr><td><input type="checkbox" data-k="caramel" aria-label="Fait"></td><td>Caramel, puis sauce caramel</td><td>Le sucre qui brunit, et la peur du feu</td></tr>
+  </tbody></table></div>
+</section>
+
 <section id="meteo" class="panel">
   <div class="panel-head"><h2>La météo : fronts, nuages, dépressions et vent <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Comment lire le ciel ? Pourquoi la pluie arrive-t-elle avec un front chaud et les averses avec un front froid ? Comment un marin peut-il prévoir le vent en sachant où est la dépression ? Cet article, écrit pour des ingénieurs, explique la mécanique de l'atmosphère aux latitudes moyennes avec les équations et les ordres de grandeur, une maquette 3D d'une dépression et deux simulateurs (ascension d'une particule d'air, vent autour d'une dépression).</p>
@@ -10050,6 +10155,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="roches" data-src="pierre.js?v=20261204c"></script>
 <script data-lazy="fromage" data-src="fromage.js?v=20261204a"></script>
 <script data-lazy="pain" data-src="pain.js?v=20261204a"></script>
+<script data-lazy="cuisine" data-src="cuisine.js?v=20261204a"></script>
 <script data-lazy="meteo" data-src="parapente.js?v=20261118b"></script>
 <script data-lazy="nucleaire" data-src="nucleairefr.js?v=20261201a"></script>
 <script data-lazy="nucleaire" data-src="nucleaire.js?v=20261118d"></script>
