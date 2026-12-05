@@ -130,6 +130,7 @@
       <a href="#art">Histoire de l'art</a>
     </nav>
     <nav class="tabs" data-group="science" aria-label="Science" hidden>
+      <a href="#atlas">Atlas : du sous-sol à l'assiette</a>
       <a href="#tableau">Tableau périodique</a>
       <a href="#chimie">Chimie</a>
       <a href="#roches">Roches</a>
@@ -5951,8 +5952,13 @@
   <div class="panel-head">
     <h2>Eau : de la nappe au robinet, et retour à la rivière <span class="geo-tag"></span></h2>
   </div>
-  <p class="lead">D'où vient l'eau que nous prélevons, à quoi elle sert, comment elle arrive au robinet, dans quel état sont les canalisations, combien se perd en fuites, comment les eaux usées sont traitées, et combien tout cela coûte.</p>
+  <p class="lead">D'où vient l'eau, pourquoi les nappes sont là où elles sont et comment elles se comportent ; puis à quoi elle sert, comment elle arrive au robinet, dans quel état sont les canalisations, combien se perd en fuites, comment les eaux usées sont traitées, et combien tout cela coûte.</p>
   <ul class="mo-ul cr-toc">
+    <li><a href="#eau" data-to="eau-n1">A. Le bilan : 503 milliards de m³ de pluie, 200 utilisables</a></li>
+    <li><a href="#eau" data-to="eau-n2">B. La roche décide où est l'eau</a></li>
+    <li><a href="#eau" data-to="eau-n3">C. Trois nappes, trois caractères</a></li>
+    <li><a href="#eau" data-to="eau-n4">D. Pour l'ingénieur : la loi de Darcy</a></li>
+    <li><a href="#eau" data-to="eau-n5">E. Pour l'ingénieur : la nappe, un réservoir qui fuit</a></li>
     <li><a href="#eau" data-to="eau-p1">1. Ce qui est prélevé, et pour quoi</a></li>
     <li><a href="#eau" data-to="eau-p2">2. Le parcours de l'eau potable : de la nappe au robinet</a></li>
     <li><a href="#eau" data-to="eau-p3">3. Qui s'en occupe ? 23 000 services publics</a></li>
@@ -5964,6 +5970,77 @@
     <li><a href="#eau" data-to="eau-p9">9. Ce que l'on trouve dans l'eau du robinet</a></li>
     <li><a href="#eau" data-to="eau-p10">10. La station d'épuration : une usine à bactéries</a></li>
   </ul>
+
+  <h2 id="eau-amont" class="cr-partie">D'abord, d'où vient l'eau ? Pluie, sol, nappes</h2>
+
+  <h3 id="eau-n1" class="ag-part">A. Le bilan : 503 milliards de m³ de pluie, 200 utilisables</h3>
+  <p>Chaque année, en moyenne, il tombe sur la France métropolitaine environ <b>503 milliards de m³</b> de pluie et de neige, soit à peu près 900 mm en moyenne. <b>314 milliards</b>, 60 %, repartent dans l'air : évaporés par le sol ou transpirés par les plantes. Il reste, avec 11 milliards apportés par les rivières des pays voisins, environ <b>200 milliards de m³</b> d'eau renouvelable : 80 ruissellent vers les rivières, 120 s'infiltrent vers les nappes (<a href="https://www.eaufrance.fr/les-volumes-de-precipitations" target="_blank" rel="noopener">Eaufrance</a> ; <a href="https://www.brgm.fr/fr/actualite/dossier-thematique/eau-souterraine-secheresse-inondations-faq-questions-frequentes" target="_blank" rel="noopener">BRGM</a>).</p>
+  <div id="eau-bilan" class="chart"></div>
+  <p id="eau-bilan-note" class="muted" style="font-size:.8rem;margin-top:2px"></p>
+  <p><b>Ce que nous en faisons est petit en volume, grand en été.</b> Nous prélevons 29 milliards de m³ par an (2023), surtout pour refroidir les centrales, qui les rendent presque entièrement. Nous en <b>consommons</b>, c'est-à-dire en faisons disparaître, environ 4 milliards par an : 2 % de la ressource. Mais 58 % de cette consommation vient de l'agriculture, et 60 % a lieu en été, quand les rivières ne portent que 15 % de leur débit annuel (<a href="https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-extrait-du-bilan-environnemental-2024" target="_blank" rel="noopener">SDES, 2025</a> ; <a href="https://www.statistiques.developpement-durable.gouv.fr/les-prelevements-deau-douce-par-usage-en-france-en-2023" target="_blank" rel="noopener">SDES, 2026</a>). Le problème de l'eau en France n'est pas la quantité annuelle : c'est le moment et le lieu.</p>
+  <p><b>Pourquoi les nappes se remplissent en hiver.</b> De l'automne (septembre-octobre) au printemps (mars-avril), la végétation dort et transpire peu : la pluie qui tombe peut traverser le sol. En été, presque toute la pluie est reprise par les plantes avant d'atteindre la nappe (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">BRGM</a>). Une pluie d'orage en juillet mouille le sol ; elle ne recharge presque rien. Une sécheresse d'hiver, en revanche, se paie tout l'été suivant.</p>
+  <div id="eau-pluie" class="chart"></div>
+  <div id="eau-pluie-leg" style="margin:6px 0 4px"></div>
+  <p class="muted" style="font-size:.78rem">Carte : NASA POWER, réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km : les reliefs y sont lissés (les crêtes des Vosges dépassent 2 000 mm). Survolez une maille pour sa valeur.</p>
+
+  <h3 id="eau-n2" class="ag-part">B. La roche décide où est l'eau</h3>
+  <p>Une nappe n'est pas un lac souterrain. C'est une roche dont les vides sont pleins d'eau : les pores d'un sable, les fissures d'une craie ou d'un granite, les conduits d'un calcaire dissous. Deux propriétés comptent, et elles ne vont pas forcément ensemble :</p>
+  <ul>
+    <li><b>La porosité</b> : combien d'eau la roche contient. Une argile en contient beaucoup.</li>
+    <li><b>La perméabilité</b> : à quelle vitesse l'eau peut y circuler. L'argile, aux pores minuscules, ne la laisse presque pas passer : elle retient l'eau sans la rendre. C'est pourquoi elle sert de fond étanche aux nappes, et pas de nappe.</li>
+  </ul>
+  <p>La France compte environ <b>6 500 aquifères</b> de plus de 10 km², dont 200 d'échelle régionale, de 1 000 à 100 000 km² (BRGM). Leur carte est celle de la géologie (<a href="#roches" data-to="ro-p5b">Roches</a>, et l'<a href="#atlas">Atlas</a>) :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Roche</th><th>Où</th><th>Où est l'eau</th><th>Comportement</th></tr></thead><tbody>
+    <tr><td><b>Craie, sables et calcaires des bassins</b></td><td>Bassin parisien, Bassin aquitain</td><td>Dans les pores et les fissures d'épaisses couches</td><td>Grand réservoir, lent : cycle de plusieurs années</td></tr>
+    <tr><td><b>Alluvions</b> (sables, graviers)</td><td>Vallées : Rhin, Rhône, Loire, Garonne</td><td>Entre les grains, en lien avec la rivière</td><td>Très perméable, rapide : cycle annuel</td></tr>
+    <tr><td><b>Calcaires karstiques</b></td><td>Jura, Causses, Provence</td><td>Dans des conduits creusés par dissolution</td><td>L'eau file en quelques jours, voire quelques heures, vers de grosses sources</td></tr>
+    <tr><td><b>Socle</b> (granite, schistes)</td><td>Bretagne, Massif central, Vosges</td><td>Dans la couche altérée et les fissures</td><td>Petites nappes, réactives : elles se vident chaque été</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.78rem">Comportements : BRGM (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">nappes inertielles et réactives</a>) ; Eaufrance, <a href="https://www.eaufrance.fr/les-eaux-souterraines-des-systemes-dynamiques" target="_blank" rel="noopener">« les aquifères fissurés stockent de petites quantités d'eau »</a>.</p>
+  <p><b>D'où l'origine de l'eau du robinet.</b> En France, les deux tiers de l'eau potable viennent des nappes. Mais dans quelques régions, dont la Bretagne, c'est l'eau des rivières qui domine, parce que les nappes y sont peu abondantes, difficiles d'accès ou exposées à la pollution (<a href="https://www.statistiques.developpement-durable.gouv.fr/les-prelevements-deau-douce-par-usage-en-france-en-2023" target="_blank" rel="noopener">SDES, 2026</a>). C'est le granite qui l'impose.</p>
+
+  <h3 id="eau-n3" class="ag-part">C. Trois nappes, trois caractères</h3>
+  <p>Trois piézomètres (des puits de mesure) suivis depuis 1980. Les courbes montrent l'écart du niveau de l'eau à sa moyenne, sur la même échelle.</p>
+  <div id="eau-nappes" class="chart"></div>
+  <ul>
+    <li><b>Le granite breton respire au rythme des saisons.</b> À Ploërdut, l'eau monte de 4 m en moyenne entre l'automne et février, puis redescend jusqu'en octobre. Chaque année efface la précédente : la nappe est petite.</li>
+    <li><b>La craie a de la mémoire.</b> À Hancourt, l'écart saisonnier n'est que d'environ 1 m, mais le niveau dérive sur des années. Le maximum de l'année arrive en moyenne en juin, plusieurs mois après les pluies d'hiver : l'eau doit d'abord traverser une trentaine de mètres de craie non saturée avant d'atteindre la nappe. Le plus haut niveau mesuré depuis 1980 date de mai 2001, quand la Somme a connu des inondations longues de plusieurs mois.</li>
+    <li><b>La nappe d'Alsace varie peu.</b> À Hettenschlag, l'écart entre saisons n'est que d'environ 30 cm, et 2,6 m séparent le plus haut et le plus bas niveau depuis 1980. Les graviers du Rhin sont très perméables et la nappe est en lien avec les rivières : elle se recharge et se vide sans à-coups.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Données : <a href="https://hubeau.eaufrance.fr/page/api-piezometrie" target="_blank" rel="noopener">Hub'Eau, API Piézométrie</a> (BRGM, banque ADES), moyennes mensuelles de la profondeur de l'eau sous le sol, stations 00487X0015/S1, 03128X0011/F, 03783X0046/71. Amplitudes et mois du maximum : calculs du site.</p>
+
+  <h3 id="eau-n4" class="ag-part">D. Pour l'ingénieur : la loi de Darcy</h3>
+  <p>En 1856, l'ingénieur Henry Darcy, qui alimentait Dijon en eau, mesure l'écoulement à travers des colonnes de sable. Il trouve une loi linéaire, la même forme que la loi d'Ohm ou la loi de Fourier :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem"><i>q</i> = <i>K</i> · <i>i</i></p>
+  <ul>
+    <li><b><i>q</i></b> est le débit qui traverse un m² de terrain (en m/s, c'est-à-dire en m³ par seconde et par m²).</li>
+    <li><b><i>i</i></b> est la pente de la nappe, le « gradient hydraulique » : la baisse du niveau de l'eau par mètre parcouru. Une nappe qui descend de 2 m sur 1 km a un gradient de 2 ‰.</li>
+    <li><b><i>K</i></b> est la perméabilité (la « conductivité hydraulique »). Elle varie d'un facteur un million entre un gravier et une argile : c'est la grandeur la plus variable de toute la physique de l'ingénieur.</li>
+  </ul>
+  <p>L'eau ne passe que dans les vides connectés, la <b>porosité efficace</b> <i>n</i><sub>e</sub>. Sa vitesse réelle est donc <i>v</i> = <i>q</i> / <i>n</i><sub>e</sub>, plus grande que <i>q</i>. C'est cette vitesse qui dit en combien de temps une pollution arrive au captage.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Roche <select id="eau-darcy-m" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Pente de la nappe <input type="range" id="eau-darcy-i" min="0.5" max="20" step="0.5" value="2" style="width:150px;vertical-align:middle"> <b id="eau-darcy-i-v"></b></label>
+    <label>Distance au captage <input type="range" id="eau-darcy-l" min="1" max="20" step="1" value="2" style="width:150px;vertical-align:middle"> <b id="eau-darcy-l-v"></b></label>
+  </div>
+  <div id="eau-darcy-r"></div>
+  <p><b>Ce que dit le calcul.</b> Avec une pente de 2 ‰, dans les graviers du Rhin, l'eau avance d'environ un mètre par jour : une pollution met quelques années à atteindre un puits situé à 2 km, et quelques mois si la pente est forte près d'un pompage. Dans le granite fissuré, elle avance de quelques mètres par an. Dans une argile, de quelques millimètres par an : d'où son rôle de couvercle. Le BRGM donne les mêmes ordres de grandeur : quelques années en milieu poreux, quelques mois en milieu fissuré, quelques jours voire quelques heures dans un karst, où la loi de Darcy ne s'applique plus, car l'eau coule dans des conduits comme dans des tuyaux (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">BRGM</a>). Sous une couche d'argile, dans une nappe captive, l'eau peut avoir des milliers d'années.</p>
+  <p class="muted" style="font-size:.78rem">Valeurs de <i>K</i> et de porosité efficace : ordres de grandeur de manuel d'hydrogéologie, à une puissance de dix près ; une nappe réelle se mesure par des essais de pompage.</p>
+
+  <h3 id="eau-n5" class="ag-part">E. Pour l'ingénieur : la nappe, un réservoir qui fuit</h3>
+  <p>Le modèle le plus simple d'une nappe est un réservoir percé : il se remplit par la recharge <i>R</i>, et se vide vers les sources et les rivières d'autant plus vite qu'il est plein. Le niveau <i>h</i> suit alors :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">d<i>h</i>/d<i>t</i> = <i>R</i>/<i>S</i> − <i>h</i>/<i>τ</i></p>
+  <p><i>S</i> est la capacité de stockage de la roche, <i>τ</i> la <b>constante de temps</b> : le temps pour que la nappe, sans recharge, perde 63 % de ce qu'elle a en trop. C'est le même circuit qu'un condensateur qui se décharge dans une résistance. Pour une nappe de longueur <i>L</i>, de transmissivité <i>T</i> (la perméabilité multipliée par l'épaisseur), qui se vide dans une rivière, la théorie donne <i>τ</i> ≈ 0,4 · <i>S</i>·<i>L</i>²/<i>T</i> : une nappe grande, qui stocke beaucoup et laisse peu passer, a une longue mémoire.</p>
+  <p>Avec une recharge d'hiver qui varie d'une année sur l'autre (ici fictive, toujours la même), changez <i>τ</i> :</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0">
+    <label>Constante de temps <input type="range" id="eau-res-tau" min="2" max="96" step="1" value="4" style="width:180px;vertical-align:middle"> <b id="eau-res-tau-v"></b></label>
+    <span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" data-tau="4" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Socle (≈ 4 mois)</button><button type="button" data-tau="16" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Alsace (≈ 16 mois)</button><button type="button" data-tau="68" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Craie (≈ 5 à 6 ans)</button></span>
+  </div>
+  <div id="eau-res" class="chart"></div>
+  <p><b>Avec <i>τ</i> court</b>, la nappe suit chaque hiver et se vide chaque été : c'est Ploërdut. <b>Avec <i>τ</i> long</b>, elle lisse les saisons mais additionne les années : trois hivers humides de suite la font monter très haut, trois hivers secs la vident durablement. C'est la craie de la Somme, et c'est pourquoi une sécheresse s'y fait sentir des années plus tard.</p>
+  <p class="muted" style="font-size:.78rem">Constantes de temps des trois stations : estimées par le site à partir des anomalies mensuelles désaisonnalisées (corrélation d'un mois sur l'autre <i>a</i>, puis <i>τ</i> = −1/ln <i>a</i>) ; ce sont des ordres de grandeur, le vrai système a plusieurs temps de réponse. La formule en <i>S·L²/T</i> est le premier mode d'une nappe à une dimension drainée à une extrémité.</p>
+
+  <h2 class="cr-partie">Puis, de la nappe au robinet</h2>
 
   <h3 id="eau-p1" class="ag-part">1. Ce qui est prélevé, et pour quoi</h3>
   <div class="kpis" id="eau-kpis"></div>
@@ -6150,8 +6227,107 @@
 
 <section id="sols" class="panel">
   <div class="panel-head">
-    <h2>Sols : à quoi sert le territoire <span class="geo-tag"></span></h2>
+    <h2>Sols : une peau vivante d'un mètre <span class="geo-tag"></span></h2>
   </div>
+  <p class="lead">Entre la roche et l'air, il y a environ un mètre de terre. Il a fallu des milliers d'années pour le faire, il nourrit presque tout ce que nous mangeons, il stocke plus de carbone que les forêts, et il filtre l'eau des nappes. Comment il se forme, pourquoi il change d'une région à l'autre, comment l'ingénieur le mesure, et ce qui le menace.</p>
+  <ul class="mo-ul cr-toc">
+    <li><a href="#sols" data-to="so-p1">1. Ce qu'est un sol : des couches, des vides, de la vie</a></li>
+    <li><a href="#sols" data-to="so-p2">2. Comment la roche devient terre</a></li>
+    <li><a href="#sols" data-to="so-p3">3. La carte des sols de France</a></li>
+    <li><a href="#sols" data-to="so-p4">4. Pour l'ingénieur : l'eau du sol et la réserve utile</a></li>
+    <li><a href="#sols" data-to="so-p5">5. Pour l'ingénieur : acidité, argile et humus</a></li>
+    <li><a href="#sols" data-to="so-p6">6. Pour l'ingénieur : le carbone du sol</a></li>
+    <li><a href="#sols" data-to="so-p7">7. Ce qui menace les sols</a></li>
+    <li><a href="#sols" data-to="so-p8">8. À quoi sert le territoire</a></li>
+  </ul>
+
+  <h2 class="cr-partie">I. Ce qu'est un sol</h2>
+  <h3 id="so-p1" class="ag-part">1. Des couches, des vides, de la vie</h3>
+  <p>Un sol n'est pas de la roche broyée. C'est un milieu organisé en <b>horizons</b>, des couches parallèles à la surface, qui mêlent des minéraux venus de la roche et de la matière organique venue des êtres vivants. Son épaisseur va de quelques centimètres à des dizaines de mètres ; en France métropolitaine, elle est typiquement d'environ un mètre (<a href="https://www.afes.fr/les-sols/definition-et-enjeux/" target="_blank" rel="noopener">AFES</a> ; <a href="https://hal.science/hal-01173741v1/file/Rapport_HD.pdf" target="_blank" rel="noopener">GIS Sol, <i>L'état des sols de France</i>, 2011</a>, p. 3).</p>
+  <div id="so-profil" class="chart"></div>
+  <ul>
+    <li><b>Plus d'un tiers de vide.</b> La porosité totale est d'environ 35 % dans un sable et de 40 à 45 % dans une argile ou un limon (GIS Sol, 2011, p. 55). Ces vides portent l'eau et l'air : sans eux, ni racines ni vie.</li>
+    <li><b>La plus grande réserve de vie.</b> Un gramme de sol contient de l'ordre d'un milliard de bactéries ; un hectare porte de 200 kg à 4 tonnes de vers de terre. Le sol abriterait un quart de la biodiversité mondiale (<a href="https://gissol.hub.inrae.fr/thematiques/diversite-et-proprietes-des-sols/la-biodiversite-des-sols" target="_blank" rel="noopener">GIS Sol</a> ; <a href="https://www.statistiques.developpement-durable.gouv.fr/les-sols-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener">SDES, 2026</a>).</li>
+    <li><b>Non renouvelable à notre échelle.</b> Former un centimètre de sol peut prendre jusqu'à mille ans (AFES, d'après la FAO, 2016). Les sols français sont jeunes : leur formation a surtout commencé après la dernière glaciation (GIS Sol, 2011, p. 36).</li>
+  </ul>
+
+  <h3 id="so-p2" class="ag-part">2. Comment la roche devient terre</h3>
+  <p>Cinq facteurs font un sol : <b>la roche</b> de départ, <b>le climat</b>, <b>les êtres vivants</b>, <b>le relief</b> et <b>le temps</b>. C'est la formule du pédologue Hans Jenny (1941), toujours enseignée. Deux réactions chimiques font l'essentiel du travail.</p>
+  <ul>
+    <li><b>Sur granite, l'eau transforme les minéraux en argile.</b> L'eau de pluie, un peu acide, attaque les feldspaths du granite. Le potassium et la silice partent en solution ; l'aluminium reste et forme une argile, la kaolinite :
+      <p class="eq" style="text-align:center;margin:8px 0">2 KAlSi<sub>3</sub>O<sub>8</sub> + 2 H<sup>+</sup> + 9 H<sub>2</sub>O → Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> + 2 K<sup>+</sup> + 4 H<sub>4</sub>SiO<sub>4</sub></p>
+      Le quartz, lui, résiste : il reste en grains de sable. Un granite donne donc un sol sableux et argileux, pauvre en calcium, <b>acide</b>. C'est l'« arène » granitique de Bretagne et du Limousin.</li>
+    <li><b>Sur calcaire, l'eau dissout la roche.</b> L'eau chargée de gaz carbonique (venu de l'air et de la respiration des racines) dissout le calcaire :
+      <p class="eq" style="text-align:center;margin:8px 0">CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → Ca<sup>2+</sup> + 2 HCO<sub>3</sub><sup>−</sup></p>
+      Le calcaire part en solution ; il ne reste que ses impuretés, un peu d'argile. D'où des sols <b>minces</b>, riches en calcium, souvent caillouteux. Il faut dissoudre des mètres de calcaire pour faire quelques décimètres de terre. Cette même eau calcaire ressort aux robinets et entartre les bouilloires (<a href="#eau" data-to="eau-langelier">Eau</a>).</li>
+    <li><b>Parfois, le sol vient d'ailleurs.</b> Un tiers du territoire est couvert de <b>limons</b>, des poussières fines déposées entre −50 000 et −10 000 ans, pendant la dernière période glaciaire, surtout par le vent, sur 0,5 à plusieurs mètres d'épaisseur. Ils font les sols de la Beauce, de l'Île-de-France et de la Picardie, sans rapport avec la roche en dessous (GIS Sol, 2011, p. 38). Le sable des Landes, les alluvions des vallées viennent aussi d'ailleurs.</li>
+    <li><b>Puis l'eau trie le sol de haut en bas.</b> En traversant le sol, l'eau entraîne l'argile, le fer, la matière organique vers le bas : c'est le <b>lessivage</b>. Sur un sable acide, il va jusqu'au bout : le haut du sol devient un sable gris délavé, et le fer s'accumule plus bas en une couche dure (le podzol des Landes). Là où l'eau ne s'évacue pas, le fer se réduit et le sol devient gris, taché de rouille : c'est un sol engorgé.</li>
+  </ul>
+
+  <h2 class="cr-partie">II. Pourquoi tel sol ici</h2>
+  <h3 id="so-p3" class="ag-part">3. La carte des sols de France</h3>
+  <p>La carte d'INRAE regroupe les sols de France en grands types. Le site les a rassemblés en onze familles lisibles. Survolez la carte ; pour superposer la géologie, le climat et les productions, ouvrez l'<a href="#atlas">Atlas</a>.</p>
+  <div class="grid2" style="align-items:start">
+    <div><div id="so-carte" class="chart"></div></div>
+    <div><div id="so-parts" class="chart"></div><div id="so-fam" style="font-size:.88rem;margin-top:8px"></div></div>
+  </div>
+  <ul>
+    <li><b>La roche dessine les grandes taches.</b> Sols calcaires dans les bassins sédimentaires et les Causses ; sols acides et bruns-acides sur le socle breton, vosgien et du Massif central (<a href="#roches" data-to="ro-p5b">Roches</a>).</li>
+    <li><b>Le vent et les rivières dessinent le reste.</b> La tache des limons couvre le Bassin parisien et le Nord ; le sable des Landes donne le grand aplat violet des podzols ; les alluvions suivent chaque vallée.</li>
+    <li><b>Le climat colore le Midi</b> : les sols rouges, où le fer s'oxyde sous un été sec. <b>Les volcans</b> font la tache noire du Cantal et de l'Aubrac.</li>
+    <li><b>L'acidité suit la même carte.</b> Le réseau de mesure national trouve les sols les plus acides sur les sables des Landes, les grès des Vosges et certains granites ; une acidité modérée sur le Massif armoricain et le Massif central ; des sols neutres à basiques dans les plaines céréalières, souvent grâce au chaulage, et saturés en calcium dans les régions calcaires (GIS Sol, 2011, p. 92).</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Carte : INRAE (GIS Sol), « Les sols dominants de France métropolitaine, carte harmonisée au 1/1 000 000 », via la Géoplateforme de l'IGN ; regroupement en familles et passage en image d'environ 1 km par le site. Chaque zone porte son sol dominant, qui ne couvre souvent que la moitié de la zone : la carte simplifie une mosaïque. Les parts sont des parts de surface des zones.</p>
+
+  <h2 class="cr-partie">III. Pour l'ingénieur</h2>
+  <h3 id="so-p4" class="ag-part">4. L'eau du sol et la réserve utile</h3>
+  <p>Un sol agit comme une éponge. Après une forte pluie, l'eau en excès s'écoule par gravité en un ou deux jours : le sol est alors à sa <b>capacité au champ</b>. Les plantes y puisent ensuite, jusqu'au point où l'eau restante est trop fortement retenue par les pores fins pour que les racines l'arrachent : le <b>point de flétrissement</b>. Entre les deux, l'eau disponible : la <b>réserve utile</b>.</p>
+  <p class="eq" style="text-align:center">RU (mm) = (θ<sub>capacité</sub> − θ<sub>flétrissement</sub>) × épaisseur × (1 − part de cailloux)</p>
+  <p>Un sable retient peu (gros pores qui se vident), une argile retient beaucoup mais en garde une grande partie pour elle (pores trop fins). Le limon est le meilleur compromis : c'est la seconde raison de la richesse de la Beauce.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Texture <select id="so-tex" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Profondeur des racines <input type="range" id="so-ep" min="20" max="150" step="10" value="90" style="width:150px;vertical-align:middle"> <b id="so-ep-v"></b></label>
+    <label>Cailloux <input type="range" id="so-cx" min="0" max="70" step="5" value="10" style="width:150px;vertical-align:middle"> <b id="so-cx-v"></b></label>
+  </div>
+  <div id="so-ru"></div>
+  <p class="muted" style="font-size:.78rem">Eau disponible par centimètre de sol selon la texture : ordres de grandeur couramment utilisés en agronomie, à ±30 % selon la structure et la matière organique. Consommation d'une culture en plein été : de l'ordre de 4 mm par jour, une valeur courante d'évapotranspiration en juillet en France.</p>
+
+  <h3 id="so-p5" class="ag-part">5. Acidité, argile et humus : la batterie du sol</h3>
+  <ul>
+    <li><b>Le sol garde les nutriments par des charges électriques.</b> Les feuillets d'argile et les molécules d'humus portent des charges négatives. Ils retiennent à leur surface les ions positifs dont les plantes ont besoin : calcium (Ca<sup>2+</sup>), magnésium (Mg<sup>2+</sup>), potassium (K<sup>+</sup>). C'est la <b>capacité d'échange cationique</b>, en quelque sorte la taille de la batterie. Un sable sans argile ni humus a une petite batterie : les engrais y sont vite lessivés.</li>
+    <li><b>L'acidité, c'est une batterie vidée.</b> La pluie apporte des ions H<sup>+</sup>, qui prennent la place du calcium ; le calcium part vers la nappe. Sur calcaire, la roche en fournit sans cesse : le sol reste neutre ou basique. Sur granite ou sur sable, rien ne remplace le calcium : le sol s'acidifie. Au-dessous d'un pH d'environ 5, l'aluminium devient soluble et toxique pour beaucoup de plantes.</li>
+    <li><b>Le chaulage</b> consiste à épandre du calcaire broyé ou de la chaux pour recharger la batterie. C'est ce qui a rendu cultivables les terres acides de Bretagne et du Limousin, et ce qui maintient neutres beaucoup de plaines céréalières (GIS Sol, 2011, p. 92).</li>
+    <li><b>Le vigneron et le fromager le savent.</b> La vigne préfère les sols pauvres et drainés ; les prairies acides et humides donnent l'herbe des pays d'élevage (<a href="#vin">Vin</a>, <a href="#fromage">Fromage</a>).</li>
+  </ul>
+
+  <h3 id="so-p6" class="ag-part">6. Le carbone du sol</h3>
+  <p>Le sol est le plus grand réservoir de carbone des terres émergées : le premier mètre en contient, dans le monde, de 1 500 à 2 400 milliards de tonnes, plus que la végétation et l'atmosphère réunies (<a href="https://gissol.hub.inrae.fr/thematiques/diversite-et-proprietes-des-sols/le-carbone-et-les-matieres-organiques" target="_blank" rel="noopener">GIS Sol</a> ; AFES). En France, les 30 premiers centimètres en stockent environ 3,6 milliards de tonnes (INRAE, 2020), et 6,9 milliards sur toute l'épaisseur (SDES, 2026). L'ingénieur le calcule ainsi :</p>
+  <p class="eq" style="text-align:center">stock (t C/ha) = teneur en carbone × densité apparente (t/m³) × épaisseur (m) × 10 000 m²</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Teneur en carbone <input type="range" id="so-c" min="0.5" max="6" step="0.1" value="1.5" style="width:150px;vertical-align:middle"> <b id="so-c-v"></b></label>
+    <label>Densité apparente <input type="range" id="so-da" min="0.8" max="1.6" step="0.05" value="1.35" style="width:150px;vertical-align:middle"> <b id="so-da-v"></b></label>
+    <label>Épaisseur <input type="range" id="so-h" min="10" max="60" step="5" value="30" style="width:150px;vertical-align:middle"> <b id="so-h-v"></b></label>
+  </div>
+  <div id="so-carb"></div>
+  <ul>
+    <li><b>L'usage du sol décide du stock.</b> Vignes : environ 34 t de carbone par hectare ; plaines de grande culture : environ 60 ; prairies et forêts : plus de 80 (SDES, 2026). Retourner une prairie pour la cultiver rejette donc du carbone ; la remettre en herbe en stocke, lentement.</li>
+    <li><b>Le « 4 pour 1000 ».</b> Lancée par la France à la COP21 en 2015, l'initiative part d'un calcul : les émissions humaines annuelles valent environ 1/4 000 du carbone des sols du monde. Augmenter ce stock de 4 ‰ par an compenserait donc la hausse du CO<sub>2</sub> (<a href="https://agriculture.gouv.fr/4-pour-1000-stocker-le-carbone-dans-le-sol-pour-lutter-contre-le-changement-climatique" target="_blank" rel="noopener">ministère de l'Agriculture</a>). Pour la France, INRAE a calculé qu'atteindre ce rythme dans les sols agricoles compenserait environ 12 % des émissions nationales (<a href="https://www.inrae.fr/sites/default/files/pdf/Etude_4pour1000_RESUME_Novembre%202020.pdf" target="_blank" rel="noopener">INRAE, 2020</a>) : utile, mais pas une solution à lui seul.</li>
+  </ul>
+
+  <h2 class="cr-partie">IV. Ce qui menace les sols</h2>
+  <h3 id="so-p7" class="ag-part">7. Érosion, tassement, pollution, béton</h3>
+  <p><b>Le calcul qui inquiète.</b> Un sol se forme au mieux d'un centimètre en quelques siècles à mille ans. Avec une densité de 1,3 t/m³, un centimètre sur un hectare pèse 130 tonnes : la formation apporte donc de l'ordre de 0,1 à 0,5 tonne par hectare et par an. Or l'érosion en France emporte en moyenne <b>1,5 tonne par hectare et par an</b> (<a href="https://www.statistiques.developpement-durable.gouv.fr/les-sols-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener">SDES, 2026</a>). Là où elle agit, on perd le sol plusieurs fois plus vite qu'il ne se refait.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Menace</th><th>Ordre de grandeur</th><th>Où, pourquoi</th></tr></thead><tbody>
+    <tr><td><b>Érosion</b></td><td>1,5 t/ha/an en moyenne (Europe : 1,2) ; environ 18 % des sols à aléa moyen à très fort</td><td>Plus de 5 t/ha/an sur plus de 10 % de la surface en Picardie, Nord-Pas-de-Calais, Haute-Normandie et Bretagne : limons battants laissés nus l'hiver, pentes (SDES, 2015, p. 77 ; GIS Sol, 2011, p. 122)</td></tr>
+    <tr><td><b>Tassement</b></td><td>30 kPa sous un semoir, jusqu'à 200 kPa sous les engins de récolte ou de débardage</td><td>Les pores écrasés ne laissent plus passer l'eau ni les racines, parfois pour des décennies (<a href="https://gissol.hub.inrae.fr/thematiques/degradations-et-pertes-en-sols/le-tassement-des-sols" target="_blank" rel="noopener">GIS Sol</a>)</td></tr>
+    <tr><td><b>Cuivre</b></td><td>Médiane d'environ 14 mg/kg ; plusieurs centaines dans des sols de vigne</td><td>La bouillie bordelaise, traitement au sulfate de cuivre contre le mildiou depuis la fin du XIX<sup>e</sup> siècle : Bordelais, Languedoc (GIS Sol, 2011, p. 147)</td></tr>
+    <tr><td><b>Plomb</b></td><td>Médiane d'environ 28 mg/kg</td><td>Retombées industrielles et urbaines : gradients autour de Paris et dans le Nord-Pas-de-Calais (GIS Sol, 2011, p. 152-153)</td></tr>
+    <tr><td><b>Artificialisation</b></td><td>24 000 ha par an en moyenne sur la dernière décennie ; 8,3 % du territoire artificialisé</td><td>Routes, logements, zones d'activité. La loi Climat et résilience du 22 août 2021 vise le « zéro artificialisation nette » en 2050, avec une consommation divisée par deux entre 2021 et 2031 (<a href="https://www.ecologie.gouv.fr/politiques-publiques/artificialisation-sols" target="_blank" rel="noopener">ministère de la Transition écologique</a> ; SDES, 2026)</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.78rem">SDES, 2015 : <a href="https://www.statistiques.developpement-durable.gouv.fr/media/559/download?inline" target="_blank" rel="noopener"><i>Sols et environnement, chiffres clés</i></a>. Le réseau national de mesure de la qualité des sols (RMQS) suit 2 240 sites sur une grille de 16 km sur 16 km, prélevés tous les 15 ans (<a href="https://gissol.hub.inrae.fr/programmes/rmqs" target="_blank" rel="noopener">GIS Sol</a>). Vitesse de formation et calcul de comparaison : ordres de grandeur du site à partir des sources citées.</p>
+
+  <h2 class="cr-partie">V. Les usages du sol</h2>
+  <h3 id="so-p8" class="ag-part">8. À quoi sert le territoire</h3>
   <div class="kpis" id="so-kpis"></div>
   <h3>Ce qui couvre le sol (enquête LUCAS, par points d'observation)</h3>
   <div id="so-chart" class="chart"></div><div class="legend-row" id="so-legend"></div>
@@ -7402,6 +7578,33 @@
     </div>
   <p class="muted" style="font-size:.78rem">Sources : données des éléments d'après Wikipédia, compilées par le projet Periodic-Table-JSON (masses, configurations électroniques, électronégativité de Pauling, énergies de première ionisation, rayons atomiques calculés, densités, températures de fusion et d'ébullition) ; Commission européenne, liste 2023 des matières premières critiques ; origine des éléments simplifiée d'après Jennifer Johnson (Ohio State University, 2019). Les propriétés des éléments au-delà du fermium sont en partie prédites.</p>
 </section>
+<section id="atlas" class="panel">
+  <div class="panel-head"><h2>Atlas : la France, du sous-sol à l'assiette <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Ce qu'on produit à un endroit dépend d'une chaîne de causes. La roche fait le sol et l'eau des nappes ; la latitude, l'océan et le relief font le climat ; le sol et le climat décident de ce qui pousse, et donc de ce qu'on mange et boit. Cette carte superpose ces couches. Choisissez un fond, ajoutez des calques, ou cliquez sur un point pour lire toute la chaîne à cet endroit.</p>
+  <div id="at-ctl" style="margin:8px 0"></div>
+  <div class="at-grille" style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start">
+    <div>
+      <div id="at-carte" style="height:620px;max-height:78vh;border-radius:12px;border:1px solid var(--line)"></div>
+      <div id="at-legende" style="margin:8px 0 0"></div>
+    </div>
+    <aside id="at-ici" class="callout small" style="margin:0"></aside>
+  </div>
+  <style>.at-pix { image-rendering: pixelated } #at-carte { background: #f8fafc } .at-ville i { position: absolute; width: 6px; height: 6px; left: 1px; top: 1px; border-radius: 50%; background: #111827 } .at-ville span { position: absolute; left: 9px; top: -5px; white-space: nowrap; font-size: 11px; font-weight: 600; color: #111827; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff } @media (max-width: 860px) { #atlas .at-grille { grid-template-columns: minmax(0,1fr) !important } #at-carte { height: 460px !important } }</style>
+
+  <h3 id="at-lire" class="ag-part">Huit lectures de la carte</h3>
+  <p>Chaque lecture suit la même chaîne : roche, sol, eau, climat, production. Elle place la carte et affiche les bons calques.</p>
+  <div id="at-lectures" style="margin:8px 0"></div>
+  <div id="at-lecture" class="callout small" style="margin-top:10px"></div>
+
+  <h3 id="at-regle" class="ag-part">Ce que la carte apprend</h3>
+  <ul>
+    <li><b>La roche décide du sol, mais pas seule.</b> Sur granite, le sol est acide ; sur calcaire, il est calcaire. Mais les limons apportés par le vent (Beauce, Picardie) ou le sable (Landes) recouvrent la roche et font un sol qui ne lui ressemble pas.</li>
+    <li><b>Le climat décide de ce qui mûrit, la roche de ce qui y réussit.</b> La vigne demande un été assez chaud, puis préfère les sols drainés et pauvres ; l'herbe prospère là où il pleut et où le sol reste frais.</li>
+    <li><b>L'histoire fige le reste.</b> Beaucoup de terres pourraient porter autre chose : l'absence de vigne en Bretagne ou la place du cidre en Normandie sont des choix anciens, inscrits ensuite dans les appellations.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des couches : carte géologique au 1/1 000 000 et au 1/250 000 du BRGM et ombrage du relief, via la Géoplateforme de l'IGN ; sols dominants de France métropolitaine (INRAE, GIS Sol), regroupés en familles et simplifiés par le site ; climat : NASA POWER (réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km) ; vignobles : délimitation parcellaire des AOC viticoles (INAO) ; fromages : INAO, points placés au centre du département ; pierres : BRGM ; nappes : Hub'Eau (BRGM). Les lectures résument les articles liés.</p>
+</section>
+
 <section id="chimie" class="panel">
   <div class="panel-head"><h2>La chimie : de la liaison aux procédés industriels <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Un cours de chimie générale en seize chapitres (le dernier est un simulateur : qui réagit avec quoi ?), sur le plan d'une première année de classe préparatoire ou d'université, illustré d'exemples de la vie courante : pourquoi les atomes se lient, ce qui fixe l'énergie d'une réaction, si elle se fait, jusqu'où et à quelle vitesse, puis les grandes familles (acides et bases, oxydoréduction, chimie organique) et les procédés qui font tourner l'industrie. Chaque notion est illustrée par un graphique ou un simulateur. La structure des atomes et le tableau périodique sont traités dans l'onglet <a href="#tableau">Tableau périodique</a>.</p>
@@ -10166,11 +10369,12 @@ for snr_db in (10, 15, 20):
 <script data-lazy="climat-physique" data-src="climatviz.js?v=20261118b"></script>
 <script data-lazy="chimie" data-src="chimie.js?v=20261118w"></script>
 <script data-lazy="eau" data-src="eau2.js?v=20261118e"></script>
+<script data-lazy="eau" data-src="eau3.js?v=20261205a"></script>
 <script data-lazy="energie-physique" data-src="energiephys.js?v=20261118b"></script>
 <script data-lazy="telecom" data-src="telecom.js?v=20261118b"></script>
 <script data-lazy="voile" data-src="voile.js?v=20261118b"></script>
 <script data-lazy="vin" data-src="vin.js?v=20261202e"></script>
-<script data-lazy="roches" data-src="pierre.js?v=20261204d"></script>
+<script data-lazy="roches" data-src="pierre.js?v=20261205a"></script>
 <script data-lazy="fromage" data-src="fromage.js?v=20261204a"></script>
 <script data-lazy="pain" data-src="pain.js?v=20261204a"></script>
 <script data-lazy="cuisine" data-src="cuisine.js?v=20261204a"></script>
@@ -10199,7 +10403,9 @@ for snr_db in (10, 15, 20):
 <script data-lazy="capital patrimoine-hist" data-src="patrimoinehist.js?v=20261118d"></script>
 <script data-lazy="industrie" data-src="innovation.js?v=20261118d"></script>
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-<script data-lazy="soussol" data-src="lib/leaflet/leaflet.js"></script>
+<script data-lazy="soussol atlas" data-src="lib/leaflet/leaflet.js"></script>
+<script data-lazy="atlas" data-src="atlas.js?v=20261205a"></script>
+<script data-lazy="sols" data-src="sols.js?v=20261205a"></script>
 <script data-lazy="soussol" data-src="soussol.js?v=20261118d"></script>
 <script data-lazy="simulateur" data-src="histoire.js?v=20261118d"></script>
 <script data-lazy="chimie chomage" data-src="chomage.js?v=20261118d"></script>

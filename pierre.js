@@ -8,28 +8,16 @@ const W = el => Math.max(300, el.clientWidth || 640);
 const tip = (h, e) => window.TH?.showTip(h, e), untip = () => window.TH?.hideTip();
 
 // familles de pierre, couleurs proches des conventions des cartes géologiques
-const FAM = { granite: ["Granite, diorite (socle ancien)", "#e11d48"], calcaire: ["Calcaire (bassins sédimentaires)", "#2563eb"], tuffeau: ["Tuffeau (craie tendre)", "#ca8a04"],
-  gres: ["Grès", "#c2410c"], lave: ["Lave (volcan)", "#334155"], brique: ["Brique (pas de pierre : argile)", "#b45309"] };
-// [carrière ou ville, longitude, latitude, famille, pierre, âge géologique, ce qu'on y voit] — carrières : BRGM, mémento des roches ornementales (2014)
-const PIERRES = [
-  ["Logonna-Daoulas (rade de Brest)", -4.30, 48.32, "granite", "Diorite de Logonna, vert-céladon à beige", "Dévonien (vers 400 Ma)", "Le bâti de la rade de Brest"],
-  ["Brennilis, Huelgoat (monts d'Arrée)", -3.75, 48.36, "granite", "Granite du Huelgoat, gris à gris-bleuté", "Carbonifère (vers 330 Ma)", "Maisons du Finistère intérieur"],
-  ["Tréméoc (pays bigouden)", -4.23, 47.90, "granite", "Granit de Tréméoc, gris clair", "Carbonifère", "Quimper, la Cornouaille"],
-  ["Lanhélin (Ille-et-Vilaine)", -1.83, 48.45, "granite", "Granite bleu de Lanhélin", "Néoprotérozoïque (plus de 540 Ma)", "Saint-Malo, Rennes, pavés et bordures"],
-  ["Louvigné-du-Désert", -1.12, 48.48, "granite", "Granit gris-bleu de Louvigné", "Néoprotérozoïque", "Fougères, la Bretagne de l'est"],
-  ["Soubrebost (Creuse)", 1.84, 45.88, "granite", "Granit de Soubrebost, gris-beige", "Carbonifère", "Le Limousin"],
-  ["Cintheaux (pierre de Caen)", -0.29, 49.07, "calcaire", "Pierre de Caen, calcaire fin et tendre", "Jurassique moyen (vers 168 Ma)", "Caen, et le sud de l'Angleterre"],
-  ["Saint-Pierre-Aigle (Soissonnais)", 3.23, 49.33, "calcaire", "Calcaire grossier du Lutétien", "Éocène (vers 45 Ma)", "La pierre des immeubles parisiens"],
-  ["Comblanchien (Côte-d'Or)", 4.91, 47.10, "calcaire", "Pierre de Comblanchien, dure et polissable", "Jurassique moyen", "Dallages et façades de Bourgogne et de Paris"],
-  ["Brézé (tuffeau de Saumur)", -0.06, 47.17, "tuffeau", "Tuffeau blanc, craie micacée tendre", "Crétacé supérieur (vers 92 Ma)", "Les châteaux de la Loire"],
-  ["Niderviller (grès des Vosges)", 7.11, 48.71, "gres", "Grès des Vosges rose", "Trias (vers 245 Ma)", "Strasbourg, l'Alsace et la Lorraine"],
-  ["Volvic (Chaîne des Puys)", 3.04, 45.87, "lave", "Lave de Volvic, trachyandésite grise", "Quaternaire (moins de 2 Ma)", "Clermont-Ferrand, le Puy-de-Dôme"],
-  ["Toulouse", 1.44, 43.60, "brique", "Brique : la plaine de la Garonne n'a pas de pierre", "Argile d'alluvions", "La « ville rose »"]];
+// familles et carrières (BRGM, mémento des roches ornementales, 2014) : data/pierres.json, partagé avec l'atlas
+let FAM = null, PIERRES = null;
 let GEO = null, BET = null;
 
 async function charger() {
-  if (GEO && BET) return true;
-  try { [GEO, BET] = await Promise.all(["data/departements.geo.json", "data/beton.json"].map(u => fetch(u).then(r => r.json()))); return true; } catch (e) { return false; }
+  if (GEO && BET && PIERRES) return true;
+  try {
+    let P; [GEO, BET, P] = await Promise.all(["data/departements.geo.json", "data/beton.json", "data/pierres.json"].map(u => fetch(u).then(r => r.json())));
+    FAM = P.familles; PIERRES = P.pierres; return true;
+  } catch (e) { return false; }
 }
 
 function carte() {

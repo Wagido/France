@@ -411,6 +411,12 @@ get nucleaire/production_fr.json "$E/nrg_bal_peh?geo=FR&unit=GWH&nrg_bal=GEP&sie
 mkdir -p beton
 get beton/annual-co2-cement.csv "https://ourworldindata.org/grapher/annual-co2-cement.csv?v=1&csvType=full&useColumnShortNames=false"
 get beton/annual-co2-emissions-per-country.csv "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?v=1&csvType=full&useColumnShortNames=false"
+
+# Eau : niveaux de trois nappes (Hub'Eau, API Piézométrie) -> scripts/build_nappes.py
+mkdir -p eau
+for c in 00487X0015/S1 03128X0011/F 03783X0046/71; do
+  get "eau/piezo_${c//\//_}.json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/chroniques?code_bss=$c&size=20000&fields=date_mesure,profondeur_nappe,niveau_nappe_eau"
+done
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
 # Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
 B="https://data-api.ecb.europa.eu/service/data"
