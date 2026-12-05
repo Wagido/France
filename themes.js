@@ -433,11 +433,11 @@ function drawTravail() {
 
 /* ---------------------------------------------------------------- justice */
 function drawJustice() {
-  const J = D()?.justice; if (!J) { kpis("#ju-kpis", []); empty("#ju-off"); return; }
+  const J = D()?.justice; if (!J) { kpis("#jus-kpis", []); empty("#ju-off"); return; }
   const S = J.serie, last = k => [...S].reverse().find(s => s[k] != null);
   const det = last("detenus"), jug = last("juges"), pol = last("policiers");
   const lastOff = [...S].reverse().find(s => Object.values(s.taux).some(v => v != null));
-  kpis("#ju-kpis", [
+  kpis("#jus-kpis", [
     det && [n0(det.detenus), `personnes détenues en ${det.annee}` + (det.places ? ` ; ${n0(det.places)} places ; ${pct(100 * det.detenus / det.places, 0)} d'occupation` : "")],
     det?.detenus_100k && [n0(det.detenus_100k), "détenus pour 100 000 habitants"],
     pol && [n0(pol.policiers), `policiers et gendarmes (${pol.annee})`],

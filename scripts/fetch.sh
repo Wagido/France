@@ -407,7 +407,27 @@ get dette/detention_pays.json "https://api.imf.org/external/sdmx/3.0/data/datafl
 # Nucléaire : production d'électricité par source en France (Eurostat) ; décès par TWh selon la source (Our World in Data)
 mkdir -p nucleaire
 get nucleaire/production_fr.json "$E/nrg_bal_peh?geo=FR&unit=GWH&nrg_bal=GEP&siec=TOTAL&siec=N900H&siec=RA000&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&sinceTimePeriod=1990"
+# Roches : CO2 de procédé du ciment (Our World in Data, Global Carbon Project)
+mkdir -p beton
+get beton/annual-co2-cement.csv "https://ourworldindata.org/grapher/annual-co2-cement.csv?v=1&csvType=full&useColumnShortNames=false"
+get beton/annual-co2-emissions-per-country.csv "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?v=1&csvType=full&useColumnShortNames=false"
+
+# Eau : niveaux de trois nappes (Hub'Eau, API Piézométrie) -> scripts/build_nappes.py
+mkdir -p eau
+for c in 00487X0015/S1 03128X0011/F 03783X0046/71; do
+  get "eau/piezo_${c//\//_}.json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/chroniques?code_bss=$c&size=20000&fields=date_mesure,profondeur_nappe,niveau_nappe_eau"
+done
+# Eau et atlas : stations piézométriques actives (Hub'Eau), par groupes de départements -> scripts/build_nappes_types.py
+F="code_bss,date_fin_mesure,x,y,nb_mesures_piezo,noms_masse_eau_edl,codes_masse_eau_edl,profondeur_investigation,nom_commune,code_departement"
+DEPS=($(printf "%02d " $(seq 1 19) $(seq 21 95)) 2A 2B)
+for ((i = 0; i < ${#DEPS[@]}; i += 8)); do
+  g="$(IFS=,; echo "${DEPS[*]:i:8}")"
+  get "eau/stations_piezo_$((i / 8)).json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/stations?format=json&size=20000&code_departement=$g&date_recherche=2023-01-01&fields=$F"
+done
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
+# Climat : données d'Our World in Data pour la décomposition de Kaya -> scripts/build_kaya.py
+mkdir -p climat
+get climat/owid-co2-data.csv "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv" && python3 -c "import csv;r=list(csv.reader(open(\"climat/owid-co2-data.csv\")));i=r[0].index(\"iso_code\");csv.writer(open(\"climat/owid-co2-data.csv\",\"w\",newline=\"\")).writerows([r[0]]+[x for x in r[1:] if x[i]==\"FRA\" or x[0]==\"World\"])"
 # Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
 B="https://data-api.ecb.europa.eu/service/data"
 get monnaie/credits_menages_fr.csv "$B/BSI/M.FR.N.A.A22+A21+A23.A.1.U2.2250.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"

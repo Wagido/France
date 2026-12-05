@@ -130,6 +130,7 @@
       <a href="#art">Histoire de l'art</a>
     </nav>
     <nav class="tabs" data-group="science" aria-label="Science" hidden>
+      <a href="#atlas">Atlas : du sous-sol à l'assiette</a>
       <a href="#tableau">Tableau périodique</a>
       <a href="#chimie">Chimie</a>
       <a href="#roches">Roches</a>
@@ -138,6 +139,10 @@
       <a href="#meteo">Météo</a>
       <a href="#telecom">Télécoms</a>
       <a href="#voile">Voile et aérodynamique</a>
+      <a href="#vin">Le vin</a>
+      <a href="#fromage">Le fromage</a>
+      <a href="#pain">Le pain</a>
+      <a href="#cuisine">La cuisine</a>
     </nav>
     <nav class="tabs" data-group="sources-g" aria-label="Sources" hidden>
       <a href="#sources">Sources</a>
@@ -1065,7 +1070,7 @@
   <h3 id="mo-2-4" class="li-sub">2.5 Pourquoi les banques ne créent pas sans limite : fonds propres et réserves</h3>
   <p>Si un prêt se fait par une écriture, qu'est-ce qui empêche une banque de prêter des milliards ? Pas les réserves : la banque centrale en fournit toujours, à son prix (2.3). Le « multiplicateur » des manuels, où la banque prêterait un multiple de ses dépôts, décrit mal la réalité. Il y a quatre vrais freins, et il faut d'abord distinguer deux mots souvent confondus.</p>
 
-  <h4 class="mo-h4" id="mo-fp">Fonds propres et réserves : deux choses différentes, de chaque côté du bilan</h4>
+  <h4 class="mo-h4" id="mo-fp-bilan">Fonds propres et réserves : deux choses différentes, de chaque côté du bilan</h4>
   <p><b>Les réserves sont un actif</b> : de l'argent que la banque possède, déposé sur son compte à la banque centrale, comme vous avez de l'argent sur votre compte. Elles servent à payer les autres banques.</p>
   <p><b>Les fonds propres sont au passif</b> : ce que la banque ne doit à personne, l'argent de ses actionnaires et ses bénéfices accumulés. Ils servent à encaisser les pertes : si des emprunteurs ne remboursent pas, la perte est prise sur les fonds propres avant de toucher les déposants.</p>
   <p><b>Les deux montants n'ont aucun lien obligé</b> : une banque peut avoir 10 milliards de fonds propres et 100 milliards de réserves, ou l'inverse. Toutes les banques françaises réunies ont un bilan de <span class="mo-fp-actif"></span> milliards d'euros pour <span class="mo-fp-fp"></span> milliards de fonds propres (<span class="mo-fp-pc"></span> % du bilan ; la règle de Bâle porte sur les prêts pondérés selon leur risque, bien plus petits que le bilan total, d'où un pourcentage plus élevé dans les ratios officiels). Dans la zone euro, les réserves des banques à la banque centrale atteignent <span class="mo-fp-res"></span> milliards, pour <span class="mo-fp-fpze"></span> milliards de fonds propres. Et les fonds propres ne « sont » pas de l'argent rangé quelque part : ils financent une partie des prêts, comme l'apport personnel finance une partie d'une maison.</p>
@@ -2611,7 +2616,7 @@
   <div class="callout rf-encart" id="m-encart">
     <h4 class="enc-t">Le petit <i>m</i> (le multiplicateur) : d'où il vient, combien il vaut, et comment couper sans casser l'activité</h4>
     <p>Tout ce simulateur dépend de <i>m</i> : de combien le PIB baisse quand l'État coupe 1 € de dépense. Avec <i>m</i> = 0,8, une coupe de 40 Md€ fait perdre 32 Md€ de PIB la première année. Ce chiffre ne s'observe pas directement : il s'estime après coup, en comparant de nombreux pays et de nombreuses années.</p>
-    <p class="enc-som"><a href="#simulateur" data-to="m-a">1. La chaîne des dépenses</a> · <a href="#simulateur" data-to="m-b">2. Pourquoi le vrai m est plus petit</a> · <a href="#simulateur" data-to="m-e">3. Combien vaut m ?</a> · <a href="#simulateur" data-to="m-c">4. Ce qui le fait varier</a> · <a href="#simulateur" data-to="m-d">5. Que peut-on faire ?</a></p>
+    <p class="enc-som"><a href="#simulateur" data-to="m-a">1. La chaîne des dépenses</a> · <a href="#simulateur" data-to="m-b">2. Pourquoi le vrai m est plus petit</a> · <a href="#simulateur" data-to="m-e">3. Combien vaut m ?</a> · <a href="#simulateur" data-to="m-c-varier">4. Ce qui le fait varier</a> · <a href="#simulateur" data-to="m-d">5. Que peut-on faire ?</a></p>
 
     <h4 class="enc-h" id="m-a">1. La chaîne des dépenses : un euro en moins en fait perdre d'autres</h4>
     <p>Quand l'État supprime 1 € de dépense, quelqu'un perd 1 € de revenu : un fournisseur, un salarié, un ménage qui touchait une aide. Ce revenu perdu ne disparaît pas entièrement de l'économie, car il se répartit en quatre : une partie aurait été <b>payée en impôts et cotisations</b>, une partie aurait été <b>épargnée</b>, une partie aurait servi à acheter des <b>produits importés</b>, et le reste aurait été <b>dépensé en France</b>. Seul ce dernier morceau manque ensuite à un commerçant ou à une entreprise française, qui perd à son tour un revenu, et ainsi de suite. Le multiplicateur <i>m</i> est la somme de ces pertes successives. Impôts, épargne et importations sont des « fuites » : plus elles sont grosses, plus la chaîne s'arrête vite.</p>
@@ -2644,7 +2649,7 @@
     </ul>
     <p><b>Ce que ça change</b> : le seuil de la France (environ 0,6) tombe en plein dans cette fourchette. Une coupe peut donc aussi bien faire baisser que monter un peu le ratio dette/PIB la première année ; personne ne peut l'affirmer. Deux nuances : l'effet sur le PIB s'estompe ensuite alors que l'économie reste acquise chaque année, donc une coupe durable finit par réduire la dette (voir le simulateur sur 15 ans) ; et toutes les coupes ne se valent pas, les études trouvant des multiplicateurs plus forts pour l'investissement public que pour les transferts.</p>
 
-    <h4 class="enc-h" id="m-c">4. Ce qui fait varier <i>m</i></h4>
+    <h4 class="enc-h" id="m-c-varier">4. Ce qui fait varier <i>m</i></h4>
     <div class="table-scroll"><table class="cmp-t ro-t">
       <thead><tr><th>Facteur</th><th><i>m</i> plutôt faible</th><th><i>m</i> plutôt fort</th></tr></thead>
       <tbody>
@@ -6007,8 +6012,13 @@
   <div class="panel-head">
     <h2>Eau : de la nappe au robinet, et retour à la rivière <span class="geo-tag"></span></h2>
   </div>
-  <p class="lead">D'où vient l'eau que nous prélevons, à quoi elle sert, comment elle arrive au robinet, dans quel état sont les canalisations, combien se perd en fuites, comment les eaux usées sont traitées, et combien tout cela coûte.</p>
+  <p class="lead">D'où vient l'eau, pourquoi les nappes sont là où elles sont et comment elles se comportent ; puis à quoi elle sert, comment elle arrive au robinet, dans quel état sont les canalisations, combien se perd en fuites, comment les eaux usées sont traitées, et combien tout cela coûte.</p>
   <ul class="mo-ul cr-toc">
+    <li><a href="#eau" data-to="eau-n1">A. Le bilan : 503 milliards de m³ de pluie, 200 utilisables</a></li>
+    <li><a href="#eau" data-to="eau-n2">B. La roche décide où est l'eau</a></li>
+    <li><a href="#eau" data-to="eau-n3">C. Trois nappes, trois caractères</a></li>
+    <li><a href="#eau" data-to="eau-n4">D. Pour l'ingénieur : la loi de Darcy</a></li>
+    <li><a href="#eau" data-to="eau-n5">E. Pour l'ingénieur : la nappe, un réservoir qui fuit</a></li>
     <li><a href="#eau" data-to="eau-p1">1. Ce qui est prélevé, et pour quoi</a></li>
     <li><a href="#eau" data-to="eau-p2">2. Le parcours de l'eau potable : de la nappe au robinet</a></li>
     <li><a href="#eau" data-to="eau-p3">3. Qui s'en occupe ? 23 000 services publics</a></li>
@@ -6020,6 +6030,77 @@
     <li><a href="#eau" data-to="eau-p9">9. Ce que l'on trouve dans l'eau du robinet</a></li>
     <li><a href="#eau" data-to="eau-p10">10. La station d'épuration : une usine à bactéries</a></li>
   </ul>
+
+  <h2 id="eau-amont" class="cr-partie">D'abord, d'où vient l'eau ? Pluie, sol, nappes</h2>
+
+  <h3 id="eau-n1" class="ag-part">A. Le bilan : 503 milliards de m³ de pluie, 200 utilisables</h3>
+  <p>Chaque année, en moyenne, il tombe sur la France métropolitaine environ <b>503 milliards de m³</b> de pluie et de neige, soit à peu près 900 mm en moyenne. <b>314 milliards</b>, 60 %, repartent dans l'air : évaporés par le sol ou transpirés par les plantes. Il reste, avec 11 milliards apportés par les rivières des pays voisins, environ <b>200 milliards de m³</b> d'eau renouvelable : 80 ruissellent vers les rivières, 120 s'infiltrent vers les nappes (<a href="https://www.eaufrance.fr/les-volumes-de-precipitations" target="_blank" rel="noopener">Eaufrance</a> ; <a href="https://www.brgm.fr/fr/actualite/dossier-thematique/eau-souterraine-secheresse-inondations-faq-questions-frequentes" target="_blank" rel="noopener">BRGM</a>).</p>
+  <div id="eau-bilan" class="chart"></div>
+  <p id="eau-bilan-note" class="muted" style="font-size:.8rem;margin-top:2px"></p>
+  <p><b>Ce que nous en faisons est petit en volume, grand en été.</b> Nous prélevons 29 milliards de m³ par an (2023), surtout pour refroidir les centrales, qui les rendent presque entièrement. Nous en <b>consommons</b>, c'est-à-dire en faisons disparaître, environ 4 milliards par an : 2 % de la ressource. Mais 58 % de cette consommation vient de l'agriculture, et 60 % a lieu en été, quand les rivières ne portent que 15 % de leur débit annuel (<a href="https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-extrait-du-bilan-environnemental-2024" target="_blank" rel="noopener">SDES, 2025</a> ; <a href="https://www.statistiques.developpement-durable.gouv.fr/les-prelevements-deau-douce-par-usage-en-france-en-2023" target="_blank" rel="noopener">SDES, 2026</a>). Le problème de l'eau en France n'est pas la quantité annuelle : c'est le moment et le lieu.</p>
+  <p><b>Pourquoi les nappes se remplissent en hiver.</b> De l'automne (septembre-octobre) au printemps (mars-avril), la végétation dort et transpire peu : la pluie qui tombe peut traverser le sol. En été, presque toute la pluie est reprise par les plantes avant d'atteindre la nappe (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">BRGM</a>). Une pluie d'orage en juillet mouille le sol ; elle ne recharge presque rien. Une sécheresse d'hiver, en revanche, se paie tout l'été suivant.</p>
+  <div id="eau-pluie" class="chart"></div>
+  <div id="eau-pluie-leg" style="margin:6px 0 4px"></div>
+  <p class="muted" style="font-size:.78rem">Carte : NASA POWER, réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km : les reliefs y sont lissés (les crêtes des Vosges dépassent 2 000 mm). Survolez une maille pour sa valeur.</p>
+
+  <h3 id="eau-n2" class="ag-part">B. La roche décide où est l'eau</h3>
+  <p>Une nappe n'est pas un lac souterrain. C'est une roche dont les vides sont pleins d'eau : les pores d'un sable, les fissures d'une craie ou d'un granite, les conduits d'un calcaire dissous. Deux propriétés comptent, et elles ne vont pas forcément ensemble :</p>
+  <ul>
+    <li><b>La porosité</b> : combien d'eau la roche contient. Une argile en contient beaucoup.</li>
+    <li><b>La perméabilité</b> : à quelle vitesse l'eau peut y circuler. L'argile, aux pores minuscules, ne la laisse presque pas passer : elle retient l'eau sans la rendre. C'est pourquoi elle sert de fond étanche aux nappes, et pas de nappe.</li>
+  </ul>
+  <p>La France compte environ <b>6 500 aquifères</b> de plus de 10 km², dont 200 d'échelle régionale, de 1 000 à 100 000 km² (BRGM). Leur carte est celle de la géologie (<a href="#roches" data-to="ro-p5b">Roches</a>, et l'<a href="#atlas">Atlas</a>) :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Roche</th><th>Où</th><th>Où est l'eau</th><th>Comportement</th></tr></thead><tbody>
+    <tr><td><b>Craie, sables et calcaires des bassins</b></td><td>Bassin parisien, Bassin aquitain</td><td>Dans les pores et les fissures d'épaisses couches</td><td>Grand réservoir, lent : cycle de plusieurs années</td></tr>
+    <tr><td><b>Alluvions</b> (sables, graviers)</td><td>Vallées : Rhin, Rhône, Loire, Garonne</td><td>Entre les grains, en lien avec la rivière</td><td>Très perméable, rapide : cycle annuel</td></tr>
+    <tr><td><b>Calcaires karstiques</b></td><td>Jura, Causses, Provence</td><td>Dans des conduits creusés par dissolution</td><td>L'eau file en quelques jours, voire quelques heures, vers de grosses sources</td></tr>
+    <tr><td><b>Socle</b> (granite, schistes)</td><td>Bretagne, Massif central, Vosges</td><td>Dans la couche altérée et les fissures</td><td>Petites nappes, réactives : elles se vident chaque été</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.78rem">Comportements : BRGM (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">nappes inertielles et réactives</a>) ; Eaufrance, <a href="https://www.eaufrance.fr/les-eaux-souterraines-des-systemes-dynamiques" target="_blank" rel="noopener">« les aquifères fissurés stockent de petites quantités d'eau »</a>.</p>
+  <p><b>D'où l'origine de l'eau du robinet.</b> En France, les deux tiers de l'eau potable viennent des nappes. Mais dans quelques régions, dont la Bretagne, c'est l'eau des rivières qui domine, parce que les nappes y sont peu abondantes, difficiles d'accès ou exposées à la pollution (<a href="https://www.statistiques.developpement-durable.gouv.fr/les-prelevements-deau-douce-par-usage-en-france-en-2023" target="_blank" rel="noopener">SDES, 2026</a>). C'est le granite qui l'impose.</p>
+
+  <h3 id="eau-n3" class="ag-part">C. Trois nappes, trois caractères</h3>
+  <p>Trois piézomètres (des puits de mesure) suivis depuis 1980. Les courbes montrent l'écart du niveau de l'eau à sa moyenne, sur la même échelle.</p>
+  <div id="eau-nappes" class="chart"></div>
+  <ul>
+    <li><b>Le granite breton respire au rythme des saisons.</b> À Ploërdut, l'eau monte de 4 m en moyenne entre l'automne et février, puis redescend jusqu'en octobre. Chaque année efface la précédente : la nappe est petite.</li>
+    <li><b>La craie a de la mémoire.</b> À Hancourt, l'écart saisonnier n'est que d'environ 1 m, mais le niveau dérive sur des années. Le maximum de l'année arrive en moyenne en juin, plusieurs mois après les pluies d'hiver : l'eau doit d'abord traverser une trentaine de mètres de craie non saturée avant d'atteindre la nappe. Le plus haut niveau mesuré depuis 1980 date de mai 2001, quand la Somme a connu des inondations longues de plusieurs mois.</li>
+    <li><b>La nappe d'Alsace varie peu.</b> À Hettenschlag, l'écart entre saisons n'est que d'environ 30 cm, et 2,6 m séparent le plus haut et le plus bas niveau depuis 1980. Les graviers du Rhin sont très perméables et la nappe est en lien avec les rivières : elle se recharge et se vide sans à-coups.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Données : <a href="https://hubeau.eaufrance.fr/page/api-piezometrie" target="_blank" rel="noopener">Hub'Eau, API Piézométrie</a> (BRGM, banque ADES), moyennes mensuelles de la profondeur de l'eau sous le sol, stations 00487X0015/S1, 03128X0011/F, 03783X0046/71. Amplitudes et mois du maximum : calculs du site.</p>
+
+  <h3 id="eau-n4" class="ag-part">D. Pour l'ingénieur : la loi de Darcy</h3>
+  <p>En 1856, l'ingénieur Henry Darcy, qui alimentait Dijon en eau, mesure l'écoulement à travers des colonnes de sable. Il trouve une loi linéaire, la même forme que la loi d'Ohm ou la loi de Fourier :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem"><i>q</i> = <i>K</i> · <i>i</i></p>
+  <ul>
+    <li><b><i>q</i></b> est le débit qui traverse un m² de terrain (en m/s, c'est-à-dire en m³ par seconde et par m²).</li>
+    <li><b><i>i</i></b> est la pente de la nappe, le « gradient hydraulique » : la baisse du niveau de l'eau par mètre parcouru. Une nappe qui descend de 2 m sur 1 km a un gradient de 2 ‰.</li>
+    <li><b><i>K</i></b> est la perméabilité (la « conductivité hydraulique »). Elle varie d'un facteur un million entre un gravier et une argile : c'est la grandeur la plus variable de toute la physique de l'ingénieur.</li>
+  </ul>
+  <p>L'eau ne passe que dans les vides connectés, la <b>porosité efficace</b> <i>n</i><sub>e</sub>. Sa vitesse réelle est donc <i>v</i> = <i>q</i> / <i>n</i><sub>e</sub>, plus grande que <i>q</i>. C'est cette vitesse qui dit en combien de temps une pollution arrive au captage.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Roche <select id="eau-darcy-m" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Pente de la nappe <input type="range" id="eau-darcy-i" min="0.5" max="20" step="0.5" value="2" style="width:150px;vertical-align:middle"> <b id="eau-darcy-i-v"></b></label>
+    <label>Distance au captage <input type="range" id="eau-darcy-l" min="1" max="20" step="1" value="2" style="width:150px;vertical-align:middle"> <b id="eau-darcy-l-v"></b></label>
+  </div>
+  <div id="eau-darcy-r"></div>
+  <p><b>Ce que dit le calcul.</b> Avec une pente de 2 ‰, dans les graviers du Rhin, l'eau avance d'environ un mètre par jour : une pollution met quelques années à atteindre un puits situé à 2 km, et quelques mois si la pente est forte près d'un pompage. Dans le granite fissuré, elle avance de quelques mètres par an. Dans une argile, de quelques millimètres par an : d'où son rôle de couvercle. Le BRGM donne les mêmes ordres de grandeur : quelques années en milieu poreux, quelques mois en milieu fissuré, quelques jours voire quelques heures dans un karst, où la loi de Darcy ne s'applique plus, car l'eau coule dans des conduits comme dans des tuyaux (<a href="https://www.brgm.fr/fr/nappes-phreatiques-suivi-eau-souterraine" target="_blank" rel="noopener">BRGM</a>). Sous une couche d'argile, dans une nappe captive, l'eau peut avoir des milliers d'années.</p>
+  <p class="muted" style="font-size:.78rem">Valeurs de <i>K</i> et de porosité efficace : ordres de grandeur de manuel d'hydrogéologie, à une puissance de dix près ; une nappe réelle se mesure par des essais de pompage.</p>
+
+  <h3 id="eau-n5" class="ag-part">E. Pour l'ingénieur : la nappe, un réservoir qui fuit</h3>
+  <p>Le modèle le plus simple d'une nappe est un réservoir percé : il se remplit par la recharge <i>R</i>, et se vide vers les sources et les rivières d'autant plus vite qu'il est plein. Le niveau <i>h</i> suit alors :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">d<i>h</i>/d<i>t</i> = <i>R</i>/<i>S</i> − <i>h</i>/<i>τ</i></p>
+  <p><i>S</i> est la capacité de stockage de la roche, <i>τ</i> la <b>constante de temps</b> : le temps pour que la nappe, sans recharge, perde 63 % de ce qu'elle a en trop. C'est le même circuit qu'un condensateur qui se décharge dans une résistance. Pour une nappe de longueur <i>L</i>, de transmissivité <i>T</i> (la perméabilité multipliée par l'épaisseur), qui se vide dans une rivière, la théorie donne <i>τ</i> ≈ 0,4 · <i>S</i>·<i>L</i>²/<i>T</i> : une nappe grande, qui stocke beaucoup et laisse peu passer, a une longue mémoire.</p>
+  <p>Avec une recharge d'hiver qui varie d'une année sur l'autre (ici fictive, toujours la même), changez <i>τ</i> :</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0">
+    <label>Constante de temps <input type="range" id="eau-res-tau" min="2" max="96" step="1" value="4" style="width:180px;vertical-align:middle"> <b id="eau-res-tau-v"></b></label>
+    <span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" data-tau="4" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Socle (≈ 4 mois)</button><button type="button" data-tau="16" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Alsace (≈ 16 mois)</button><button type="button" data-tau="68" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.8rem">Craie (≈ 5 à 6 ans)</button></span>
+  </div>
+  <div id="eau-res" class="chart"></div>
+  <p><b>Avec <i>τ</i> court</b>, la nappe suit chaque hiver et se vide chaque été : c'est Ploërdut. <b>Avec <i>τ</i> long</b>, elle lisse les saisons mais additionne les années : trois hivers humides de suite la font monter très haut, trois hivers secs la vident durablement. C'est la craie de la Somme, et c'est pourquoi une sécheresse s'y fait sentir des années plus tard.</p>
+  <p class="muted" style="font-size:.78rem">Constantes de temps des trois stations : estimées par le site à partir des anomalies mensuelles désaisonnalisées (corrélation d'un mois sur l'autre <i>a</i>, puis <i>τ</i> = −1/ln <i>a</i>) ; ce sont des ordres de grandeur, le vrai système a plusieurs temps de réponse. La formule en <i>S·L²/T</i> est le premier mode d'une nappe à une dimension drainée à une extrémité.</p>
+
+  <h2 class="cr-partie">Puis, de la nappe au robinet</h2>
 
   <h3 id="eau-p1" class="ag-part">1. Ce qui est prélevé, et pour quoi</h3>
   <div class="kpis" id="eau-kpis"></div>
@@ -6206,8 +6287,107 @@
 
 <section id="sols" class="panel">
   <div class="panel-head">
-    <h2>Sols : à quoi sert le territoire <span class="geo-tag"></span></h2>
+    <h2>Sols : une peau vivante d'un mètre <span class="geo-tag"></span></h2>
   </div>
+  <p class="lead">Entre la roche et l'air, il y a environ un mètre de terre. Il a fallu des milliers d'années pour le faire, il nourrit presque tout ce que nous mangeons, il stocke plus de carbone que les forêts, et il filtre l'eau des nappes. Comment il se forme, pourquoi il change d'une région à l'autre, comment l'ingénieur le mesure, et ce qui le menace.</p>
+  <ul class="mo-ul cr-toc">
+    <li><a href="#sols" data-to="so-p1">1. Ce qu'est un sol : des couches, des vides, de la vie</a></li>
+    <li><a href="#sols" data-to="so-p2">2. Comment la roche devient terre</a></li>
+    <li><a href="#sols" data-to="so-p3">3. La carte des sols de France</a></li>
+    <li><a href="#sols" data-to="so-p4">4. Pour l'ingénieur : l'eau du sol et la réserve utile</a></li>
+    <li><a href="#sols" data-to="so-p5">5. Pour l'ingénieur : acidité, argile et humus</a></li>
+    <li><a href="#sols" data-to="so-p6">6. Pour l'ingénieur : le carbone du sol</a></li>
+    <li><a href="#sols" data-to="so-p7">7. Ce qui menace les sols</a></li>
+    <li><a href="#sols" data-to="so-p8">8. À quoi sert le territoire</a></li>
+  </ul>
+
+  <h2 class="cr-partie">I. Ce qu'est un sol</h2>
+  <h3 id="so-p1" class="ag-part">1. Des couches, des vides, de la vie</h3>
+  <p>Un sol n'est pas de la roche broyée. C'est un milieu organisé en <b>horizons</b>, des couches parallèles à la surface, qui mêlent des minéraux venus de la roche et de la matière organique venue des êtres vivants. Son épaisseur va de quelques centimètres à des dizaines de mètres ; en France métropolitaine, elle est typiquement d'environ un mètre (<a href="https://www.afes.fr/les-sols/definition-et-enjeux/" target="_blank" rel="noopener">AFES</a> ; <a href="https://hal.science/hal-01173741v1/file/Rapport_HD.pdf" target="_blank" rel="noopener">GIS Sol, <i>L'état des sols de France</i>, 2011</a>, p. 3).</p>
+  <div id="so-profil" class="chart"></div>
+  <ul>
+    <li><b>Plus d'un tiers de vide.</b> La porosité totale est d'environ 35 % dans un sable et de 40 à 45 % dans une argile ou un limon (GIS Sol, 2011, p. 55). Ces vides portent l'eau et l'air : sans eux, ni racines ni vie.</li>
+    <li><b>La plus grande réserve de vie.</b> Un gramme de sol contient de l'ordre d'un milliard de bactéries ; un hectare porte de 200 kg à 4 tonnes de vers de terre. Le sol abriterait un quart de la biodiversité mondiale (<a href="https://gissol.hub.inrae.fr/thematiques/diversite-et-proprietes-des-sols/la-biodiversite-des-sols" target="_blank" rel="noopener">GIS Sol</a> ; <a href="https://www.statistiques.developpement-durable.gouv.fr/les-sols-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener">SDES, 2026</a>).</li>
+    <li><b>Non renouvelable à notre échelle.</b> Former un centimètre de sol peut prendre jusqu'à mille ans (AFES, d'après la FAO, 2016). Les sols français sont jeunes : leur formation a surtout commencé après la dernière glaciation (GIS Sol, 2011, p. 36).</li>
+  </ul>
+
+  <h3 id="so-p2" class="ag-part">2. Comment la roche devient terre</h3>
+  <p>Cinq facteurs font un sol : <b>la roche</b> de départ, <b>le climat</b>, <b>les êtres vivants</b>, <b>le relief</b> et <b>le temps</b>. C'est la formule du pédologue Hans Jenny (1941), toujours enseignée. Deux réactions chimiques font l'essentiel du travail.</p>
+  <ul>
+    <li><b>Sur granite, l'eau transforme les minéraux en argile.</b> L'eau de pluie, un peu acide, attaque les feldspaths du granite. Le potassium et la silice partent en solution ; l'aluminium reste et forme une argile, la kaolinite :
+      <p class="eq" style="text-align:center;margin:8px 0">2 KAlSi<sub>3</sub>O<sub>8</sub> + 2 H<sup>+</sup> + 9 H<sub>2</sub>O → Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> + 2 K<sup>+</sup> + 4 H<sub>4</sub>SiO<sub>4</sub></p>
+      Le quartz, lui, résiste : il reste en grains de sable. Un granite donne donc un sol sableux et argileux, pauvre en calcium, <b>acide</b>. C'est l'« arène » granitique de Bretagne et du Limousin.</li>
+    <li><b>Sur calcaire, l'eau dissout la roche.</b> L'eau chargée de gaz carbonique (venu de l'air et de la respiration des racines) dissout le calcaire :
+      <p class="eq" style="text-align:center;margin:8px 0">CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → Ca<sup>2+</sup> + 2 HCO<sub>3</sub><sup>−</sup></p>
+      Le calcaire part en solution ; il ne reste que ses impuretés, un peu d'argile. D'où des sols <b>minces</b>, riches en calcium, souvent caillouteux. Il faut dissoudre des mètres de calcaire pour faire quelques décimètres de terre. Cette même eau calcaire ressort aux robinets et entartre les bouilloires (<a href="#eau" data-to="eau-langelier">Eau</a>).</li>
+    <li><b>Parfois, le sol vient d'ailleurs.</b> Un tiers du territoire est couvert de <b>limons</b>, des poussières fines déposées entre −50 000 et −10 000 ans, pendant la dernière période glaciaire, surtout par le vent, sur 0,5 à plusieurs mètres d'épaisseur. Ils font les sols de la Beauce, de l'Île-de-France et de la Picardie, sans rapport avec la roche en dessous (GIS Sol, 2011, p. 38). Le sable des Landes, les alluvions des vallées viennent aussi d'ailleurs.</li>
+    <li><b>Puis l'eau trie le sol de haut en bas.</b> En traversant le sol, l'eau entraîne l'argile, le fer, la matière organique vers le bas : c'est le <b>lessivage</b>. Sur un sable acide, il va jusqu'au bout : le haut du sol devient un sable gris délavé, et le fer s'accumule plus bas en une couche dure (le podzol des Landes). Là où l'eau ne s'évacue pas, le fer se réduit et le sol devient gris, taché de rouille : c'est un sol engorgé.</li>
+  </ul>
+
+  <h2 class="cr-partie">II. Pourquoi tel sol ici</h2>
+  <h3 id="so-p3" class="ag-part">3. La carte des sols de France</h3>
+  <p>La carte d'INRAE regroupe les sols de France en grands types. Le site les a rassemblés en onze familles lisibles. Survolez la carte ; pour superposer la géologie, le climat et les productions, ouvrez l'<a href="#atlas">Atlas</a>.</p>
+  <div class="grid2" style="align-items:start">
+    <div><div id="so-carte" class="chart"></div></div>
+    <div><div id="so-parts" class="chart"></div><div id="so-fam" style="font-size:.88rem;margin-top:8px"></div></div>
+  </div>
+  <ul>
+    <li><b>La roche dessine les grandes taches.</b> Sols calcaires dans les bassins sédimentaires et les Causses ; sols acides et bruns-acides sur le socle breton, vosgien et du Massif central (<a href="#roches" data-to="ro-p5b">Roches</a>).</li>
+    <li><b>Le vent et les rivières dessinent le reste.</b> La tache des limons couvre le Bassin parisien et le Nord ; le sable des Landes donne le grand aplat violet des podzols ; les alluvions suivent chaque vallée.</li>
+    <li><b>Le climat colore le Midi</b> : les sols rouges, où le fer s'oxyde sous un été sec. <b>Les volcans</b> font la tache noire du Cantal et de l'Aubrac.</li>
+    <li><b>L'acidité suit la même carte.</b> Le réseau de mesure national trouve les sols les plus acides sur les sables des Landes, les grès des Vosges et certains granites ; une acidité modérée sur le Massif armoricain et le Massif central ; des sols neutres à basiques dans les plaines céréalières, souvent grâce au chaulage, et saturés en calcium dans les régions calcaires (GIS Sol, 2011, p. 92).</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Carte : INRAE (GIS Sol), « Les sols dominants de France métropolitaine, carte harmonisée au 1/1 000 000 », via la Géoplateforme de l'IGN ; regroupement en familles et passage en image d'environ 1 km par le site. Chaque zone porte son sol dominant, qui ne couvre souvent que la moitié de la zone : la carte simplifie une mosaïque. Les parts sont des parts de surface des zones.</p>
+
+  <h2 class="cr-partie">III. Pour l'ingénieur</h2>
+  <h3 id="so-p4" class="ag-part">4. L'eau du sol et la réserve utile</h3>
+  <p>Un sol agit comme une éponge. Après une forte pluie, l'eau en excès s'écoule par gravité en un ou deux jours : le sol est alors à sa <b>capacité au champ</b>. Les plantes y puisent ensuite, jusqu'au point où l'eau restante est trop fortement retenue par les pores fins pour que les racines l'arrachent : le <b>point de flétrissement</b>. Entre les deux, l'eau disponible : la <b>réserve utile</b>.</p>
+  <p class="eq" style="text-align:center">RU (mm) = (θ<sub>capacité</sub> − θ<sub>flétrissement</sub>) × épaisseur × (1 − part de cailloux)</p>
+  <p>Un sable retient peu (gros pores qui se vident), une argile retient beaucoup mais en garde une grande partie pour elle (pores trop fins). Le limon est le meilleur compromis : c'est la seconde raison de la richesse de la Beauce.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Texture <select id="so-tex" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Profondeur des racines <input type="range" id="so-ep" min="20" max="150" step="10" value="90" style="width:150px;vertical-align:middle"> <b id="so-ep-v"></b></label>
+    <label>Cailloux <input type="range" id="so-cx" min="0" max="70" step="5" value="10" style="width:150px;vertical-align:middle"> <b id="so-cx-v"></b></label>
+  </div>
+  <div id="so-ru"></div>
+  <p class="muted" style="font-size:.78rem">Eau disponible par centimètre de sol selon la texture : ordres de grandeur couramment utilisés en agronomie, à ±30 % selon la structure et la matière organique. Consommation d'une culture en plein été : de l'ordre de 4 mm par jour, une valeur courante d'évapotranspiration en juillet en France.</p>
+
+  <h3 id="so-p5" class="ag-part">5. Acidité, argile et humus : la batterie du sol</h3>
+  <ul>
+    <li><b>Le sol garde les nutriments par des charges électriques.</b> Les feuillets d'argile et les molécules d'humus portent des charges négatives. Ils retiennent à leur surface les ions positifs dont les plantes ont besoin : calcium (Ca<sup>2+</sup>), magnésium (Mg<sup>2+</sup>), potassium (K<sup>+</sup>). C'est la <b>capacité d'échange cationique</b>, en quelque sorte la taille de la batterie. Un sable sans argile ni humus a une petite batterie : les engrais y sont vite lessivés.</li>
+    <li><b>L'acidité, c'est une batterie vidée.</b> La pluie apporte des ions H<sup>+</sup>, qui prennent la place du calcium ; le calcium part vers la nappe. Sur calcaire, la roche en fournit sans cesse : le sol reste neutre ou basique. Sur granite ou sur sable, rien ne remplace le calcium : le sol s'acidifie. Au-dessous d'un pH d'environ 5, l'aluminium devient soluble et toxique pour beaucoup de plantes.</li>
+    <li><b>Le chaulage</b> consiste à épandre du calcaire broyé ou de la chaux pour recharger la batterie. C'est ce qui a rendu cultivables les terres acides de Bretagne et du Limousin, et ce qui maintient neutres beaucoup de plaines céréalières (GIS Sol, 2011, p. 92).</li>
+    <li><b>Le vigneron et le fromager le savent.</b> La vigne préfère les sols pauvres et drainés ; les prairies acides et humides donnent l'herbe des pays d'élevage (<a href="#vin">Vin</a>, <a href="#fromage">Fromage</a>).</li>
+  </ul>
+
+  <h3 id="so-p6" class="ag-part">6. Le carbone du sol</h3>
+  <p>Le sol est le plus grand réservoir de carbone des terres émergées : le premier mètre en contient, dans le monde, de 1 500 à 2 400 milliards de tonnes, plus que la végétation et l'atmosphère réunies (<a href="https://gissol.hub.inrae.fr/thematiques/diversite-et-proprietes-des-sols/le-carbone-et-les-matieres-organiques" target="_blank" rel="noopener">GIS Sol</a> ; AFES). En France, les 30 premiers centimètres en stockent environ 3,6 milliards de tonnes (INRAE, 2020), et 6,9 milliards sur toute l'épaisseur (SDES, 2026). L'ingénieur le calcule ainsi :</p>
+  <p class="eq" style="text-align:center">stock (t C/ha) = teneur en carbone × densité apparente (t/m³) × épaisseur (m) × 10 000 m²</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Teneur en carbone <input type="range" id="so-c" min="0.5" max="6" step="0.1" value="1.5" style="width:150px;vertical-align:middle"> <b id="so-c-v"></b></label>
+    <label>Densité apparente <input type="range" id="so-da" min="0.8" max="1.6" step="0.05" value="1.35" style="width:150px;vertical-align:middle"> <b id="so-da-v"></b></label>
+    <label>Épaisseur <input type="range" id="so-h" min="10" max="60" step="5" value="30" style="width:150px;vertical-align:middle"> <b id="so-h-v"></b></label>
+  </div>
+  <div id="so-carb"></div>
+  <ul>
+    <li><b>L'usage du sol décide du stock.</b> Vignes : environ 34 t de carbone par hectare ; plaines de grande culture : environ 60 ; prairies et forêts : plus de 80 (SDES, 2026). Retourner une prairie pour la cultiver rejette donc du carbone ; la remettre en herbe en stocke, lentement.</li>
+    <li><b>Le « 4 pour 1000 ».</b> Lancée par la France à la COP21 en 2015, l'initiative part d'un calcul : les émissions humaines annuelles valent environ 1/4 000 du carbone des sols du monde. Augmenter ce stock de 4 ‰ par an compenserait donc la hausse du CO<sub>2</sub> (<a href="https://agriculture.gouv.fr/4-pour-1000-stocker-le-carbone-dans-le-sol-pour-lutter-contre-le-changement-climatique" target="_blank" rel="noopener">ministère de l'Agriculture</a>). Pour la France, INRAE a calculé qu'atteindre ce rythme dans les sols agricoles compenserait environ 12 % des émissions nationales (<a href="https://www.inrae.fr/sites/default/files/pdf/Etude_4pour1000_RESUME_Novembre%202020.pdf" target="_blank" rel="noopener">INRAE, 2020</a>) : utile, mais pas une solution à lui seul.</li>
+  </ul>
+
+  <h2 class="cr-partie">IV. Ce qui menace les sols</h2>
+  <h3 id="so-p7" class="ag-part">7. Érosion, tassement, pollution, béton</h3>
+  <p><b>Le calcul qui inquiète.</b> Un sol se forme au mieux d'un centimètre en quelques siècles à mille ans. Avec une densité de 1,3 t/m³, un centimètre sur un hectare pèse 130 tonnes : la formation apporte donc de l'ordre de 0,1 à 0,5 tonne par hectare et par an. Or l'érosion en France emporte en moyenne <b>1,5 tonne par hectare et par an</b> (<a href="https://www.statistiques.developpement-durable.gouv.fr/les-sols-en-france-etat-des-connaissances-en-2025" target="_blank" rel="noopener">SDES, 2026</a>). Là où elle agit, on perd le sol plusieurs fois plus vite qu'il ne se refait.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Menace</th><th>Ordre de grandeur</th><th>Où, pourquoi</th></tr></thead><tbody>
+    <tr><td><b>Érosion</b></td><td>1,5 t/ha/an en moyenne (Europe : 1,2) ; environ 18 % des sols à aléa moyen à très fort</td><td>Plus de 5 t/ha/an sur plus de 10 % de la surface en Picardie, Nord-Pas-de-Calais, Haute-Normandie et Bretagne : limons battants laissés nus l'hiver, pentes (SDES, 2015, p. 77 ; GIS Sol, 2011, p. 122)</td></tr>
+    <tr><td><b>Tassement</b></td><td>30 kPa sous un semoir, jusqu'à 200 kPa sous les engins de récolte ou de débardage</td><td>Les pores écrasés ne laissent plus passer l'eau ni les racines, parfois pour des décennies (<a href="https://gissol.hub.inrae.fr/thematiques/degradations-et-pertes-en-sols/le-tassement-des-sols" target="_blank" rel="noopener">GIS Sol</a>)</td></tr>
+    <tr><td><b>Cuivre</b></td><td>Médiane d'environ 14 mg/kg ; plusieurs centaines dans des sols de vigne</td><td>La bouillie bordelaise, traitement au sulfate de cuivre contre le mildiou depuis la fin du XIX<sup>e</sup> siècle : Bordelais, Languedoc (GIS Sol, 2011, p. 147)</td></tr>
+    <tr><td><b>Plomb</b></td><td>Médiane d'environ 28 mg/kg</td><td>Retombées industrielles et urbaines : gradients autour de Paris et dans le Nord-Pas-de-Calais (GIS Sol, 2011, p. 152-153)</td></tr>
+    <tr><td><b>Artificialisation</b></td><td>24 000 ha par an en moyenne sur la dernière décennie ; 8,3 % du territoire artificialisé</td><td>Routes, logements, zones d'activité. La loi Climat et résilience du 22 août 2021 vise le « zéro artificialisation nette » en 2050, avec une consommation divisée par deux entre 2021 et 2031 (<a href="https://www.ecologie.gouv.fr/politiques-publiques/artificialisation-sols" target="_blank" rel="noopener">ministère de la Transition écologique</a> ; SDES, 2026)</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.78rem">SDES, 2015 : <a href="https://www.statistiques.developpement-durable.gouv.fr/media/559/download?inline" target="_blank" rel="noopener"><i>Sols et environnement, chiffres clés</i></a>. Le réseau national de mesure de la qualité des sols (RMQS) suit 2 240 sites sur une grille de 16 km sur 16 km, prélevés tous les 15 ans (<a href="https://gissol.hub.inrae.fr/programmes/rmqs" target="_blank" rel="noopener">GIS Sol</a>). Vitesse de formation et calcul de comparaison : ordres de grandeur du site à partir des sources citées.</p>
+
+  <h2 class="cr-partie">V. Les usages du sol</h2>
+  <h3 id="so-p8" class="ag-part">8. À quoi sert le territoire</h3>
   <div class="kpis" id="so-kpis"></div>
   <h3>Ce qui couvre le sol (enquête LUCAS, par points d'observation)</h3>
   <div id="so-chart" class="chart"></div><div class="legend-row" id="so-legend"></div>
@@ -6262,7 +6442,7 @@
   <div class="panel-head">
     <h2>Agriculture : peut-on être autonome sans intrants ? <span class="geo-fixed">France</span></h2>
   </div>
-  <p class="muted" style="margin:0 0 8px">Six parties : <a href="#agriculture" data-to="ag-p1">1. ce qu'on cultive</a> · <a href="#agriculture" data-to="agr-p1">2. ce qui fait pousser une plante</a> · <a href="#agriculture" data-to="agr-p2">3. les rendements</a> · <a href="#agriculture" data-to="agr-p3">4. les intrants</a> · <a href="#agriculture" data-to="agr-p4">5. et en bio ?</a> · <a href="#agriculture" data-to="agr-p5">6. nourrir la France sans intrants ?</a></p>
+  <p class="muted" style="margin:0 0 8px">Neuf parties : <a href="#agriculture" data-to="ag-p1">1. ce qu'on cultive</a> · <a href="#agriculture" data-to="agr-p1">2. ce qui fait pousser une plante</a> · <a href="#agriculture" data-to="agr-p2">3. les rendements</a> · <a href="#agriculture" data-to="agr-p3">4. les intrants</a> · <a href="#agriculture" data-to="agr-p4">5. et en bio ?</a> · <a href="#agriculture" data-to="agr-p5">6. nourrir la France sans intrants ?</a> · <b>pour l'ingénieur :</b> <a href="#agriculture" data-to="agr-p6">7. du soleil au grain</a> · <a href="#agriculture" data-to="agr-p7">8. la dose d'azote</a> · <a href="#agriculture" data-to="agr-p8">9. l'eau d'été du maïs</a></p>
   <div class="kpis" id="agr-kpis"></div>
 
   <h3 id="ag-p1" class="ag-part">1. Ce qu'on cultive</h3>
@@ -6428,6 +6608,86 @@
   <div class="callout small" id="agr-sim-txt"></div>
 
   <div class="callout small" id="agr-concl"></div>
+  <h3 id="agr-p6" class="ag-part">7. Pour l'ingénieur : du soleil au grain</h3>
+  <p class="lead">Un champ de blé est une usine solaire. On peut calculer sa production comme celle d'une centrale : l'énergie reçue, multipliée par une suite de rendements.</p>
+  <p>C'est le modèle de l'agronome britannique John Monteith (années 1970), à la base des modèles de culture actuels comme STICS de l'INRAE :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Grain = <i>R</i><sub>g</sub> × 0,48 × <i>ε</i><sub>a</sub> × <i>ε</i><sub>b</sub> × <i>IR</i></p>
+  <ul>
+    <li><i>R</i><sub>g</sub> : le rayonnement solaire reçu pendant la culture (ici de février à juillet), en mégajoules par mètre carré.</li>
+    <li><b>0,48</b> : la part de ce rayonnement que la chlorophylle peut utiliser (la lumière « photosynthétiquement active », du bleu au rouge). Elle varie très peu : 0,48 ± 0,02.</li>
+    <li><i>ε</i><sub>a</sub> : la part de cette lumière que les feuilles absorbent. Faible en hiver, quand le sol est presque nu ; proche du maximum quand le couvert est fermé, en mai. C'est la moyenne sur la saison.</li>
+    <li><i>ε</i><sub>b</sub> : l'efficience de conversion, en grammes de matière sèche par mégajoule absorbé. Environ 2,2 g en moyenne sur le cycle du blé selon la mesure de référence (Gallagher et Biscoe, 1978), davantage dans de bonnes conditions.</li>
+    <li><i>IR</i> : l'indice de récolte, la part de la matière sèche aérienne qui finit dans le grain. Environ la moitié pour un blé moderne ; c'est lui, plus que la biomasse, que la sélection a fait monter.</li>
+  </ul>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Région <select id="agro-lieu" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Lumière absorbée <i>ε</i><sub>a</sub> <input type="range" id="agro-ea" min="0.4" max="0.8" step="0.05" value="0.6" style="width:130px;vertical-align:middle"> <b id="agro-ea-v"></b></label>
+    <label>Efficience <i>ε</i><sub>b</sub> <input type="range" id="agro-eb" min="1.6" max="3" step="0.1" value="2.2" style="width:130px;vertical-align:middle"> <b id="agro-eb-v"></b></label>
+    <label>Indice de récolte <input type="range" id="agro-ir" min="0.35" max="0.55" step="0.01" value="0.5" style="width:130px;vertical-align:middle"> <b id="agro-ir-v"></b></label>
+  </div>
+  <div id="agro-soleil" class="chart" style="min-height:250px"></div>
+  <div id="agro-soleil-r"></div>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>Une usine solaire peu efficace.</b> Un blé convertit à peine 1 % de l'énergie solaire reçue en matière végétale. Le maximum théorique de la photosynthèse est d'environ 4,6 % pour les plantes comme le blé (Zhu, Long et Ort, 2008). Ce qui manque : la lumière tombée sur le sol nu en début de saison, celle que les feuilles ne peuvent pas utiliser à pleine lumière, et la respiration de la plante.</li>
+    <li><b>Le plafond physique.</b> En plein rendement, un blé du nord de la France peut produire au plus environ 23,5 t de matière sèche par hectare. Des essais à Mons-en-Chaussée (Somme) ont mesuré de 17 à 22 t en 1984 (Gosse et al., 1986). Avec un indice de récolte de 0,5, cela fait 85 à 110 quintaux de grain : un champ moyen en France en produit nettement moins (graphique de la partie 3).</li>
+    <li><b>Le plateau depuis 1996.</b> Jusqu'en 1996, le rendement du blé français gagnait 1,2 quintal par hectare et par an. Depuis, il plafonne. Pour l'INRAE et Arvalis (Brisson et al., 2010), la cause principale est le climat : sécheresses à la montaison et coups de chaleur pendant le remplissage du grain, qui réduisent <i>ε</i><sub>b</sub> et l'indice de récolte. Le progrès génétique a continué, mais il ne suffit plus à compenser.</li>
+  </ul>
+
+  <h3 id="agr-p7" class="ag-part">8. Pour l'ingénieur : combien d'azote apporter ?</h3>
+  <p class="lead">L'agriculteur ne choisit pas sa dose d'engrais au hasard. Il fait un bilan, comme un comptable : ce que la plante va prendre, moins ce que le sol lui donnera déjà.</p>
+  <p>C'est la <b>méthode du bilan</b> du COMIFER, imposée dans les zones vulnérables aux nitrates (73 % de la surface agricole en 2021). Simplifiée :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Dose = <i>b</i> × <i>y</i> − <i>P</i><sub>i</sub> − <i>R</i><sub>i</sub> − <i>M</i><sub>h</sub> − autres apports</p>
+  <ul>
+    <li><i>b</i> × <i>y</i> : le besoin. <i>y</i> est le rendement visé, <i>b</i> l'azote absorbé par quintal de grain : 3 kg pour le blé tendre (de 2,8 à 3,5 selon la variété).</li>
+    <li><i>P</i><sub>i</sub> : l'azote déjà dans la plante à la sortie de l'hiver.</li>
+    <li><i>R</i><sub>i</sub> : le <b>reliquat</b>, l'azote minéral resté dans le sol, que l'on mesure en février en analysant la terre.</li>
+    <li><i>M</i><sub>h</sub> : l'azote que la vie du sol libère en décomposant l'humus pendant la culture. Plus le sol est riche en matière organique, plus il est grand (<a href="#sols">Sols</a>).</li>
+    <li>Autres apports : un précédent de pois ou de luzerne, une prairie retournée, du fumier ou du lisier.</li>
+  </ul>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Rendement visé <input type="range" id="agro-y" min="40" max="110" step="5" value="80" style="width:130px;vertical-align:middle"> <b id="agro-y-v"></b></label>
+    <label><i>P</i><sub>i</sub> <input type="range" id="agro-pi" min="0" max="60" step="5" value="20" style="width:110px;vertical-align:middle"> <b id="agro-pi-v"></b></label>
+    <label><i>R</i><sub>i</sub> <input type="range" id="agro-ri" min="0" max="120" step="5" value="40" style="width:110px;vertical-align:middle"> <b id="agro-ri-v"></b></label>
+    <label><i>M</i><sub>h</sub> <input type="range" id="agro-mh" min="0" max="120" step="5" value="50" style="width:110px;vertical-align:middle"> <b id="agro-mh-v"></b></label>
+    <label>Autres <input type="range" id="agro-au" min="0" max="100" step="5" value="0" style="width:110px;vertical-align:middle"> <b id="agro-au-v"></b></label>
+  </div>
+  <div id="agro-azote" class="chart" style="min-height:0"></div>
+  <div id="agro-azote-r"></div>
+  <p class="muted" style="font-size:.78rem">Les valeurs par défaut de <i>P</i><sub>i</sub>, <i>R</i><sub>i</sub> et <i>M</i><sub>h</sub> sont des exemples. Les vraies se lisent dans les grilles régionales et dans l'analyse de terre. La méthode complète ajoute d'autres termes : azote de l'eau d'irrigation, reliquat laissé à la récolte, etc.</p>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>Les engrais azotés, c'est du gaz naturel.</b> Le procédé Haber-Bosch fixe l'azote de l'air en ammoniac avec de l'hydrogène tiré du gaz. Il consomme au moins 28 GJ par tonne d'ammoniac dans les meilleures usines, environ 41 GJ en moyenne mondiale. L'ammoniac pèse à lui seul près de 2 % de l'énergie finale consommée dans le monde (Agence internationale de l'énergie, 2021).</li>
+    <li><b>Au champ, le protoxyde d'azote pèse plus que l'usine.</b> Une petite part de l'azote apporté s'échappe sous forme de N₂O : 1 % par défaut selon le GIEC (1,6 % pour les engrais de synthèse en climat humide, d'après l'affinement de 2019). C'est peu, mais ce gaz réchauffe 273 fois plus que le CO₂.</li>
+    <li><b>Ce que la plante ne prend pas part ailleurs.</b> En 2020, les sols agricoles français ont reçu en moyenne 52 kg d'azote par hectare de plus que ce que les récoltes ont emporté (Insee). Cet excédent part vers les nappes sous forme de nitrates et vers l'air.</li>
+    <li><b>L'alternative : les légumineuses.</b> Pois, féverole, luzerne, trèfle vivent avec des bactéries qui fixent l'azote de l'air. Elles en tirent de la moitié aux neuf dixièmes de leurs besoins, et en laissent pour la culture suivante. Mais elles couvraient à peine 0,26 million d'hectares de protéagineux en 2022, contre près de 9 millions pour les céréales.</li>
+  </ul>
+
+  <h3 id="agr-p8" class="ag-part">9. Pour l'ingénieur : l'eau d'été du maïs</h3>
+  <p class="lead">Le maïs pousse en été, quand il pleut le moins et que l'air réclame le plus d'eau. D'où l'irrigation, et les conflits autour de l'eau.</p>
+  <p>Le besoin d'une culture se calcule en deux temps, selon la méthode de la FAO (bulletin n° 56) :</p>
+  <ol>
+    <li>L'<b>évapotranspiration de référence</b> <i>ET</i><sub>0</sub> : l'eau qu'évaporerait un gazon bien arrosé. Elle dépend seulement du climat : soleil, chaleur, sécheresse de l'air, vent. Nous l'avons calculée mois par mois pour chaque région, avec la formule de Penman-Monteith.</li>
+    <li>On la multiplie par un <b>coefficient cultural</b> <i>K</i><sub>c</sub> : environ 1,2 pour un maïs en pleine végétation, qui transpire donc plus qu'un gazon.</li>
+  </ol>
+  <p>Le sol sert de tampon : sa <a href="#sols">réserve utile</a> se vide jour après jour. On admet que la plante commence à souffrir quand un peu plus de la moitié de cette réserve est consommée. L'irrigant apporte alors un tour d'eau de 30 mm.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Région <select id="agro-lieu2" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Réserve utile du sol <input type="range" id="agro-ru" min="40" max="220" step="10" value="120" style="width:130px;vertical-align:middle"> <b id="agro-ru-v"></b></label>
+    <label>Remplie au 1<sup>er</sup> juillet à <input type="range" id="agro-r0" min="20" max="100" step="5" value="60" style="width:110px;vertical-align:middle"> <b id="agro-r0-v"></b></label>
+  </div>
+  <div id="agro-eau" class="chart" style="min-height:0"></div>
+  <div id="agro-eau-r"></div>
+  <p class="muted" style="font-size:.78rem">Simulation jour par jour en juillet et août. Les pluies du mois sont réparties en averses régulières, ce qui est une simplification. Le climat est une moyenne 2001-2020 sur une maille d'environ 50 km : un été sec réclame bien davantage.</p>
+  <p><b>Ce que disent les chiffres nationaux.</b></p>
+  <ul>
+    <li>En 2020, 1,8 million d'hectares étaient irrigués, soit 6,8 % de la surface agricole. Les surfaces équipées pour l'irrigation ont augmenté de 23 % depuis 2010. Le maïs occupe 38 % des surfaces irriguées, le blé 12 %, les légumes et fruits environ 9 % (SDES, 2024).</li>
+    <li>On apporte en moyenne environ 1 900 m³ d'eau par hectare irrigué, soit 190 mm. L'agriculture a prélevé 3,4 milliards de m³ en 2020, 11 % des prélèvements d'eau, dont 92 % pour l'irrigation. Le volume varie de 2,1 à 3,4 milliards de m³ selon les années : il dépend de la sécheresse de l'été.</li>
+    <li>Mais l'eau d'irrigation est presque entièrement évaporée par les plantes : elle ne revient pas à la rivière. C'est pourquoi l'agriculture représente 58 % de l'eau <i>consommée</i> en France, et l'essentiel en été, quand les rivières sont au plus bas (<a href="#eau" data-to="eau-amont">Eau</a>).</li>
+    <li>Les <b>retenues de substitution</b>, ou « bassines », sont des réservoirs remplis en hiver, en pompant dans la nappe ou la rivière, pour irriguer l'été. Elles déplacent le prélèvement vers la saison où l'eau abonde. Leur effet réel sur les nappes et les rivières est discuté au cas par cas. Une mission du Sénat a écarté en 2023 l'idée d'un moratoire.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 7 à 9 : Monteith J. L., « Climate and the efficiency of crop production in Britain », Phil. Trans. R. Soc. B, 1977 ; Varlet-Grancher C. et al., « Rayonnement solaire absorbé ou intercepté par un couvert végétal », Agronomie, 1989 (part de lumière utile 0,48) ; Gallagher J. N. et Biscoe P. V., « Radiation absorption, growth and yield of cereals », J. Agric. Sci., 1978 ; Gosse G. et al., « Production maximale de matière sèche et rayonnement solaire intercepté par un couvert végétal », Agronomie, 1986 ; Zhu X.-G., Long S. P., Ort D. R., Curr. Opin. Biotechnol., 2008 ; Brisson N. et al., « Why are wheat yields stagnating in Europe? A comprehensive data analysis for France », Field Crops Research, 2010 ; COMIFER, méthode du bilan prévisionnel, et arrêtés régionaux « GREN » (Nouvelle-Aquitaine, annexe céréales à paille) ; Agence internationale de l'énergie, Ammonia Technology Roadmap, 2021 ; GIEC, lignes directrices 2006 affinées en 2019 (facteur d'émission de N₂O) et 6ᵉ rapport (pouvoir de réchauffement 273) ; SDES, « La France face aux neuf limites planétaires », 2023 (azote, zones vulnérables) ; Insee Références, « L'évolution des surplus d'azote et de phosphore », 2024 ; DRAAF Grand Est, Gazote n° 2, 2021 (fixation par les légumineuses) ; FAO, bulletin d'irrigation et de drainage n° 56, 1998 (<i>ET</i><sub>0</sub>, <i>K</i><sub>c</sub>) ; NASA POWER, climatologie 2001-2020 ; SDES, « L'irrigation des surfaces agricoles : évolution entre 2010 et 2020 », 2024 ; Sénat, rapport d'information n° 871 (2022-2023) sur la gestion durable de l'eau.</p>
+
   <p class="muted" style="font-size:.78rem">Sources : FAOSTAT (rendements des cultures 1961-2024, engrais minéraux par élément nutritif, pesticides par catégorie, bilans alimentaires) ; Agreste, enquête Terres labourables (rendements bio et conventionnels 2018-2022) ; repères historiques du rendement du blé : Académie d'agriculture de France, <a href="https://www.academie-agriculture.fr/publications/encyclopedie/reperes/0102r02-evolution-du-rendement-moyen-annuel-du-ble-france-entiere" target="_blank" rel="noopener">évolution du rendement moyen du blé de 1815 à 2024</a>, statistique agricole décennale de 1892 et presse agricole. Les valeurs agronomiques (besoins en azote, en eau, fixation par les légumineuses) sont des ordres de grandeur usuels. Le simulateur est un calcul simple, pas un modèle : il ne tient compte ni des autres cultures, ni des changements de rotation, ni du climat.</p>
 </section>
 
@@ -6560,10 +6820,75 @@
   <div class="panel-head">
     <h2>Forêt : un puits de carbone qui s'essouffle <span class="geo-fixed">France</span></h2>
   </div>
+  <p class="muted" style="margin:0 0 8px">Cinq parties : <a href="#foret" data-to="fo-p0">le puits de carbone</a> · <a href="#foret" data-to="fo-p1">1. la forêt en chiffres</a> · <b>pour l'ingénieur :</b> <a href="#foret" data-to="fo-p2">2. le bilan du bois</a> · <a href="#foret" data-to="fo-p3">3. la croissance d'un peuplement</a> · <a href="#foret" data-to="fo-p4">4. une forêt qui meurt plus</a></p>
   <div class="kpis" id="foret-kpis"></div>
+  <h3 id="fo-p0" class="ag-part">Le puits de carbone</h3>
   <h3>CO₂ absorbé chaque année par la forêt française (millions de tonnes)</h3><div id="fo-fr" class="chart"></div><div class="legend-row" id="fo-fr-legend"></div>
   <h3>CO₂ absorbé par hectare de forêt : la France et les autres pays</h3><div id="fo-pays"></div>
   <div class="callout small" id="foret-txt"></div>
+
+  <h3 id="fo-p1" class="ag-part">1. La forêt française en chiffres</h3>
+  <p class="lead">La forêt couvre aujourd'hui près d'un tiers de la France. C'est deux fois plus qu'au début du XIXᵉ siècle.</p>
+  <ul>
+    <li><b>Une forêt qui a doublé.</b> Vers 1830, elle couvrait environ 9,2 millions d'hectares (Cinotti, 1996). En 2024, elle en couvre 17,6 millions, soit 32 % du territoire métropolitain. Elle gagne encore environ 80 000 ha par an. Ce sont surtout des terres agricoles abandonnées, en montagne et dans le Massif central, que les arbres reconquièrent : les géographes parlent de « transition forestière ».</li>
+    <li><b>Une forêt surtout privée.</b> Les trois quarts (13,2 millions d'hectares) appartiennent à environ 3,3 millions de propriétaires privés, souvent sur de très petites parcelles : 5 % des propriétaires détiennent la moitié de la surface privée. L'État possède 1,55 million d'hectares (forêts domaniales), les communes et autres collectivités environ 2,8 millions, gérés par l'ONF.</li>
+    <li><b>Une forêt de plus en plus dense.</b> Elle porte 2,9 milliards de m³ de bois, soit 173 m³ par hectare, contre 137 en 1985. Les feuillus font 65 % du volume ; les chênes à eux seuls un tiers.</li>
+    <li><b>Un grand réservoir de carbone.</b> 2,8 milliards de tonnes de carbone : un peu moins de la moitié dans les arbres vivants, autant dans les 30 premiers centimètres du sol, le reste dans le bois mort et la litière (SDES, 2026). C'est environ 10 milliards de tonnes de CO₂, une trentaine d'années des émissions actuelles de la France.</li>
+  </ul>
+
+  <h3 id="fo-p2" class="ag-part">2. Pour l'ingénieur : le bilan du bois</h3>
+  <p class="lead">Une forêt est un stock. Comme un compte en banque, il augmente si les entrées dépassent les sorties.</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Variation du stock = production − mortalité − récolte</p>
+  <p>L'Inventaire forestier de l'IGN mesure chaque année des milliers de placettes. Il en déduit la <b>production</b> (le bois que les arbres fabriquent en grossissant), la <b>mortalité</b> (les arbres morts sur pied) et les <b>prélèvements</b> (le bois récolté). Pour passer du bois au CO₂, on enchaîne quatre coefficients :</p>
+  <ul>
+    <li>l'<b>infradensité</b>, la masse sèche d'un m³ de bois frais : 0,55 t pour les feuillus, 0,44 t pour les résineux ;</li>
+    <li>le <b>facteur d'expansion des branches</b> : le volume mesuré est celui du tronc, il faut ajouter les branches (× 1,56 pour les feuillus, × 1,30 pour les résineux) ;</li>
+    <li>le <b>facteur des racines</b> (× 1,28 et × 1,30) ;</li>
+    <li>la <b>part de carbone</b> dans le bois sec, environ la moitié, puis × 44/12 pour passer du carbone au CO₂.</li>
+  </ul>
+  <p>Au total, un m³ de tronc de feuillu représente environ <b>1,9 t de CO₂</b>, un m³ de résineux environ 1,2 t (INRA et IGN, 2017). Les résineux, au bois plus léger, stockent moins par m³.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Production <input type="range" id="fo-prod" min="60" max="110" step="0.1" value="87.8" style="width:120px;vertical-align:middle"> <b id="fo-prod-v"></b></label>
+    <label>Mortalité <input type="range" id="fo-mort" min="0" max="35" step="0.1" value="16.7" style="width:120px;vertical-align:middle"> <b id="fo-mort-v"></b></label>
+    <label>Récolte <input type="range" id="fo-rec" min="20" max="90" step="1" value="57" style="width:120px;vertical-align:middle"> <b id="fo-rec-v"></b></label>
+    <span style="display:inline-flex;gap:6px;flex-wrap:wrap"><button type="button" data-fo-mort="7.4">Mortalité de 2005-2013</button><button type="button" data-fo-mort="16.7">Mortalité de 2015-2023</button></span>
+  </div>
+  <div id="fo-bilan" class="chart" style="min-height:0"></div>
+  <div id="fo-bilan-r"></div>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>La mortalité a plus que doublé.</b> Elle est passée de 7,4 millions de m³ par an en 2005-2013 à 16,7 millions en 2015-2023 (IGN, repris par le SDES). Dans le même temps, la croissance des arbres a baissé d'environ 10 % et la récolte a augmenté. Le stock continue de croître, mais beaucoup moins vite : c'est l'essoufflement du puits.</li>
+    <li><b>Ce bilan simplifié ne compte que les arbres.</b> L'inventaire officiel (Citepa) ajoute les sols, le bois mort, les défrichements, et se calcule autrement. Il est révisé à chaque édition : pour 2022, le puits forestier valait 46 Mt de CO₂ dans l'édition 2025 des « Chiffres clés du climat », 59 Mt dans l'édition 2026. Les ordres de grandeur et le sens de l'évolution, eux, ne changent pas.</li>
+    <li><b>Récolter plus : bon ou mauvais pour le climat ?</b> Un m³ récolté sort de la forêt avec son carbone. Mais s'il remplace du béton, de l'acier ou du fioul, il évite des émissions. L'INRA et l'IGN (2017) retiennent en moyenne 1,6 t de CO₂ évitée par m³ utilisé en construction ou en industrie, et 0,5 t pour le bois de chauffage. Or la moitié de la récolte (49 % en 2022) part en bois énergie. À court terme, récolter plus réduit donc le puits ; à long terme, tout dépend de la repousse et de l'usage du bois. C'est le grand débat de la filière.</li>
+  </ul>
+
+  <h3 id="fo-p3" class="ag-part">3. Pour l'ingénieur : la croissance d'un peuplement</h3>
+  <p class="lead">Quand faut-il couper ? Les forestiers ont une réponse depuis le XIXᵉ siècle : quand l'arbre cesse de grossir assez vite.</p>
+  <p>Un peuplement grandit selon une courbe en S : lentement quand les arbres sont jeunes, très vite à l'âge adulte, puis de moins en moins. On distingue deux vitesses :</p>
+  <ul>
+    <li>l'<b>accroissement courant</b> : le bois produit cette année ;</li>
+    <li>l'<b>accroissement moyen</b> : tout le bois produit depuis la plantation, divisé par l'âge.</li>
+  </ul>
+  <p>Le volume récolté à long terme, par hectare et par an, est maximal si l'on coupe quand l'accroissement moyen atteint son sommet : c'est l'<b>âge d'exploitabilité</b>. À ce moment précis, les deux courbes se croisent.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <span style="display:inline-flex;gap:6px;flex-wrap:wrap" id="fo-ess"></span>
+    <label>Coupe à <input type="range" id="fo-age" min="20" max="250" step="5" value="55" style="width:150px;vertical-align:middle"> <b id="fo-age-v"></b></label>
+  </div>
+  <div id="fo-crois" class="chart" style="min-height:0"></div>
+  <div id="fo-crois-r"></div>
+  <p class="muted" style="font-size:.78rem">Courbes types (modèle de Chapman-Richards), calées sur des ordres de grandeur publiés : un douglas produit en moyenne plus de 13 m³ par hectare et par an (IGN, cité par Ferron, 2021) et se coupe vers 45 à 60 ans ; un chêne sessile se coupe traditionnellement entre 180 et 200 ans (Chevalier, 2008). La moyenne de la forêt française est de 5,3 m³ par hectare et par an. Une vraie table de production dépend de la station et de la sylviculture.</p>
+  <p><b>Ce que dit le calcul.</b> Le douglas produit trois à quatre fois plus vite que le chêne : c'est pourquoi on l'a tant planté depuis 1950. Mais un peuplement jeune et coupé tôt stocke moins de carbone sur pied qu'une vieille futaie. L'arbre « le plus rentable » n'est pas forcément celui qui stocke le plus, ni celui qui résiste le mieux aux sécheresses à venir.</p>
+
+  <h3 id="fo-p4" class="ag-part">4. Une forêt qui meurt plus</h3>
+  <ul>
+    <li><b>Les sécheresses de 2018, 2019, 2020 et 2022</b> ont affaibli les épicéas, les sapins, les pins sylvestres et les hêtres. En 2022, 38 % des jeunes plants sont morts (Académie des sciences, 2023).</li>
+    <li><b>Les scolytes</b>, de petits coléoptères qui pondent sous l'écorce, profitent des arbres affaiblis par la sécheresse. De 2018 à mi-2023, ils ont tué environ 22 millions de m³ d'épicéas et 15 millions de m³ de sapins dans le Grand Est, en Bourgogne-Franche-Comté et en Auvergne-Rhône-Alpes (ministère de l'Agriculture, département de la santé des forêts).</li>
+    <li><b>La chalarose</b>, un champignon venu d'Asie et signalé en France en 2008, décime les frênes : un quart d'entre eux sont abîmés.</li>
+    <li><b>Les incendies de 2022</b> ont brûlé 62 000 ha de forêt, dont près de 20 000 ha à Landiras et 6 000 ha à La Teste-de-Buch, en Gironde.</li>
+    <li><b>Et demain ?</b> Selon l'Académie des sciences (2023), le chêne, le hêtre et le pin sylvestre « risquent de disparaître d'une grande partie de la France avant la fin du XXIᵉ siècle ». Un arbre planté aujourd'hui vivra dans le climat de 2100 : voyez où se déplace le climat de votre ville dans l'onglet <a href="#climat" data-to="cl-p6">Climat</a>.</li>
+    <li><b>La réponse des forestiers</b> : mélanger les essences (la « forêt mosaïque »), tester des essences plus méridionales sur de petites parcelles (les « îlots d'avenir » de l'ONF, de 0,5 à 2 ha) et renouveler 10 % de la forêt d'ici 2032 en plantant un milliard d'arbres (plan France 2030).</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 1 à 4 : SDES, « Milieux forestiers en France : état des connaissances en 2025 », 2026 (surface, propriété, volume, production, mortalité, stock de carbone) ; SDES, « Les comptes de la forêt française de 2007 à 2022 », 2025 (prélèvements) ; SDES, « Chiffres clés du climat », éditions 2025 et 2026 (puits forestier) ; Cinotti B., « Évolution des surfaces boisées en France », Revue forestière française, 1996 ; Birot Y., Académie d'agriculture, 2024 ; Sénat, rapport n° 636 (2023-2024) sur le financement de la filière forêt-bois ; Académie des sciences, « Les forêts françaises face au changement climatique », 2023 ; INRA et IGN, « Quel rôle pour les forêts et la filière forêt-bois françaises dans l'atténuation du changement climatique ? », 2017, annexes (coefficients de conversion et de substitution) ; Ferron J.-L., 2021, et Chevalier R., 2008 (croissance et révolutions) ; ministère de l'Agriculture, département de la santé des forêts, bilans scolytes 2021 et 2023, et « La chalarose du frêne, 12 ans après » ; SDES, « Chiffres clés des risques naturels » (incendies 2022) ; CGAAER, rapport n° 24100, 2025 (îlots d'avenir, forêt mosaïque) ; ministère de l'Agriculture, feuille de route forêt, 2022.</p>
 </section>
 
 <section id="air" class="panel">
@@ -6580,7 +6905,7 @@
   <div class="panel-head">
     <h2>Climat : nos émissions et notre empreinte carbone <span class="geo-tag"></span></h2>
   </div>
-  <p class="muted" style="margin:0 0 8px">Deux façons de compter : <a href="#climat" data-to="cl-p1">1. les gaz émis sur le territoire</a> · <a href="#climat" data-to="empreinte">2. l'empreinte carbone, qui ajoute ce que nous importons et retire ce que nous exportons</a></p>
+  <p class="muted" style="margin:0 0 8px">Deux façons de compter : <a href="#climat" data-to="cl-p1">1. les gaz émis sur le territoire</a> · <a href="#climat" data-to="empreinte">2. l'empreinte carbone, qui ajoute ce que nous importons et retire ce que nous exportons</a> · <b>pour l'ingénieur :</b> <a href="#climat" data-to="cl-p3">3. décomposer les émissions</a> · <a href="#climat" data-to="cl-p4">4. la trajectoire 2050</a> · <a href="#climat" data-to="cl-p5">5. le budget carbone</a> · <a href="#climat" data-to="cl-p5b">6. ce que pèsent nos choix</a> · <a href="#climat" data-to="cl-p6">7. le climat de votre ville demain</a></p>
   <h3 id="cl-p1" class="ag-part">1. Ce qui est émis en France</h3>
   <div class="kpis" id="cl-kpis"></div>
   <p class="lead">En millions de tonnes d'équivalent CO₂ (chaque gaz est converti selon son effet sur le réchauffement). Ce sont les émissions produites sur le territoire. Celles des produits importés n'y sont pas (voir la partie 2, l'empreinte carbone), et celles des forêts et des sols sont montrées à part, sous zéro quand elles absorbent du CO₂.</p>
@@ -6610,6 +6935,67 @@
   <p class="muted" id="ec-usage-note" style="font-size:.85rem"></p>
   <h3>Comparer les pays : l'empreinte</h3><div id="ec-cmp" class="chart"></div>
   <p class="muted" style="font-size:.84rem">Eurostat, modèle entrées-sorties mondial FIGARO (env_ac_ghgfp), émissions directes des ménages comprises. Pour la France, le SDES et l'INSEE publient leur propre calcul, très proche (8,2 t contre 8,1 t par habitant en 2024).</p>
+  <h3 id="cl-p3" class="ag-part">3. Pour l'ingénieur : décomposer les émissions</h3>
+  <p class="lead">Pourquoi les émissions de CO₂ de la France ont-elles baissé alors que le pays s'est enrichi ? L'économiste japonais Yoichi Kaya a proposé en 1990 une identité qui sépare les causes.</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">CO₂ = population × <span title="PIB par habitant">PIB/habitant</span> × <span title="énergie consommée par unité de PIB">énergie/PIB</span> × <span title="CO₂ émis par unité d'énergie">CO₂/énergie</span></p>
+  <p>Ce n'est pas une théorie, c'est une identité : les termes se simplifient et l'égalité est toujours vraie. Mais elle dit où agir. Les deux premiers facteurs font monter les émissions (plus d'habitants, plus riches). Seuls les deux derniers peuvent les faire baisser : <b>l'efficacité</b> (produire la même richesse avec moins d'énergie) et la <b>décarbonation</b> (moins de CO₂ par unité d'énergie).</p>
+  <div id="cl-kaya" class="chart"></div>
+  <div id="cl-kaya-leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;margin:4px 0 12px"></div>
+  <p style="margin-bottom:4px"><b>La part de chaque facteur.</b> En logarithmes, les effets s'additionnent : la somme des quatre barres donne la variation des émissions.</p>
+  <div id="cl-kaya-b" class="chart"></div>
+  <p><b>Ce que dit le calcul.</b> Depuis 1990, la population et la richesse par habitant ont poussé les émissions vers le haut. L'économie est devenue beaucoup plus sobre en énergie (désindustrialisation, services, meilleure efficacité), et l'énergie un peu moins carbonée. Le SDES, avec une méthode voisine pour le CO₂ de l'énergie consommée, trouve la même chose de 1990 à 2023 : population +17 %, PIB par habitant +40 %, énergie par unité de PIB −40 %, carbone par unité d'énergie −27 %, au total −27 %.</p>
+  <p>Le contenu carbone de l'énergie française baisse peu, parce que l'électricité était déjà presque décarbonée en 1990 grâce au nucléaire et à l'hydraulique : 19,6 g de CO₂ par kWh produit en 2025 (RTE). Ce qui reste à décarboner, ce sont les usages du pétrole et du gaz : voitures, camions, chauffage, industrie.</p>
+
+  <h3 id="cl-p4" class="ag-part">4. Pour l'ingénieur : la trajectoire jusqu'en 2050</h3>
+  <p class="lead">La France s'est fixé la neutralité carbone en 2050. À quel rythme faut-il baisser ?</p>
+  <ul>
+    <li><b>Où on en est.</b> 359 Mt d'équivalent CO₂ émis sur le territoire en 2025 (estimation provisoire), contre 547 Mt en 1990 : −34 % en 35 ans. La baisse s'est accélérée : −3,2 % par an de 2019 à 2025 (Citepa, 2026).</li>
+    <li><b>L'objectif 2030.</b> La stratégie nationale bas-carbone (SNBC 3, adoptée en juillet 2026) vise au moins −50 % d'émissions brutes par rapport à 1990, soit environ 274 Mt. Il faut pour cela baisser de 5,3 % par an à partir de 2025 : un effort 65 % plus fort que celui de 2019-2025 (Citepa).</li>
+    <li><b>La neutralité en 2050.</b> Les émissions restantes, surtout agricoles, devront être compensées par le puits des forêts et des sols. Or la SNBC 3 n'attend de ce puits qu'environ 23 Mt en 2050 (voir l'onglet <a href="#foret">Forêt</a>). Le CO₂ de l'énergie doit donc presque disparaître. Repère du site : −90 % par rapport à 1990.</li>
+  </ul>
+  <p>Choisissez l'évolution de chaque facteur de Kaya de 2022 à 2050 :</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Population <input type="range" id="cl-p-pop" min="-0.5" max="1" step="0.1" value="0.2" style="width:110px;vertical-align:middle"> <b id="cl-p-pop-v"></b></label>
+    <label>PIB/habitant <input type="range" id="cl-p-pib" min="-1" max="3" step="0.1" value="1" style="width:110px;vertical-align:middle"> <b id="cl-p-pib-v"></b></label>
+    <label>Énergie/PIB <input type="range" id="cl-p-e" min="-5" max="1" step="0.1" value="-2" style="width:110px;vertical-align:middle"> <b id="cl-p-e-v"></b></label>
+    <label>CO₂/énergie <input type="range" id="cl-p-c" min="-15" max="1" step="0.5" value="-3" style="width:110px;vertical-align:middle"> <b id="cl-p-c-v"></b></label>
+  </div>
+  <div id="cl-proj" class="chart"></div>
+  <div id="cl-proj-r"></div>
+  <p class="muted" style="font-size:.78rem">Le calcul porte sur le CO₂ des combustibles fossiles et du ciment (Global Carbon Project, via Our World in Data), le seul gaz que l'identité de Kaya décrit bien. Le méthane et le protoxyde d'azote, surtout agricoles, suivent d'autres logiques (partie 8 de l'onglet <a href="#agriculture" data-to="agr-p7">Agriculture</a>).</p>
+
+  <h3 id="cl-p5" class="ag-part">5. Pour l'ingénieur : le budget carbone</h3>
+  <p class="lead">Le réchauffement dépend presque linéairement de la quantité totale de CO₂ émise depuis le début de l'ère industrielle. On peut donc parler d'un « budget » : ce qu'il reste à émettre avant de dépasser une limite.</p>
+  <p>Selon le Global Carbon Project (repris par le SDES, 2026), il reste à partir de 2026, avec une chance sur deux : <b>170 milliards de tonnes de CO₂</b> pour rester sous +1,5 °C, et <b>1 055 milliards</b> pour rester sous +2 °C. Le monde en émet environ 43 milliards par an (2025, changements d'usage des sols compris).</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <span style="display:inline-flex;gap:6px" id="cl-b-lim"></span>
+    <label>Baisse des émissions mondiales à partir de 2026 <input type="range" id="cl-b-r" min="0" max="15" step="0.5" value="0" style="width:140px;vertical-align:middle"> <b id="cl-b-r-v"></b></label>
+  </div>
+  <div id="cl-budget" class="chart"></div>
+  <div id="cl-budget-r"></div>
+  <p class="muted" style="font-size:.78rem">Une baisse de <i>r</i> % par an, poursuivie indéfiniment, émet au total les émissions actuelles divisées par <i>r</i> : à 5 % par an, vingt années d'émissions actuelles. La part de la France est calculée au prorata de sa population (0,8 % de l'humanité) : c'est une convention parmi d'autres. Si l'on tenait compte des émissions passées, la part de la France serait déjà dépensée.</p>
+
+  <h3 id="cl-p5b" class="ag-part">6. Pour l'ingénieur : ce que pèsent nos choix</h3>
+  <p class="lead">L'empreinte d'un Français est de 8,3 t d'équivalent CO₂ par an (2025), dont 2,1 t pour les déplacements, 1,9 t pour l'alimentation et 1,7 t pour le logement. La SNBC 3 vise 2,3 à 3,1 t en 2050. Que changent nos choix ?</p>
+  <div id="cl-choix" style="display:grid;gap:10px;margin:10px 0"></div>
+  <div id="cl-choix-g" class="chart"></div>
+  <div id="cl-choix-r"></div>
+  <p class="muted" style="font-size:.78rem">Facteurs d'émission de l'ADEME (Base Empreinte et Agribalyse, données du simulateur Impact CO₂, 2026), fabrication des véhicules comprise. Avion : effet des traînées de condensation compris. Chauffage : par m² de logement et par an, pour un logement moyen. Les autres postes (équipements, services publics, achats) ne sont pas comptés ici.</p>
+
+  <h3 id="cl-p6" class="ag-part">7. Où ira le climat de votre ville ?</h3>
+  <p class="lead">Pour préparer le pays, l'État a fixé en 2026 une « trajectoire de réchauffement de référence pour l'adaptation » (TRACC) : +2 °C en 2030, +2,7 °C en 2050 et +4 °C en 2100 en France métropolitaine, par rapport à l'ère préindustrielle.</p>
+  <p>Un réchauffement de quelques degrés semble abstrait. Une façon de le rendre concret : chercher l'endroit qui a <i>aujourd'hui</i> le climat que votre ville aura demain. Le site compare les températures moyennes annuelles de mailles d'environ 50 km (NASA POWER, 2001-2025) ; le réchauffement à ajouter est compté à partir du climat actuel.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Ville <select id="cl-ana-v" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Réchauffement en plus d'aujourd'hui <input type="range" id="cl-ana-t" min="0.5" max="4" step="0.1" value="1.5" style="width:140px;vertical-align:middle"> <b id="cl-ana-t-v"></b></label>
+  </div>
+  <div id="cl-ana" class="chart"></div>
+  <div id="cl-ana-r"></div>
+  <ul>
+    <li>Les niveaux de la TRACC sont comptés depuis l'ère préindustrielle, et une bonne part du réchauffement est déjà là (voir les mesures dans <a href="#climat-physique">Énergie de la Terre et climat</a>). Le curseur ci-dessus ajoute donc le réchauffement à venir au climat d'aujourd'hui. À +4 °C, le ministère résume : Paris aurait le climat de Montpellier, Lyon celui de Rome.</li>
+    <li>À +4 °C, Météo-France prévoit en moyenne 7,7 jours de plus par an au-dessus de 35 °C et des pluies d'été en baisse de 19 %. Les surfaces touchées par la sécheresse seraient multipliées par 3,5 par rapport aux années 1990, et l'enneigement de moyenne montagne réduit de 60 %. Selon le ministère, l'été 2025 « serait considéré comme un été relativement frais » à la fin du siècle.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 3 à 7 : Our World in Data, jeu CO₂ (Global Carbon Project, Energy Institute, Maddison Project, ONU) ; SDES, « Les facteurs d'évolution des émissions de CO₂ liées à la consommation finale d'énergie de 1990 à 2023 », 2026 ; RTE, Bilan électrique 2025 ; Citepa, « Émissions 2024 et 2025 d'après l'inventaire Secten 2026 » ; SDES, Chiffres clés du climat 2026 (émissions, empreinte, budget carbone d'après le Global Carbon Budget) ; ministère de la Transition écologique, SNBC 3 (décret du 16 juillet 2026) et projet de SNBC 3, partie 1 (empreinte 2050) ; Haut Conseil pour le climat, avis sur la SNBC 3, 2026 ; ADEME, Base Empreinte, Agribalyse et simulateur Impact CO₂ ; ministère de la Transition écologique, dossier de presse TRACC, 27 janvier 2026 ; Météo-France, 2024, repris par le SDES ; NASA POWER, climatologie 2001-2025.</p>
 </section>
 
 <section id="catastrophes" class="panel">
@@ -6882,7 +7268,7 @@
   <div class="panel-head">
     <h2>Justice et sécurité <span class="geo-tag"></span></h2>
   </div>
-  <div class="kpis" id="ju-kpis"></div>
+  <div class="kpis" id="jus-kpis"></div>
   <div class="grid2">
     <div><h3 id="ju-off-title">Infractions enregistrées</h3><div id="ju-off" class="chart"></div>
       <p class="muted" style="font-size:.85rem">Faits enregistrés par la police et la gendarmerie : ils dépendent aussi des plaintes déposées et des définitions nationales, les comparaisons entre pays sont donc fragiles.</p></div>
@@ -7458,10 +7844,37 @@
     </div>
   <p class="muted" style="font-size:.78rem">Sources : données des éléments d'après Wikipédia, compilées par le projet Periodic-Table-JSON (masses, configurations électroniques, électronégativité de Pauling, énergies de première ionisation, rayons atomiques calculés, densités, températures de fusion et d'ébullition) ; Commission européenne, liste 2023 des matières premières critiques ; origine des éléments simplifiée d'après Jennifer Johnson (Ohio State University, 2019). Les propriétés des éléments au-delà du fermium sont en partie prédites.</p>
 </section>
+<section id="atlas" class="panel">
+  <div class="panel-head"><h2>Atlas : la France, du sous-sol à l'assiette <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Ce qu'on produit à un endroit dépend d'une chaîne de causes. La roche fait le sol et l'eau des nappes ; la latitude, l'océan et le relief font le climat ; le sol et le climat décident de ce qui pousse, et donc de ce qu'on mange et boit. Cette carte superpose ces couches. Choisissez un fond, ajoutez des calques, ou cliquez sur un point pour lire toute la chaîne à cet endroit.</p>
+  <div id="at-ctl" style="margin:8px 0"></div>
+  <div class="at-grille" style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start">
+    <div>
+      <div id="at-carte" style="height:620px;max-height:78vh;border-radius:12px;border:1px solid var(--line)"></div>
+      <div id="at-legende" style="margin:8px 0 0"></div>
+    </div>
+    <aside id="at-ici" class="callout small" style="margin:0"></aside>
+  </div>
+  <style>.at-pix { image-rendering: pixelated } #at-carte { background: #f8fafc } .at-ville i { position: absolute; width: 6px; height: 6px; left: 1px; top: 1px; border-radius: 50%; background: #111827 } .at-ville span { position: absolute; left: 9px; top: -5px; white-space: nowrap; font-size: 11px; font-weight: 600; color: #111827; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff } @media (max-width: 860px) { #atlas .at-grille { grid-template-columns: minmax(0,1fr) !important } #at-carte { height: 460px !important } }</style>
+
+  <h3 id="at-lire" class="ag-part">Huit lectures de la carte</h3>
+  <p>Chaque lecture suit la même chaîne : roche, sol, eau, climat, production. Elle place la carte et affiche les bons calques.</p>
+  <div id="at-lectures" style="margin:8px 0"></div>
+  <div id="at-lecture" class="callout small" style="margin-top:10px"></div>
+
+  <h3 id="at-regle" class="ag-part">Ce que la carte apprend</h3>
+  <ul>
+    <li><b>La roche décide du sol, mais pas seule.</b> Sur granite, le sol est acide ; sur calcaire, il est calcaire. Mais les limons apportés par le vent (Beauce, Picardie) ou le sable (Landes) recouvrent la roche et font un sol qui ne lui ressemble pas.</li>
+    <li><b>Le climat décide de ce qui mûrit, la roche de ce qui y réussit.</b> La vigne demande un été assez chaud, puis préfère les sols drainés et pauvres ; l'herbe prospère là où il pleut et où le sol reste frais.</li>
+    <li><b>L'histoire fige le reste.</b> Beaucoup de terres pourraient porter autre chose : l'absence de vigne en Bretagne ou la place du cidre en Normandie sont des choix anciens, inscrits ensuite dans les appellations.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des couches : carte géologique au 1/1 000 000 et au 1/250 000 du BRGM et ombrage du relief, via la Géoplateforme de l'IGN ; sols dominants de France métropolitaine (INRAE, GIS Sol), regroupés en familles et simplifiés par le site ; climat : NASA POWER (réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km) ; vignobles : délimitation parcellaire des AOC viticoles (INAO) ; fromages : INAO, points placés au centre du département ; pierres : BRGM ; occupation du sol : Corine Land Cover 2018 (programme européen Copernicus, diffusé par le SDES et la Géoplateforme), 44 classes, zones d'au moins 25 ha ; nappes : 3 145 piézomètres actifs de Hub'Eau (BRGM, OFB) et leur masse d'eau souterraine. Le type de nappe (alluvions, craie, calcaires, sables et grès, socle, volcans) et son caractère libre ou captif sont déduits par le site du nom officiel de la masse d'eau, qui décrit la roche réservoir. Les lectures résument les articles liés.</p>
+</section>
+
 <section id="chimie" class="panel">
   <div class="panel-head"><h2>La chimie : de la liaison aux procédés industriels <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Un cours de chimie générale en seize chapitres (le dernier est un simulateur : qui réagit avec quoi ?), sur le plan d'une première année de classe préparatoire ou d'université, illustré d'exemples de la vie courante : pourquoi les atomes se lient, ce qui fixe l'énergie d'une réaction, si elle se fait, jusqu'où et à quelle vitesse, puis les grandes familles (acides et bases, oxydoréduction, chimie organique) et les procédés qui font tourner l'industrie. Chaque notion est illustrée par un graphique ou un simulateur. La structure des atomes et le tableau périodique sont traités dans l'onglet <a href="#tableau">Tableau périodique</a>.</p>
-  <div class="kpis" id="ch-kpis"></div>
+  <div class="kpis" id="chim-kpis"></div>
   <ul class="mo-ul cr-toc">
     <li class="cr-toc-p"><a href="#chimie" data-to="ch-partie1"><b>I. La matière : atomes, liaisons, états, cristaux</b></a><ul><li><a href="#chimie" data-to="ch-atome">1. L'atome et la mole : compter la matière</a></li><li><a href="#chimie" data-to="ch-p1">2. La liaison chimique : ionique, covalente, métallique</a></li><li><a href="#chimie" data-to="ch-p2">3. Entre les molécules : forces faibles et états de la matière</a></li><li><a href="#chimie" data-to="ch-cristal">4. Les solides : métaux, cristaux et céramiques</a></li></ul></li>
     <li class="cr-toc-p"><a href="#chimie" data-to="ch-partie2"><b>II. Les transformations : stœchiométrie, énergie, équilibre, vitesse</b></a><ul><li><a href="#chimie" data-to="ch-stoechio">5. Les réactions : équations, stœchiométrie et avancement</a></li><li><a href="#chimie" data-to="ch-p3">6. L'énergie des réactions : un cours de thermodynamique chimique</a></li><li><a href="#chimie" data-to="ch-p4">7. Le second principe : entropie et enthalpie libre</a></li><li><a href="#chimie" data-to="ch-p5">8. L'équilibre chimique : le cas de l'ammoniac</a></li><li><a href="#chimie" data-to="ch-p6">9. La cinétique : vitesse, température, catalyse</a></li></ul></li>
@@ -8047,6 +8460,9 @@
     <li><a href="#roches" data-to="ro-p5">5. La géologie de la France</a></li>
     <li><a href="#roches" data-to="ro-p6">6. Les roches et les humains</a></li>
     <li><a href="#roches" data-to="ro-p7">7. Ce que la France extrait aujourd'hui</a></li>
+    <li><a href="#roches" data-to="ro-p8">8. La pierre des maisons</a></li>
+    <li><a href="#roches" data-to="ro-p9">9. Les carrières</a></li>
+    <li><a href="#roches" data-to="ro-p10">10. Le béton</a></li>
   </ul>
 
   <h3 id="ro-p1" class="ag-part">1. De quoi est faite une roche ?</h3>
@@ -8115,6 +8531,37 @@
     <div><b>Les chaînes récentes et les volcans</b><span>Alpes, Pyrénées et Jura, nés de la collision de l'Afrique et de l'Europe depuis quelques dizaines de millions d'années, sont encore en mouvement : d'où les séismes. Le Massif central porte des volcans : la Chaîne des Puys, alignée sur une fracture du socle, a connu ses dernières éruptions il y a quelques milliers d'années seulement.</span></div>
   </div>
 
+  <h3 id="ro-p5b" class="li-sub">Pourquoi du granite ici et du calcaire là ? Et pourquoi un talus au large ?</h3>
+  <p><b>Sous toute la France, il y a du socle : granite, gneiss, schistes.</b> Les roches sédimentaires ne sont qu'une peau de quelques kilomètres posée dessus, sur une croûte continentale d'environ 30 km d'épaisseur. Ce qu'on voit en surface dépend donc d'une seule question : à cet endroit, depuis 300 millions d'années, le sol est-il plutôt monté ou plutôt descendu ?</p>
+  <div id="ro-coupe" class="chart"></div>
+  <ol>
+    <li><b>Là où le sol est monté, l'érosion a fait apparaître le granite.</b> Le granite naît à 7 à 20 km sous une chaîne de montagnes, quand une roche fondue remonte comme une bulle puis se fige. Il n'apparaît en surface qu'une fois que l'érosion a décapé tout ce qui le recouvrait. Il y a 300 millions d'années, la Bretagne était une chaîne aux sommets de 5 000 m ; ses monts dépassent à peine 400 m aujourd'hui. Les granites bretons sont les racines de ces montagnes disparues (<a href="https://espace-sciences.org/sciences-ouest/435/actualite/d-ou-vient-le-granite" target="_blank" rel="noopener">Espace des sciences, d'après un géologue de l'université de Brest</a>).</li>
+    <li><b>Là où le sol est descendu, la mer a déposé du calcaire.</b> Une fois la chaîne rabotée, certaines régions se sont lentement enfoncées : c'est la subsidence. Une mer chaude et peu profonde les a recouvertes et y a accumulé des coquilles (le calcaire), du plancton (la craie), de la boue (l'argile). Le poids de ces dépôts enfonce encore le fond, ce qui laisse la place à la couche suivante. C'est la « pile d'assiettes » du Bassin parisien et du Bassin aquitain.</li>
+    <li><b>Pourquoi plusieurs kilomètres d'épaisseur ?</b> Parce que le temps est long. Un ordre de grandeur suffit : un fond qui s'enfonce de 10 à 20 m par million d'années pendant 200 millions d'années accumule 2 à 4 km de sédiments. Chaque couche a duré quelques millions d'années, et la mer a gardé à peu près la même profondeur pendant tout ce temps, parce que le dépôt comblait au fur et à mesure l'enfoncement.</li>
+    <li><b>Pourquoi un plateau, puis un talus ?</b> Parce que la profondeur du fond marin dépend de l'épaisseur de la croûte qui le porte, comme la hauteur d'un bloc de bois dépend de son épaisseur quand il flotte. La croûte continentale, épaisse (environ 30 km) et légère, flotte haut : sa surface est près du niveau de la mer. La croûte océanique, mince (quelques kilomètres) et dense, flotte bas : son fond est à 4 000 ou 5 000 m. Les trois panneaux ci-dessus montrent comment on passe de l'une à l'autre.
+      <br>Quand l'océan s'est ouvert, le continent a été étiré à son bord. La partie à peine touchée est restée haute : c'est le <b>plateau</b>, un morceau de continent noyé sous 100 à 200 m d'eau. Sous son sable, on retrouve les mêmes granites, gneiss et calcaires qu'à terre. La partie étirée et amincie s'est enfoncée : c'est le <b>talus</b>, où le fond plonge jusqu'à l'océan profond. Le plateau est d'autant plus large que la zone peu étirée était large : plus de 100 km au large de la Bretagne, quelques kilomètres le long de la côte espagnole.
+      <br>Pourquoi est-il noyé ? Parce que la mer est aujourd'hui haute. Il y a 18 000 ans, au plus fort de la dernière glaciation, elle était si basse que les rivières bretonnes coulaient jusqu'à plus de 100 km au large du rivage actuel (<a href="https://espace-sciences.org/sciences-ouest/251/dossier/le-trace-des-cotes-il-y-a-10-000-ans" target="_blank" rel="noopener">Espace des sciences, d'après les cartes CNF-Inqua et Andra, 1999</a>). Le plateau était alors une plaine côtière.</li>
+  </ol>
+  <p class="muted" style="font-size:.8rem">Coupes schématiques, épaisseurs et pentes très exagérées (le vrai talus descend de quelques degrés). Les ordres de grandeur (30 km de croûte, quelques kilomètres de sédiments) sont ceux des manuels de géologie ; le calcul de la subsidence est une illustration, pas une mesure.</p>
+
+  <h3 id="ro-p5c" class="li-sub">Pourquoi deux sortes de croûte, le continent et l'océan ?</h3>
+  <p><b>Les deux croûtes ne sont pas la même roche parce que la Terre ne les fabrique pas au même endroit ni de la même façon.</b> Toutes deux viennent du manteau, une roche sombre et lourde, la péridotite. La règle qui explique tout : quand une roche fond un peu, le liquide n'a pas la même composition que la roche. Il emporte les éléments légers (silicium, aluminium, sodium, potassium) et laisse en bas les lourds (fer, magnésium). Le liquide est donc plus léger que la roche d'où il vient. C'est une distillation : la croûte océanique est le premier tri, la croûte continentale un tri de plus.</p>
+  <div id="ro-cycle" class="chart"></div>
+  <ol>
+    <li><b>À la dorsale, le manteau fond un peu et fabrique la croûte océanique.</b> Au milieu des océans, deux plaques s'écartent : en moyenne 2,5 cm par an dans l'Atlantique. Le manteau remonte pour combler le vide. En remontant, il est moins comprimé, et une petite part fond. Ce liquide monte, puis se fige en basalte. Il naît partout de la même manière, sur les 50 000 km de dorsales : c'est pourquoi la croûte océanique a presque partout la même épaisseur, environ 5 km (<a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, <i>This Dynamic Earth</i></a>).</li>
+    <li><b>En vieillissant, elle refroidit, s'alourdit et finit par couler.</b> Plus la plaque s'éloigne de la dorsale, plus elle refroidit et se contracte : le fond s'approfondit. Au bout de quelques dizaines de millions d'années, elle devient plus dense que le manteau chaud qui la porte. Au bord d'un continent, elle plonge sous lui dans une fosse : c'est la subduction. La croûte océanique est donc sans cesse détruite à un bord et refaite à l'autre ; aucun fond océanique actuel n'est plus vieux que les débuts de l'Atlantique, il y a environ 200 millions d'années.</li>
+    <li><b>En plongeant, elle relâche de l'eau, qui fait fondre le manteau au-dessus.</b> Au fond de la mer, le basalte s'est imprégné d'eau. Vers une centaine de kilomètres de profondeur, la chaleur et la pression l'en chassent. Cette eau abaisse la température de fusion du manteau situé au-dessus, comme le sel fait fondre la glace sur une route. Le manteau fond : ce sont les volcans des Andes ou du Japon.</li>
+    <li><b>Sous le continent, ce magma est trié encore une fois : il donne le granite.</b> Il remonte, bute sous la croûte, la chauffe et la fait fondre en partie à son tour. À chaque fusion, les minéraux lourds restent en bas et le liquide s'enrichit en silice. Au bout de ce deuxième tri, on obtient des roches claires et légères : le granite et ses cousins.</li>
+    <li><b>Trop léger pour couler, le continent s'accumule.</b> Un bouchon de liège ne s'enfonce pas dans l'eau : le continent ne plonge pas dans le manteau. Il ne disparaît pas, il grossit. Quand deux continents se heurtent, la croûte s'empile : sous les Alpes, sa base descend jusqu'à 100 km, contre 30 km en moyenne (<a href="https://pubs.usgs.gov/gip/dynamic/inside.html" target="_blank" rel="noopener">USGS</a>). C'est ce qui s'est passé en Bretagne il y a 300 millions d'années : la croûte épaissie de la chaîne hercynienne a fondu à sa base et donné ses granites. Aussi les continents gardent-ils des roches de plusieurs milliards d'années, et les océans aucune de plus de 200 millions d'années.</li>
+  </ol>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Roche</th><th>Où</th><th>Densité</th><th>Silice</th><th>Épaisseur</th><th>Âge maximal</th></tr></thead><tbody>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#a3b18a;vertical-align:middle;margin-right:6px"></span><b>Péridotite</b></td><td>Manteau</td><td>≈ 3,3</td><td>≈ 45 %</td><td>≈ 2 900 km</td><td>–</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#64748b;vertical-align:middle;margin-right:6px"></span><b>Basalte, gabbro</b></td><td>Croûte océanique</td><td>≈ 3,0</td><td>≈ 50 %</td><td>≈ 5 km</td><td>≈ 200 millions d'années</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e7b9a6;vertical-align:middle;margin-right:6px"></span><b>Granite, gneiss</b></td><td>Croûte continentale</td><td>≈ 2,7</td><td>≈ 65 à 70 %</td><td>≈ 30 km, jusqu'à 100 km</td><td>plusieurs milliards d'années</td></tr>
+  </tbody></table></div>
+  <p><b>Voilà la raison profonde du plateau et du talus.</b> La Terre a deux altitudes préférées : les continents, près du niveau de la mer, et les fonds océaniques, vers −4 000 à −5 000 m. Ce n'est pas un hasard du relief. Ce sont deux matériaux, de densités et d'épaisseurs différentes, qui flottent chacun à sa hauteur sur le manteau.</p>
+  <p class="muted" style="font-size:.8rem">Coupe schématique, épaisseurs très exagérées. Épaisseurs, vitesse d'écartement et longueur des dorsales : USGS, <i>This Dynamic Earth</i> (pages <a href="https://pubs.usgs.gov/gip/dynamic/inside.html" target="_blank" rel="noopener">Inside the Earth</a>, <a href="https://pubs.usgs.gov/gip/dynamic/developing.html" target="_blank" rel="noopener">Developing the theory</a>, <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">Understanding plate motions</a>). Densités et teneurs en silice : ordres de grandeur de manuel.</p>
+
   <h3 id="ro-p6" class="ag-part">6. Les roches et les humains : une histoire aussi vieille que l'humanité</h3>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Usage</th><th>Roche</th><th>Pourquoi elle</th><th>Exemples en France</th></tr></thead><tbody>
     <tr><td><b>Outils (Préhistoire)</b></td><td>Silex</td><td>Silice presque pure, très dure, qui se casse en lames tranchantes</td><td>Outils paléolithiques, puis haches polies du Néolithique</td></tr>
@@ -8139,6 +8586,38 @@
     <li><b>Presque plus de mines</b> en métropole : sur 123 mines actives, 102 sont en Guyane (or). Le pétrole et le gaz extraits en France couvrent environ 1 % de la consommation.</li>
     <li><b>Le revers</b> : les carrières dégradent de façon irréversible les sols et le sous-sol, modifient les paysages et les milieux naturels, et produisent poussières, bruit et vibrations. Une partie des granulats vient désormais du recyclage des déchets du bâtiment.</li>
   </ul><p class="muted" style="font-size:.8rem;margin:4px 0 0">Sources : SDES (ministère de la Transition écologique), <a href="https://www.statistiques.developpement-durable.gouv.fr/les-sites-dextraction-de-matieres-minerales-et-energetiques-en-france-pres-de-3-000-carrieres-123" target="_blank" rel="noopener">« Les sites d'extraction de matières minérales et énergétiques en France »</a> (2024) et <a href="https://www.statistiques.developpement-durable.gouv.fr/la-consommation-de-matieres-premieres-par-leconomie-francaise-en-2023" target="_blank" rel="noopener">« La consommation de matières premières par l'économie française en 2023 »</a>.</p></div>
+  <h3 id="ro-p8" class="ag-part">8. La pierre des maisons : lire le sous-sol dans les villes</h3>
+  <p><b>Jusqu'au XIXᵉ siècle, on bâtit avec la pierre qu'on a sous les pieds.</b> Une pierre de taille pèse 2 à 3 tonnes par mètre cube : la transporter par charrette coûtait plus cher que la tailler. La couleur d'une ville dit donc sa géologie. Brest et la Bretagne sont grises de granite, parce qu'elles sont posées sur le socle ancien. Tours et Saumur sont blanches de tuffeau, une craie tendre déposée par la mer au Crétacé. Paris est beige de calcaire lutétien, Strasbourg rose de grès des Vosges, Clermont-Ferrand noire de lave de Volvic. Toulouse, dans une plaine d'alluvions sans pierre à bâtir, est rouge de brique.</p>
+  <p>Seules les pierres de prestige voyageaient, et par l'eau : la pierre de Caen, calcaire fin et facile à tailler, a été utilisée dans le patrimoine normand et jusque dans le sud de l'Angleterre (BRGM, 2014).</p>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:999 1 520px;min-width:0"><div id="ro-pierres" class="chart"></div><div class="legend-row" id="ro-pierres-legend"></div></div>
+  <div class="callout small" style="margin:0;flex:1 1 260px;min-width:0"><p style="margin:0 0 6px"><b>Autour de Brest</b></p><p style="margin:0">La rade de Brest est taillée dans le socle armoricain. Les carrières en activité du Finistère extraient la <b>diorite de Logonna</b>, une roche magmatique du Dévonien, vert-céladon à beige, et des granites : celui du Huelgoat dans les monts d'Arrée, celui de Tréméoc près de Pont-l'Abbé, celui de l'Aber Ildut au nord. Pas de calcaire : la Bretagne n'a pas de cimenterie, elle broie du clinker importé par la mer (chapitre 10).</p></div></div>
+  <p class="muted" style="font-size:.8rem">Survolez un point. Carrières en activité, nom commercial de la pierre, formation géologique et usage : BRGM, <a href="https://www.mineralinfo.fr/sites/default/files/documents/2021-03/ROC_rp-62417-fr_2014.pdf" target="_blank" rel="noopener">Mémento sur l'industrie française des roches ornementales et de construction</a> (rapport RP-62417-FR, 2014). Âges arrondis à partir des étages géologiques cités. </p>
+
+  <h3 id="ro-p9" class="ag-part">9. Les carrières : deux métiers différents</h3>
+  <p>Le mot « carrière » recouvre deux activités qui n'ont presque rien à voir.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th></th><th>Carrière de granulats</th><th>Carrière de pierre de taille</th></tr></thead><tbody>
+    <tr><td><b>Ce qu'elle vend</b></td><td>Des fragments de roche de 0 à 125 mm : sables et graviers pour le béton, les routes, les voies ferrées</td><td>Des blocs, puis des tranches sciées : façades, dallages, monuments, restauration</td></tr>
+    <tr><td><b>Nombre</b></td><td>Environ 2 300 carrières en activité (UNICEM, 2018)</td><td>485 carrières en activité (2021), dont les trois quarts en calcaire ou en granit</td></tr>
+    <tr><td><b>Volume</b></td><td>Environ 360 millions de tonnes par an, soit 7 tonnes par habitant</td><td>472 000 m³ de roche extraite par an (2022), soit environ 1,2 million de tonnes : 300 fois moins</td></tr>
+    <tr><td><b>Roches</b></td><td>Roches meubles (sables et graviers des rivières, du littoral) ou roches massives concassées (granite, calcaire, basalte)</td><td>Calcaires (Bourgogne-Franche-Comté, Occitanie, Provence, Nouvelle-Aquitaine), granits (Massif armoricain, Pyrénées), grès des Vosges</td></tr>
+    <tr><td><b>Distance de transport</b></td><td>Environ 30 km en moyenne : au-delà, le transport coûte plus que le matériau</td><td>Nationale et internationale (20 % exportés)</td></tr>
+    <tr><td><b>Tendance</b></td><td>La protection des rivières réduit les carrières d'alluvions au profit des roches massives ; une partie vient du recyclage des bétons et enrobés</td><td>Certaines carrières sont souterraines, comme celles du tuffeau à Brézé ou de la pierre de Caen à Cintheaux</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Source : BRGM, <a href="https://www.mineralinfo.fr/fr/carrieres-france" target="_blank" rel="noopener">MinéralInfo, « Les carrières en France »</a> (chiffres UNICEM 2018, CARMA 2021, SNROC 2022) et mémento de 2014. Conversion du volume en tonnes avec une densité moyenne de 2,6.</p>
+
+  <h3 id="ro-p10" class="ag-part">10. Le béton : une roche artificielle</h3>
+  <p><b>Le béton, c'est du calcaire qu'on défait puis qu'on refait.</b> On mélange environ 80 % de calcaire et 20 % d'argile, on cuit le tout à 1 450 °C dans un four rotatif : on obtient le clinker, qu'on broie avec un peu de gypse pour faire le ciment. Mêlé à de l'eau, du sable et du gravier, ce ciment fabrique de nouveaux minéraux qui soudent les grains : le béton est une « véritable roche artificielle », avec l'avantage d'être coulé comme une pâte (BRGM, 1990).</p>
+  <ul>
+    <li><b>Une invention franco-anglaise.</b> Les Romains utilisaient déjà la chaux et les cendres volcaniques (la pouzzolane). Le ciment moderne naît des travaux de Louis Vicat en France (1818) et de Joseph Aspdin en Grande-Bretagne (1824), qui le baptise « Portland » ; la première cimenterie ouvre en Angleterre en 1825.</li>
+    <li><b>Un produit local par nature.</b> Le ciment est lourd et bon marché : on le fabrique près des carrières de calcaire et des villes. Les régions sans calcaire, comme la Bretagne ou les Antilles, importent le clinker par bateau et le broient sur place.</li>
+    <li><b>Pourquoi l'acier dedans.</b> Le béton résiste très bien à l'écrasement (la compression), mais mal à l'étirement (la traction) : une poutre en béton seul casse par le dessous. On y noie des barres d'acier, qui travaillent en traction : c'est le béton armé. Le béton précontraint va plus loin : on tend les aciers avant de charger la poutre, pour que le béton reste toujours comprimé.</li>
+    <li><b>Le prix climatique.</b> Cuire le calcaire (CaCO₃) libère son carbone : CaCO₃ → CaO + CO₂. Ce CO₂ « de procédé » s'ajoute à celui du combustible du four. C'est le premier poste d'émissions industrielles qu'on ne supprime pas en changeant d'énergie.</li>
+  </ul>
+  <p class="muted" style="margin:10px 0 4px"><b>CO₂ libéré par la cuisson du calcaire des cimenteries</b> (millions de tonnes par an, hors combustible)</p>
+  <div id="ro-co2" class="chart"></div><div class="legend-row" id="ro-co2-legend"></div>
+  <p id="ro-co2-txt"></p>
+  <p class="muted" style="font-size:.8rem">Sources : BRGM, <a href="https://www.mineralinfo.fr/sites/default/files/documents/2021-03/mtx_ciment_rr-31772-fr_1990.pdf" target="_blank" rel="noopener">Mémento : matériaux pour ciment</a> (rapport R 31772, 1990) ; émissions : <a href="https://ourworldindata.org/grapher/annual-co2-cement" target="_blank" rel="noopener">Our World in Data, d'après le Global Carbon Project</a> (<code>scripts/build_beton.py</code>).</p>
+
   <p class="muted" style="font-size:.78rem">Sources générales : composition de la croûte terrestre d'après le <i>CRC Handbook of Chemistry and Physics</i> (valeurs moyennes, arrondies) ; âges de la Terre et des plus vieilles roches : USGS ; carrières et extraction : SDES. La description des familles de roches, du cycle des roches et des grands ensembles géologiques de la France reprend les connaissances de base des manuels de géologie ; les exemples d'usages sont des exemples classiques, sans prétention d'exhaustivité.</p>
 </section>
 <section id="climat-physique" class="panel">
@@ -9351,6 +9830,534 @@ for snr_db in (10, 15, 20):
   </div>
 </section>
 
+<section id="vin" class="panel">
+  <div class="panel-head"><h2>Le vin expliqué à un ingénieur : du climat au verre <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Le goût d'un vin est la sortie d'un système. Les entrées sont le cépage, le climat, le sol, la date de récolte et le travail du vigneron. Cet article remonte des causes physiques et biologiques jusqu'au verre : pourquoi le nord donne des vins vifs et le sud des vins ronds, pourquoi une appellation impose son cépage, d'où viennent les grands crus, puis comment déguster.</p>
+  <ul class="mo-ul cr-toc">
+    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie1"><b>I. D'où vient le goût</b></a><ul><li><a href="#vin" data-vin="vn-modele">1. Le modèle : cinq variables d'entrée</a></li><li><a href="#vin" data-vin="vn-baie">2. La baie, une petite usine</a></li><li><a href="#vin" data-vin="vn-temp">3. Latitude et température</a></li><li><a href="#vin" data-vin="vn-physique">4. Nord vif, sud rond : la physique</a></li><li><a href="#vin" data-vin="vn-vinif">5. Vinifier : rouge, blanc, rosé, effervescent ; et la bière ?</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie2"><b>II. Histoire du vin et des grands crus</b></a><ul><li><a href="#vin" data-vin="vn-origines">6. Des Gaulois aux moines</a></li><li><a href="#vin" data-vin="vn-ducs">7. Les ducs de Bourgogne et le pinot noir</a></li><li><a href="#vin" data-vin="vn-xix">8. Le XIXᵉ siècle : classements et phylloxéra</a></li><li><a href="#vin" data-vin="vn-crus">9. Que veut dire « grand cru » ?</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie3"><b>III. La France : l'appellation encode le lieu</b></a><ul><li><a href="#vin" data-vin="vn-carte">10. La carte des vignobles ; pourquoi pas de vigne en Bretagne ?</a></li><li><a href="#vin" data-vin="vn-matrice">11. La matrice : du lieu au verre</a></li><li><a href="#vin" data-vin="vn-styles">12. La carte des styles : voir le climat déplacer le vin</a></li><li><a href="#vin" data-vin="vn-aoc">13. Zoom sur un point : pourquoi un Mercurey est du pinot noir</a></li><li><a href="#vin" data-vin="vn-etiquette">14. Lire une étiquette, le millésime</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#vin" data-vin="vn-partie5"><b>IV. Déguster</b></a><ul><li><a href="#vin" data-vin="vn-methode">15. La méthode en quatre étapes</a></li><li><a href="#vin" data-vin="vn-structure">16. La structure et l'équilibre</a></li><li><a href="#vin" data-vin="vn-defauts">17. Les défauts</a></li><li><a href="#vin" data-vin="vn-service">18. Service et accords</a></li></ul></li>
+  </ul>
+
+  <!-- ===================================================================== I -->
+  <h2 id="vn-partie1" class="cr-partie">I. D'où vient le goût</h2>
+
+  <h3 id="vn-modele" class="ag-part">1. Le modèle : cinq variables d'entrée</h3>
+  <p>Le cépage fixe le potentiel aromatique. Le climat et le sol règlent la vitesse et la qualité de la maturation. Le vigneron choisit la date de récolte et le procédé. Avec ce modèle en tête, une étiquette se lit comme une fiche technique.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Variable</th><th>Ce qui se passe physiquement</th><th>Effet dans le verre</th></tr></thead><tbody>
+    <tr><td><b>Cépage</b></td><td>Le « génome » : épaisseur de la peau, précurseurs d'arômes, acidité naturelle, précocité</td><td>Famille d'arômes ; tanins légers (pinot noir) ou massifs (cabernet, syrah)</td></tr>
+    <tr><td><b>Climat</b></td><td>Chaleur cumulée sur la saison : plus il fait chaud, plus le sucre monte et plus l'acidité chute</td><td>Frais : vif, léger, fruits rouges et agrumes. Chaud : rond, alcooleux, fruits noirs et confits</td></tr>
+    <tr><td><b>Sol</b></td><td>Il gère l'eau et la chaleur : drainage, réserve en eau, cailloux qui restituent la chaleur la nuit</td><td>Pas de « goût de pierre » direct. Un manque d'eau modéré donne des baies petites et concentrées</td></tr>
+    <tr><td><b>Maturité et rendement</b></td><td>La date de récolte est un compromis entre sucre, acidité et maturité des tanins. Moins de raisins par pied, plus de concentration</td><td>Tôt : vert, acide. Tard : lourd, confituré. Rendement bas : plus de densité</td></tr>
+    <tr><td><b>Vinification et élevage</b></td><td>Macération des peaux, fermentation malolactique, fût de chêne</td><td>Fût neuf : vanille, toasté. Malolactique : beurre, rondeur. Cuve inox : fruit pur</td></tr>
+  </tbody></table></div>
+
+  <h3 id="vn-baie" class="ag-part">2. La baie, une petite usine</h3>
+  <p>Tout ce qui fait le vin est déjà dans la baie de raisin, rangé dans trois compartiments. Le jus est presque incolore, même pour un raisin noir : la couleur et les tanins sont dans la peau. D'où les deux grandes méthodes : un rouge macère avec ses peaux, un blanc est pressé tout de suite (chapitre 5).</p>
+  <div class="grid2">
+    <div><p class="muted" style="margin:0 0 4px"><b>Coupe d'une baie de raisin</b> (schéma)</p><div id="vn-baie-svg" class="chart"></div></div>
+    <div><p class="muted" style="margin:0 0 4px"><b>Le cycle de la vigne</b> (hémisphère nord, ordre de grandeur des dates)</p><div id="vn-cycle" class="chart"></div></div>
+  </div>
+  <p>Le moment clé est la <b>véraison</b>, au milieu de l'été : la baie change de couleur et ramollit. Avant, elle est verte et dure ; elle grossit et accumule des acides. Après, elle importe le sucre fabriqué par les feuilles, perd une partie de son acidité et développe ses arômes. Tout le chapitre 4 se joue entre la véraison et la vendange.</p>
+
+  <h3 id="vn-temp" class="ag-part">3. Latitude et température</h3>
+  <p>La vigne à vin (<i>Vitis vinifera</i>) pousse dans deux bandes, entre <b>30° et 50° de latitude</b> nord et sud. En dessous, il fait trop chaud et la vigne n'a pas de repos hivernal. Au-dessus, la saison est trop courte pour mûrir les raisins.</p>
+  <p>L'indicateur le plus simple est la <b>température moyenne de la saison de croissance</b>, d'avril à octobre dans l'hémisphère nord. La viticulture de qualité se fait entre 13 et 21 °C environ ; les limites larges sont 12 et 22 °C. Le climatologue Gregory Jones a classé les cépages selon la plage où ils donnent leurs meilleurs vins.</p>
+  <p class="muted" style="margin:10px 0 4px"><b>Température moyenne d'avril à octobre où chaque cépage donne ses meilleurs vins</b> (°C)</p>
+  <div id="vn-jones" class="chart"></div>
+  <div class="legend-row" id="vn-jones-legend"></div>
+  <p class="muted" style="font-size:.8rem">D'après la figure « climat-maturité » de Jones (2006). Les classes de climat (frais 13-15 °C, intermédiaire 15-17 °C, chaud 17-19 °C, très chaud 19-21 °C) et la plage du pinot noir (14-16 °C : Champagne, Bourgogne, nord de l'Oregon) sont reprises par <a href="https://oeno-one.eu/article/view/5398" target="_blank" rel="noopener">Nesbitt et al., OENO One, 2022</a>. Les bornes des autres cépages sont des valeurs approchées lues sur la figure (à 0,5 °C près).</p>
+  <div class="callout small"><p><b>Règle : les grands vins viennent de la limite froide du cépage.</b> Là, le raisin atteint tout juste sa maturité en fin de saison, quand les nuits fraîchissent. La maturation est lente : le sucre monte assez, l'acidité et les arômes fins sont conservés. Plus au chaud, le même cépage mûrit vite, en plein été : il perd son acidité et ses nuances. Le pinot noir de Bourgogne et de Champagne, le riesling d'Alsace et de Moselle, le cabernet sauvignon du Médoc sont tous au bas de leur plage.</p></div>
+  <p><b>Le réchauffement décale tout vers le haut.</b> À Beaune, la série de dates de vendange tenue depuis 1354 montre une rupture nette : de 1354 à 1987, on vendangeait en moyenne à partir du 28 septembre ; de 1988 à 2018, <b>13 jours plus tôt</b> (<a href="https://cp.copernicus.org/articles/15/1485/2019/" target="_blank" rel="noopener">Labbé et al., Climate of the Past, 2019</a>). Conséquences : plus de sucre donc plus d'alcool, moins d'acidité, moins de notes végétales et plus de notes de fruits cuits (<a href="https://oeno-one.eu/article/view/1868" target="_blank" rel="noopener">Pons et al., OENO One, 2017</a>). Un cépage qui était à sa limite froide glisse vers le milieu de sa plage. À l'inverse, le sud de l'Angleterre dépasse désormais 14 °C de moyenne de saison et devient favorable au pinot noir pour les effervescents (Nesbitt et al., 2022).</p>
+
+  <h3 id="vn-pourquoi" class="li-sub">Pourquoi tel cépage dans telle région ? L'expérience, pas la théorie</h3>
+  <p>Personne ne connaissait ces plages de température avant la fin du XXᵉ siècle : elles viennent des travaux de climatologues comme John Gladstones (1992) et Gregory Jones. Pourtant, la carte des cépages leur obéit déjà. Ce n'est pas le hasard, c'est une sélection par essais et erreurs, sur des siècles.</p>
+  <ul>
+    <li><b>Le tri par l'échec.</b> Au nord, un cépage tardif ne mûrit pas une année sur deux : le vin est vert, maigre, se garde et se vend mal. Seuls les cépages précoces restent : pinot noir, chardonnay, gamay, sauvignon, riesling. Au sud, un cépage précoce mûrit en plein été et donne un vin plat ; on garde des cépages tardifs qui supportent chaleur et sécheresse : grenache, carignan, mourvèdre.</li>
+    <li><b>Le tri par le prix.</b> Là où plusieurs cépages mûrissent, on garde celui dont le vin se vend le plus cher. En 1395, le duc de Bourgogne écarte le gamay, productif, au profit du pinot noir, plus fin (chapitre 7). Les moines comparent leurs parcelles pendant des siècles (chapitre 6). Les sites les plus réputés sont presque toujours ceux où le raisin mûrit juste à temps : la règle de la limite froide a été constatée par le prix des vins bien avant d'être mesurée.</li>
+    <li><b>Les clients.</b> Bordeaux exporte par la mer vers l'Angleterre et l'Europe du Nord : il lui faut des vins qui voyagent et se gardent. Au début du XVIIIᵉ siècle, les vins du futur Château Margaux se vendent à Londres trois fois le prix du claret ordinaire (INAO).</li>
+    <li><b>Les crises.</b> Le phylloxéra (à partir de 1875) oblige à replanter tout le vignoble : c'est l'occasion de choisir à nouveau. Beaucoup plantent des hybrides américains résistants ; la loi de 1927 les exclut des appellations. Les AOC, à partir de 1936, figent ensuite les choix dans les cahiers des charges (chapitre 13).</li>
+  </ul>
+  <p><b>Trouve-t-on le même cépage au nord et au sud ?</b> Oui, mais pas dans le même rôle. Le chardonnay fait le Chablis, tendu, et entre dans le crémant de Limoux, plus au sud. La syrah est seule dans le Rhône nord, à sa limite froide, et sert d'assemblage dans le Languedoc. En revanche, le pinot noir reste cantonné aux régions fraîches (Bourgogne, Champagne, Alsace, Sancerre) et le grenache au Midi : hors de sa plage, un cépage donne un vin moins bon, et l'appellation ne l'a pas retenu. Hors appellation, les vins de pays (IGP) peuvent planter plus librement et écrire le cépage sur l'étiquette, comme dans le Nouveau Monde.</p>
+  <p class="muted" style="font-size:.8rem">Sources : BIVB (ordonnance de 1395) ; INAO, fiche Margaux et histoire 1905-1935 (loi de 1927) ; Nesbitt et al., 2022 (Gladstones 1992, Jones 2006). Le raisonnement sur le tri par l'échec et par le prix est une explication, pas une donnée mesurée.</p>
+
+  <h3 id="vn-physique" class="ag-part">4. Nord vif, sud rond : la physique</h3>
+  <p>Quatre mécanismes expliquent pourquoi la chaleur change le style. Ils ne réagissent pas tous à la même vitesse : c'est ce décalage qui fait le goût.</p>
+  <ol>
+    <li><b>Le sucre vient de la photosynthèse.</b> Les feuilles transforment le CO₂ et la lumière en sucre, qui migre vers les baies après la véraison. La levure transforme ensuite ce sucre en alcool : environ 17 g de sucre par litre de moût donnent 1 % d'alcool. Le cahier des charges de Mercurey exige ainsi au moins 180 g/L de sucre pour un rouge, soit 10,5 % d'alcool naturel. Plus de soleil et de chaleur, plus de sucre, plus d'alcool.</li>
+    <li><b>L'acide malique est brûlé par la respiration.</b> La baie consomme son acide malique comme carburant. Cette respiration accélère avec la température (<a href="https://oeno-one.eu/article/view/10063" target="_blank" rel="noopener">Drop et al., OENO One, 2026</a>), comme la plupart des réactions biologiques : règle générale, la vitesse double tous les 10 °C. Les nuits chaudes du sud brûlent l'acide ; les nuits fraîches du nord le gardent. L'acide tartrique, l'autre grand acide du raisin, varie beaucoup moins.
+      <br><b>Ce que l'acide malique fait au goût.</b> C'est l'acidité de la pomme verte (son nom vient du latin <i>malum</i>, pomme) : vive, piquante, un peu verte. C'est elle qui fait saliver devant un Chablis ou un Muscadet. Quand la chaleur l'a brûlée, le vin paraît plat, lourd, et son pH monte, ce qui le rend plus fragile (Drop et al., 2026). Deux corrections existent : au nord, on transforme l'acide malique en acide lactique, plus doux, par la fermentation malolactique (chapitre 5) ; au sud, il en manque, et le vigneron doit parfois acidifier. L'acidité du vin est donc d'abord une affaire de climat.</li>
+    <li><b>Le goût de poivron vert est détruit par la lumière et la chaleur.</b> Il vient des méthoxypyrazines (l'IBMP surtout), présentes dans les cabernets, le merlot et le sauvignon. Leur teneur baisse quand la saison est chaude et quand les grappes sont exposées au soleil (Pons et al., 2017). Un cabernet franc de Loire en année fraîche sent le poivron ; un cabernet du Languedoc, presque jamais.</li>
+    <li><b>Les tanins mûrissent avec le temps, pas avec le sucre.</b> Dans le nord, le sucre et les tanins arrivent à maturité ensemble. Dans un climat chaud, le sucre atteint sa cible avant que les tanins et les arômes soient mûrs. Le vigneron doit choisir : récolter tôt (tanins verts) ou attendre (vin très alcooleux, fruits confits).</li>
+  </ol>
+  <p><b>Les données : l'alcool minimum imposé monte du nord au sud.</b> Chaque cahier des charges fixe le degré naturel minimum (avant tout ajout de sucre) qu'un vin doit atteindre pour porter l'appellation. Ce seuil suit le climat : 9 % pour le vin de base de Champagne, 10 à 10,5 % en Loire, en Bourgogne et en Beaujolais, 11 % à Pauillac, 12,5 % à Gigondas. Les Côtes du Rhône ont même deux seuils : 10,5 % au nord du parallèle de Montélimar, 11 % au sud.</p>
+  <div id="vn-alcool" class="chart" style="max-width:860px"></div>
+  <div class="legend-row" id="vn-alcool-legend"></div>
+  <p class="muted" style="font-size:.8rem">Titre alcoométrique volumique naturel minimum fixé par le cahier des charges de chaque AOC (versions publiées au Bulletin officiel du ministère de l'Agriculture, 2024-2026, via les fiches produits de l'<a href="https://www.inao.gouv.fr/rechercher-un-produit" target="_blank" rel="noopener">INAO</a>). Latitude : centre de l'aire délimitée (carte du chapitre 10). Ce sont des seuils, pas les degrés réels : un vin du sud dépasse souvent largement son minimum.</p>
+  <p>Le modèle ci-dessous fait tourner ces quatre mécanismes à partir de la véraison. La vendange a lieu quand le sucre atteint 200 g/L (environ 12 % d'alcool). Faites varier la température moyenne de la période de maturation.</p>
+  <label style="display:block;max-width:620px;margin:8px 0">Température moyenne pendant la maturation <input type="range" id="vn-t" min="14" max="26" step="0.5" value="17" style="width:45%"> <b id="vn-t-v"></b></label>
+  <div class="grid2">
+    <div><p class="muted" style="margin:0 0 4px"><b>Sucre dans la baie</b> (g/L), jours après la véraison</p><div id="vn-sucre" class="chart"></div></div>
+    <div><p class="muted" style="margin:0 0 4px"><b>Ce qui reste et ce qui mûrit</b> (%), jours après la véraison</p><div id="vn-acide" class="chart"></div><div class="legend-row" id="vn-acide-legend"></div></div>
+  </div>
+  <div class="kpis" id="vn-kpis"></div>
+  <p class="muted" style="font-size:.8rem">Modèle schématique aux paramètres illustratifs : il montre le sens et l'ordre de grandeur des effets, pas les valeurs d'un vignoble réel. Sucre : croissance logistique vers 260 g/L, un peu plus rapide quand il fait chaud. Acide malique : décroissance exponentielle dont la vitesse double tous les 10 °C. Poivron vert : décroissance plus sensible à la chaleur. Tanins : maturité qui avance surtout avec le nombre de jours.</p>
+
+  <h3 id="vn-vinif" class="ag-part">5. Vinifier : rouge, blanc, rosé, effervescent ; et la bière ?</h3>
+  <p>La fermentation alcoolique est la même partout : des levures transforment le sucre en alcool et en CO₂. Ce qui change, c'est le temps de contact entre le jus et les peaux, et ce qui se passe après.</p>
+  <div id="vn-flux" class="chart"></div>
+  <ul>
+    <li><b>Rouge</b> : le jus fermente avec les peaux pendant une à plusieurs semaines. Plus la macération est longue et chaude, plus le vin est coloré et tannique.</li>
+    <li><b>Blanc</b> : on presse tout de suite, seul le jus fermente. On peut faire un blanc avec un raisin noir : c'est le cas du pinot noir en Champagne.</li>
+    <li><b>Rosé</b> : quelques heures de contact avec les peaux, puis le jus fermente seul.</li>
+    <li><b>Effervescent</b> (méthode traditionnelle) : un vin blanc sec est mis en bouteille avec du sucre et des levures. Une deuxième fermentation produit le CO₂, piégé dans la bouteille.</li>
+    <li><b>La fermentation malolactique</b> suit souvent : des bactéries transforment l'acide malique (piquant, goût de pomme verte) en acide lactique (plus doux). Elle est quasi systématique en rouge : le cahier des charges de Mercurey limite l'acide malique à 0,4 g/L à la mise en bouteille. En blanc, elle est au choix : elle donne du gras et des notes beurrées.</li>
+    <li><b>L'élevage</b> : cuve inox (fruit pur), foudre ancien (neutre, un peu d'oxygène), barrique neuve (vanille, toasté, tanins du bois).</li>
+  </ul>
+
+  <h3 id="vn-biere" class="li-sub">Et la bière ? Même levure, autre matière première</h3>
+  <p><b>La levure ne mange que du sucre.</b> Le raisin lui en offre, tout prêt dans la pulpe : un raisin écrasé fermente presque tout seul, avec les levures présentes sur sa peau. La céréale, elle, stocke son énergie sous forme d'<b>amidon</b>, une longue chaîne de sucres que la levure ne sait pas couper. Pour faire de la bière, il faut d'abord casser l'amidon en sucres. C'est pourquoi la bière demande <i>plus</i> de savoir-faire que le vin, pas moins.</p>
+  <p><b>Ton intuition est pourtant en partie juste.</b> Une céréale mouillée germe ; en germant, le grain fabrique lui-même les enzymes (les amylases) qui transforment son amidon en sucres pour nourrir la future plante. Une bouillie de grains germés, laissée de côté, peut donc fermenter. C'est probablement ainsi que la boisson a été découverte : l'orge est cultivée depuis plus de 10 000 ans, et « c'est probablement au hasard d'une bouillie laissée de côté » qu'est né ce « pain-boisson », ancêtre de la bière (<a href="https://hal.inrae.fr/tel-02806861" target="_blank" rel="noopener">Runavot, thèse INRAE, 2011</a>). Le brasseur n'a fait ensuite que maîtriser ce que la nature fait au hasard.</p>
+  <div id="vn-biere-flux" class="chart"></div>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Paramètre</th><th>Ce qu'il règle</th><th>L'équivalent dans le vin</th></tr></thead><tbody>
+    <tr><td><b>Le malt</b> (orge germée puis séchée)</td><td>Le sucre, donc l'alcool et le corps. Plus on le sèche chaud, plus il est foncé : de la blonde à la brune, du biscuit au café</td><td>Le raisin et sa maturité</td></tr>
+    <tr><td><b>L'empâtage</b> (malt et eau chaude)</td><td>Le moment où les enzymes coupent l'amidon. L'amidon d'orge se gélifie vers 60 °C ; selon la température, on obtient plus de sucres fermentescibles (bière sèche) ou plus de sucres qui restent (bière ronde)</td><td>Pas d'équivalent : le raisin a déjà son sucre</td></tr>
+    <tr><td><b>Le houblon</b></td><td>L'amertume, les arômes (agrumes, résine, fleurs) et la conservation</td><td>Les tanins et l'acidité, qui équilibrent et protègent</td></tr>
+    <tr><td><b>La levure</b></td><td>Haute fermentation (ales), plus chaude, arômes fruités ; basse fermentation (lagers), lente et froide, goût net</td><td>Levures du vin, fermentation malolactique</td></tr>
+    <tr><td><b>L'eau</b></td><td>Plus de 90 % de la bière ; ses minéraux orientent le style</td><td>Aucun : le vin n'est que du jus de raisin</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>Pourquoi l'orge ?</b> On peut brasser du blé, du sorgho ou du sarrasin, mais l'orge cumule les avantages : ses enveloppes, collées au grain, le protègent et servent de filtre au brassage ; elle produit beaucoup d'enzymes ; son amidon se gélifie à basse température, vers 60 °C (Runavot, 2011).</li>
+    <li><b>Le maltage en trois temps</b> : la trempe (on mouille le grain), la germination (4 à 5 jours vers 15-20 °C, le grain fabrique ses enzymes), le touraillage (on sèche le grain jusqu'à 2 à 5 % d'eau pour arrêter la germination) (Runavot, 2011).</li>
+    <li><b>La lager, une levure hybride venue du froid.</b> La bière blonde de basse fermentation naît en Bavière au XVᵉ siècle. Sa levure est un hybride entre la levure du vin et du pain (<i>Saccharomyces cerevisiae</i>) et une levure qui supporte le froid, <i>S. eubayanus</i>, retrouvée à l'état sauvage dans les forêts de hêtres austraux de Patagonie (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3167505/" target="_blank" rel="noopener">Libkind et al., PNAS, 2011</a>).</li>
+    <li><b>Vin au sud, bière au nord.</b> La bière s'est imposée là où la vigne mûrit mal ou a disparu, et où l'orge pousse bien : le Nord, l'Alsace, la Belgique, l'Allemagne, l'Angleterre. C'est la même logique que pour les cépages (chapitre 3) : chaque région garde la culture qui réussit chez elle.</li>
+  </ul>
+
+  <!-- ===================================================================== II -->
+  <h2 id="vn-partie2" class="cr-partie">II. Histoire du vin et des grands crus</h2>
+  <p>Les vignobles français actuels sont le résultat de vingt siècles d'essais. Les moines ont repéré les meilleures parcelles, les ducs de Bourgogne ont choisi les cépages, le XIXᵉ siècle a classé les crus, et le XXᵉ siècle a tout inscrit dans la loi.</p>
+  <p class="muted" style="margin:10px 0 4px"><b>Frise : de la Gaule aux appellations</b></p>
+  <div id="vn-frise" class="chart"></div>
+  <div class="legend-row" id="vn-frise-legend"></div>
+
+  <h3 id="vn-origines" class="ag-part">6. Des Gaulois aux moines</h3>
+  <ul>
+    <li><b>Les Gaulois achètent du vin italien.</b> À Bibracte, capitale des Éduens sur le mont Beuvray, les fouilles ont livré des centaines de milliers d'amphores italiennes des IIᵉ et Iᵉʳ siècles avant J.-C.</li>
+    <li><b>Les Romains plantent.</b> Après la conquête (52 av. J.-C.), les élites gallo-romaines plantent des vignes en Bourgogne aux Iᵉʳ et IIᵉ siècles. Le tonneau, invention gauloise, remplace l'amphore. Le premier texte qui décrit le vignoble bourguignon date de 312 : un discours de l'orateur Eumène, à Autun.</li>
+    <li><b>Les moines sélectionnent les terroirs.</b> Cluny est fondée en 909, Cîteaux en 1098. Les deux ordres reçoivent des terres, les cultivent pendant des siècles et comparent les parcelles. Ils délimitent les <b>climats</b> (des parcelles précises, aux vins de caractère différent) et les <b>clos</b> (des climats entourés de murs), comme le Clos de Vougeot. C'est la première carte de qualité du vignoble.</li>
+  </ul>
+  <p class="muted" style="font-size:.8rem">Source : BIVB, <a href="https://www.vins-bourgogne.fr/vignerons-savoir-faire/une-histoire-d-age/il-y-a-2-000-ans/le-vignoble-de-bourgogne-ne-de-l-empire-romain-eleve-par-les-moines,2402,9251.html" target="_blank" rel="noopener">« Né de l'Empire romain, élevé par les moines »</a> et <a href="https://www.vins-bourgogne.fr/vignerons-savoir-faire/une-histoire-d-age/l-apport-des-moines-et-des-ducs-de-bourgogne/du-5eme-au-15eme-siecle-des-vins-cultives-par-les-moines-et-celebres-par-les-ducs-de-bourgogne,2403,9275.html" target="_blank" rel="noopener">« Du Vᵉ au XVᵉ siècle »</a>.</p>
+
+  <h3 id="vn-ducs" class="ag-part">7. Les ducs de Bourgogne et le pinot noir</h3>
+  <p>En 1395, le duc Philippe le Hardi signe une ordonnance qui est la première politique de qualité du vin. Elle <b>interdit le gamay</b> dans la Bourgogne de l'époque et <b>préconise le pinot noir</b>. Le gamay est productif et donne un vin courant ; le pinot noir donne moins, mais des vins plus fins qui s'exportent. Le duc veut protéger la réputation des vins qu'il offre aux cours d'Europe.</p>
+  <p>Cette décision explique encore la carte d'aujourd'hui : pinot noir en Côte d'Or et en Côte chalonnaise, gamay plus au sud, dans le Beaujolais, que l'interdiction ne couvrait pas. Le choix d'un cépage adapté au lieu n'est donc pas qu'une affaire de climat ; c'est aussi une sélection faite par l'homme, puis maintenue pendant six siècles.</p>
+
+  <h3 id="vn-xix" class="ag-part">8. Le XIXᵉ siècle : classements et phylloxéra</h3>
+  <ul>
+    <li><b>La science entre dans la cave.</b> Chaptal décrit en 1801 l'ajout de sucre au moût (la chaptalisation). Pasteur explique en 1866 comment des micro-organismes font tourner le vin en vinaigre. Le docteur Guyot publie en 1868 un traité qui recommande de planter en rangs, pour labourer au cheval.</li>
+    <li><b>On classe les crus.</b> En Bourgogne, des classements de parcelles sont proposés en 1827 et 1831, puis repris en 1855 par le docteur Lavalle (avec des « têtes de cuvée » comme la Romanée-Conti et le Clos de Vougeot). À Bordeaux, le <b>classement de 1855</b> hiérarchise les châteaux : Pauillac en compte aujourd'hui 18, dont 3 premiers grands crus ; Margaux, 21. Dès le début du XVIIIᵉ siècle, les vins du futur Château Margaux se vendaient à Londres trois fois le prix du claret ordinaire.</li>
+    <li><b>Le phylloxéra détruit le vignoble.</b> Ce puceron venu d'Amérique attaque les racines. Il arrive en Bourgogne à partir de 1875. La solution, adoptée à partir de 1888, est la greffe : on plante des racines américaines résistantes et on y greffe les cépages français. Presque toutes les vignes françaises sont encore greffées.</li>
+    <li><b>La crise mène à la loi.</b> Après le phylloxéra, la production repart, les importations affluent et les fraudes se multiplient. Les prix s'effondrent. C'est l'origine des appellations (chapitre 13).</li>
+  </ul>
+  <p class="muted" style="font-size:.8rem">Sources : BIVB, <a href="https://www.vins-bourgogne.fr/vignerons-savoir-faire/une-histoire-d-age/l-age-d-or/le-19eme-siecle-l-age-d-or-des-vins-de-bourgogne,2405,9277.html" target="_blank" rel="noopener">« Le XIXᵉ siècle, l'âge d'or »</a> ; INAO, fiches <a href="https://www.inao.gouv.fr/produit/pauillac-24316" target="_blank" rel="noopener">Pauillac</a> et <a href="https://www.inao.gouv.fr/produit/margaux-17485" target="_blank" rel="noopener">Margaux</a> ; INAO, <a href="https://www.inao.gouv.fr/histoire-1905-1935" target="_blank" rel="noopener">« 1905-1935 »</a>.</p>
+
+  <h3 id="vn-crus" class="ag-part">9. Que veut dire « grand cru » ?</h3>
+  <p>« Grand cru » ne désigne pas la même chose selon la région. En Bourgogne, c'est un <b>lieu</b> ; à Bordeaux, c'est un <b>domaine</b>. C'est la différence la plus utile à retenir.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Région</th><th>Ce qui est classé</th><th>La hiérarchie</th><th>Exemples</th></tr></thead><tbody>
+    <tr><td><b>Bourgogne</b></td><td>La <b>parcelle</b> (le climat), quel que soit le propriétaire. Un grand cru peut être partagé entre des dizaines de domaines</td><td>Régionale → village → premier cru → grand cru (84 appellations au total)</td><td>Chambertin, Romanée-Conti, Clos de Vougeot, Montrachet, Corton ; Chablis grand cru</td></tr>
+    <tr><td><b>Bordeaux, Médoc</b></td><td>Le <b>château</b> (le domaine et sa marque), classé en 1855 ; ses vignes peuvent changer</td><td>Cinq rangs de « grands crus classés », du premier au cinquième</td><td>Pauillac : 18 crus classés dont 3 premiers ; Margaux : 21 crus classés</td></tr>
+    <tr><td><b>Saint-Émilion</b></td><td>Le château, dans une appellation « grand cru » plus exigeante (rendement plus bas, élevage plus long)</td><td>Saint-Émilion → Saint-Émilion grand cru → grand cru classé → premier grand cru classé ; classement institué en 1954 et révisé</td><td>Paysage classé à l'UNESCO en 1999</td></tr>
+    <tr><td><b>Champagne</b></td><td>La <b>commune</b> d'origine des raisins</td><td>Champagne → premier cru → grand cru (mentions d'AOC)</td><td>Les grandes maisons assemblent des raisins de nombreuses communes</td></tr>
+  </tbody></table></div>
+  <p>En Bourgogne, les « climats » ont été inscrits au patrimoine mondial de l'UNESCO le 4 juillet 2015. Le principe est d'origine monastique : un même cépage, le pinot noir, donne des vins différents selon la parcelle. Le grand cru est la parcelle qui, siècle après siècle, a donné les meilleurs vins.</p>
+  <p class="muted" style="font-size:.8rem">Sources : BIVB, <a href="https://www.vins-bourgogne.fr/vins-et-terroirs/la-bourgogne-et-ses-appellations,2377.html" target="_blank" rel="noopener">la Bourgogne et ses appellations</a> et <a href="https://www.vins-bourgogne.fr/vins-et-terroirs/nos-climats-et-lieux-dits/patrimoine-mondial-de-l-humanite/les-climats-du-vignoble-de-bourgogne-inscrits-au-patrimoine-mondial-de-l-humanite,2383,9179.html" target="_blank" rel="noopener">les Climats au patrimoine mondial</a> ; INAO, fiches <a href="https://www.inao.gouv.fr/produit/saint-emilion-grand-cru-17448" target="_blank" rel="noopener">Saint-Émilion grand cru</a> et <a href="https://www.inao.gouv.fr/produit/champagne-grand-cru-21055" target="_blank" rel="noopener">Champagne grand cru</a>.</p>
+
+  <!-- ===================================================================== III -->
+  <h2 id="vn-partie3" class="cr-partie">III. La France : l'appellation encode le lieu</h2>
+  <p>La partie I a donné les causes : le climat, le sol, le cépage. La partie II a montré comment l'histoire a fixé chaque cépage à son lieu. Cette partie les met ensemble sur une carte, puis descend vers le verre : la carte pour voir où (10), la matrice pour comprendre pourquoi (11), la carte des styles pour voir le résultat dans le verre (12), un exemple détaillé (13), et l'étiquette qui résume tout (14).</p>
+
+  <h3 id="vn-carte" class="ag-part">10. La carte des vignobles</h3>
+  <p>Les zones colorées sont les vignes réellement délimitées par l'INAO, appellation par appellation. Trois gradients se lisent sur la carte :</p>
+  <ul>
+    <li><b>Du nord au sud, la chaleur.</b> Colorez par climat : frais au nord (Champagne, Alsace, Bourgogne, Loire), méditerranéen au sud. C'est le chapitre 3.</li>
+    <li><b>De l'ouest à l'est, l'océan puis le continent.</b> L'ouest (Loire, Bordeaux) est doux et humide ; l'est (Alsace, Bourgogne, Jura) a des hivers froids et des étés chauds.</li>
+    <li><b>Sous les vignes, la roche.</b> Colorez par géologie : craie en Champagne, calcaires jurassiques en Bourgogne, granite en Beaujolais et dans le Rhône nord, graves dans le Médoc, schistes en Anjou et en Roussillon.</li>
+  </ul>
+  <p>Colorez ensuite par cépage : la carte des cépages recouvre celle des climats, comme le chapitre 3 l'explique. Cliquez sur une zone pour sa fiche.</p>
+  <div id="vn-map-ctl" style="margin:10px 0 6px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:999 1 520px;min-width:0"><div id="vn-map" class="chart" style="border:1px solid var(--line);border-radius:12px;overflow:hidden"></div><div class="legend-row" id="vn-map-legend"></div></div><div id="vn-map-fiche" class="callout small" style="margin:0;flex:1 1 260px;min-width:0"></div></div>
+  <p class="muted" style="font-size:.8rem">Zones : INAO, <a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao" target="_blank" rel="noopener">délimitation parcellaire des AOC viticoles</a> (version du 30 novembre 2026), 355 appellations regroupées en sous-régions, contours simplifiés pour le web. La Champagne n'y figure pas à la parcelle : ses secteurs sont indiqués par des points. Fleuves : Natural Earth. Cépages, géologie et climat : un résumé par sous-région ; la géologie est simplifiée à la roche dominante (pour le détail, voir la carte géologique du BRGM).</p>
+
+  <h3 id="vn-ici" class="li-sub">Pourquoi pas de vigne en Bretagne, en Normandie ou au centre ?</h3>
+  <p><b>Le climat actuel ne l'explique pas : c'est l'histoire.</b> Passez la carte en mode « Température avril-oct. » : la Bretagne, la Normandie et le centre sont dans la même bande que la Champagne et la Bourgogne. Seule la haute montagne descend sous 13 °C. Le tableau compare les villes, à partir des mêmes données.</p>
+  <div id="vn-ici-tab"></div>
+  <p>Rennes (15,2 °C) a la même saison que Reims (15,1 °C) ou Colmar (15,2 °C) ; Caen et Brest (14,4 °C) sont à peine sous Dijon (14,7 °C). Il ne pleut pas plus à Rennes (367 mm d'avril à octobre) qu'à Dijon (472 mm) ou à Colmar (548 mm). Sur le seul critère de température, le pinot noir y mûrirait aujourd'hui (plage de 14 à 16 °C, chapitre 3). L'absence de vignes vient d'ailleurs :</p>
+  <ul>
+    <li><b>La vigne y a existé.</b> Au Moyen Âge, elle est présente dans toute la Bretagne, liée d'abord aux monastères, puis répandue au XIIIᵉ siècle avec la croissance des villes. Elle subsiste localement jusqu'aux XVIIᵉ et XVIIIᵉ siècles (<a href="https://hal.science/hal-03266187v1" target="_blank" rel="noopener">Bachelier, <i>Norois</i>, 2020</a>).</li>
+    <li><b>Le climat était plus frais.</b> Ces données couvrent 2001-2025. Avant le réchauffement, la saison était environ 1 °C plus froide : à Beaune, on vendangeait treize jours plus tard avant 1988 (chapitre 3). La Bretagne et la Normandie étaient alors à la limite basse, où une année sur deux mûrit mal.</li>
+    <li><b>Le bon vin arrivait par la mer.</b> Les villes et les abbayes bretonnes achetaient leurs vins en Loire, à La Rochelle et en Gascogne ; le vin local restait un vin de consommation courante (Bachelier, 2020). Face à une concurrence meilleure et accessible par bateau, la vigne locale a perdu, et la pomme (cidre, poiré, calvados) a pris sa place.</li>
+    <li><b>L'Île-de-France a tout perdu en un siècle.</b> Premier producteur de vin du pays au XIXᵉ siècle, elle a presque perdu ses vignes après la crise du phylloxéra des années 1870 (<a href="https://www.inao.gouv.fr/produit/ile-de-france-blanc-15270" target="_blank" rel="noopener">INAO, IGP Île de France</a>).</li>
+    <li><b>Les appellations ont figé la carte.</b> Les AOC de 1936 ont délimité les vignobles qui existaient alors. Ce n'est qu'avec le régime des autorisations de plantations nouvelles, en 2016, que planter un nouveau vignoble est devenu possible hors des zones historiques (<a href="https://www.inao.gouv.fr/sites/default/files/2024-11/CNAOV%202015%20-%20CP%20-%2015%20d%C3%A9cembre.pdf" target="_blank" rel="noopener">INAO, 2015</a>).</li>
+    <li><b>Le centre n'est pas vide.</b> La carte montre Saint-Pourçain, les côtes d'Auvergne, Châteaumeillant, la côte roannaise. Les plateaux du Massif central, entre 700 et 1 000 m, tombent à 13-14 °C : la limite basse. Le Limousin, assez chaud, n'a pas de vignoble d'appellation, pour les mêmes raisons historiques qu'à l'ouest.</li>
+  </ul>
+  <p><b>La vigne revient.</b> L'IGP <a href="https://www.inao.gouv.fr/produit/calvados-blanc-13415" target="_blank" rel="noopener">Calvados</a>, le seul vignoble de Normandie, occupe une butte au microclimat sec (environ 600 mm de pluie par an) à Grisy : vin de pays dès 1968, puis disparu, replanté en 1995 et reconnu par l'Union européenne en 2011. L'IGP Île de France a été créée en 2020. En Bretagne, l'IGP « Val de Loire Marches de Bretagne » couvre les vignes les plus proches de la Loire.</p>
+  <p class="muted" style="font-size:.8rem">Climat : NASA POWER, API Climatology (réanalyse MERRA-2 pour la température et la pluie, CERES pour le rayonnement), moyennes 2001-2025 sur une grille d'environ 50 km (<code>scripts/build_vin_climat.py</code>). Une maille lisse le relief : les fonds de vallée sont plus chauds et les sommets plus froids que la maille. L'écart d'environ 1 °C avant le réchauffement est un ordre de grandeur, tiré des séries de Beaune et du sud de l'Angleterre (chapitre 3).</p>
+
+  <h3 id="vn-matrice" class="ag-part">11. La matrice : du lieu au verre</h3>
+  <p>La carte montre <b>où</b>. La matrice montre <b>pourquoi</b>. Chaque ligne est un vin typique, lu de gauche à droite comme le modèle du chapitre 1 : d'abord le lieu, qu'on subit (climat, sol) ; puis les choix de l'homme (cépage, élevage) ; enfin ce qui sort dans le verre. Les couleurs sont celles de la carte : bleu pour le frais, rouge pour le chaud.</p>
+  <div class="callout small"><p style="margin:0 0 4px"><b>Trois expériences à faire avec les boutons de tri</b></p><ol style="margin:0">
+    <li><b>Triez par fraîcheur.</b> La colonne Climat passe d'elle-même du bleu au rouge, et la jauge de corps grandit. Le climat explique l'essentiel du style (chapitres 3 et 4).</li>
+    <li><b>Triez par climat.</b> Les cépages se rangent aussi : pinot noir, chardonnay, sauvignon dans le frais ; syrah et grenache dans le chaud. Le cépage a été choisi pour le climat (chapitre 3).</li>
+    <li><b>Cherchez les lignes qui détonnent.</b> Le Beaujolais est léger malgré un climat intermédiaire, le Madiran très puissant : l'écart vient du cépage ou de l'élevage. Le chapitre suivant les montre sur une image.</li>
+  </ol></div>
+  <div id="vn-mat"></div>
+  <p class="muted" style="font-size:.8rem">Cliquez sur une ligne pour allumer le même vin dans la carte des styles ci-dessous ; « carte » le montre sur la carte des vignobles. Fraîcheur et corps : positions qualitatives pour un vin typique d'un millésime moyen, pas des mesures. Pour l'ensemble des 31 sous-régions, cliquez sur la carte du chapitre 10.</p>
+
+  <h3 id="vn-styles" class="ag-part">12. La carte des styles : voir le climat déplacer le vin</h3>
+  <p>Les mêmes vins, placés sur deux axes : la fraîcheur (de gauche à droite, du vif au mûr) et le corps (de haut en bas, du léger au puissant). La couleur est toujours le climat. Trois choses à voir :</p>
+  <ul>
+    <li><b>La diagonale.</b> Les points bleus sont en haut à gauche, les rouges en bas à droite. Plus de chaleur, c'est moins d'acidité et plus d'alcool : la flèche pointillée.</li>
+    <li><b>Les chemins de cépages.</b> Une ligne relie le même cépage d'une région fraîche à une région plus chaude. Le pinot noir glisse de la Champagne à la Côte de Nuits puis à Mercurey ; la syrah, de Côte-Rôtie au Languedoc. Même cépage, plus de chaleur : le vin descend la diagonale.</li>
+    <li><b>Les exceptions numérotées.</b> Un point loin de sa couleur s'explique par le cépage ou par le procédé :</li>
+  </ul>
+  <ol id="vn-styles-notes" style="list-style:none;padding-left:1.3em;font-size:.92rem"></ol>
+  <div id="vn-carte-styles" class="chart" style="max-width:900px"></div>
+  <div class="legend-row" id="vn-carte-styles-legend"></div>
+  <p class="muted" style="font-size:.8rem">Positions qualitatives, pour un vin typique de l'appellation dans un millésime moyen. Le producteur et l'année déplacent chaque point.</p>
+
+  <h3 id="vn-aoc" class="ag-part">13. Zoom sur un point : pourquoi un Mercurey est du pinot noir</h3>
+  <p>La carte, le tableau et la carte des styles relient un lieu à un goût. Mais qui garantit qu'un vin de ce lieu est bien fait de ce cépage ? L'appellation. Prenons un point de la carte : Mercurey, en <a href="#vin" data-carte="chalonnais">Côte chalonnaise</a>.</p>
+  <p>Sur une étiquette française, on lit un <b>lieu</b> (Mercurey, Pauillac, Sancerre), rarement un cépage. Le lieu suffit : le cahier des charges de chaque appellation d'origine contrôlée (AOC) fixe la zone, les cépages autorisés, le rendement, la maturité minimale et les pratiques. Connaître l'appellation, c'est donc connaître le climat, le sol et le cépage. C'est l'inverse des vins du Nouveau Monde, où l'étiquette donne le cépage.</p>
+  <p><b>Pourquoi un Mercurey rouge est-il du pinot noir ?</b> Parce que son cahier des charges le dit. Le texte en vigueur, homologué par l'arrêté du 1ᵉʳ septembre 2025, prévoit :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Règle</th><th>Mercurey rouge</th><th>Mercurey blanc</th></tr></thead><tbody>
+    <tr><td>Cépage principal</td><td>Pinot noir</td><td>Chardonnay</td></tr>
+    <tr><td>Cépages accessoires</td><td>Chardonnay, pinot gris : au plus 15 % de chaque parcelle, et seulement plantés en mélange dans la vigne</td><td>Pinot gris</td></tr>
+    <tr><td>Rendement (hl/ha)</td><td>50</td><td>57</td></tr>
+    <tr><td>Sucre minimal du raisin</td><td>180 g/L (10,5 % d'alcool naturel)</td><td>178 g/L (11 %)</td></tr>
+    <tr><td>Acide malique à la mise en bouteille</td><td>0,4 g/L au plus (malolactique obligatoire)</td><td>–</td></tr>
+  </tbody></table></div>
+  <p>Un Mercurey rouge est donc du pinot noir, à au moins 85 %. En pratique, le pinot noir couvre 87 % des surfaces de l'appellation.</p>
+  <p><b>Deux couches se superposent : l'histoire, puis la loi.</b></p>
+  <ul>
+    <li><b>La part historique.</b> Le pinot noir est en Côte chalonnaise depuis des siècles : préconisé par le duc en 1395 (chapitre 7), il s'est maintenu parce qu'il réussit sur ces coteaux calcaires frais, exposés à l'est. Le cahier des charges le dit lui-même : les « cépages autochtones pinot noir et chardonnay, à affinités septentrionales, s'expriment pleinement » dans ce milieu. Les producteurs classent leurs climats dès 1899 et gagnent en 1923 un procès contre des villages voisins qui vendaient leur vin sous le nom de Mercurey.</li>
+    <li><b>La part réglementaire.</b> La loi a codifié ces usages. La loi du 1ᵉʳ août 1905 crée des appellations délimitées par l'administration, sans règle de qualité. La loi du 6 mai 1919 permet aux syndicats de défendre une appellation devant les tribunaux. Celle du 22 juillet 1927 retient les « usages locaux, loyaux et constants ». Le décret-loi du 30 juillet 1935 crée le Comité national des appellations d'origine, qui devient l'INAO en 1947. Les premières AOC sont reconnues le 15 mai 1936 (Arbois, Cassis, Châteauneuf-du-Pape, Monbazillac, Tavel, Cognac). Mercurey suit par le décret du <b>11 septembre 1936</b> ; ses premiers crus (32 aujourd'hui) sont reconnus à partir de 1943.</li>
+  </ul>
+  <p>Conclusion : la règle « un Mercurey rouge est du pinot noir » est réglementaire depuis 1936, mais elle ne fait qu'écrire un choix vieux de six siècles. Un vigneron de Mercurey peut planter de la syrah ; son vin n'aura simplement pas droit au nom.</p>
+  <p class="muted" style="font-size:.8rem">Sources : INAO, <a href="https://www.inao.gouv.fr/produit/mercurey-blanc-23382" target="_blank" rel="noopener">fiche Mercurey</a> ; <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-84e3b2df-7c1c-489f-8058-fc3b3babba25/telechargement" target="_blank" rel="noopener">cahier des charges de l'AOC Mercurey</a> (BO du ministère de l'Agriculture, 11 septembre 2025), chapitres I, V, VI, VIII, IX et X ; <a href="https://www.legifrance.gouv.fr/eli/arrete/2025/9/1/AGRT2519864A/jo/texte" target="_blank" rel="noopener">arrêté du 1ᵉʳ septembre 2025</a> ; INAO, <a href="https://www.inao.gouv.fr/histoire-1905-1935" target="_blank" rel="noopener">histoire 1905-1935</a> et <a href="https://www.inao.gouv.fr/histoire-1935-1970" target="_blank" rel="noopener">1935-1970</a>.</p>
+
+  <h3 id="vn-etiquette" class="ag-part">14. Lire une étiquette, le millésime</h3>
+  <p>L'appellation (AOC, ou AOP au niveau européen) fixe la zone, les cépages, le rendement et les règles de production. Plus la zone nommée est petite, plus le vin est censé être typé et cher.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Niveau</th><th>Bourgogne</th><th>Bordeaux</th></tr></thead><tbody>
+    <tr><td>Régional</td><td>Bourgogne rouge</td><td>Bordeaux, Bordeaux supérieur</td></tr>
+    <tr><td>Sous-région, village</td><td>Mercurey, Gevrey-Chambertin</td><td>Médoc, puis communes : Pauillac, Margaux</td></tr>
+    <tr><td>Supérieur</td><td>Premier cru (un climat classé)</td><td>Crus bourgeois, crus classés de 1855</td></tr>
+    <tr><td>Sommet</td><td>Grand cru (Chambertin, Montrachet)</td><td>Premiers grands crus classés</td></tr>
+  </tbody></table></div>
+  <p>« Vieilles vignes » n'est pas une mention réglementée. Elle désigne en général des ceps de plus de 30 à 50 ans, qui donnent moins de raisins, mais plus concentrés.</p>
+  <p><b>Le millésime</b> est la météo d'une année. Une année chaude donne des vins mûrs, ronds, accessibles jeunes. Une année fraîche donne des vins plus tendus, souvent meilleurs en garde. Plus le climat de la région est frais, plus le millésime compte (chapitre 3) : il pèse plus en Bourgogne qu'en Languedoc.</p>
+
+  <!-- ===================================================================== IV -->
+  <h2 id="vn-partie5" class="cr-partie">IV. Déguster</h2>
+
+  <h3 id="vn-methode" class="ag-part">15. La méthode en quatre étapes</h3>
+  <p>Une dégustation suit toujours le même ordre : regarder, sentir, goûter, conclure. Le but n'est pas de trouver le « bon » arôme, mais de décrire la structure du vin. La structure se mesure ; les arômes s'apprennent avec le temps.</p>
+  <ol>
+    <li><b>L'œil.</b> Pencher le verre au-dessus d'une nappe blanche. Un rouge pâle et translucide évoque un pinot noir ou un gamay ; un rouge opaque, une syrah ou un cabernet (peau épaisse). Un bord orangé ou tuilé indique un vin évolué.</li>
+    <li><b>Le premier nez</b>, verre immobile : les arômes les plus volatils.</li>
+    <li><b>Le deuxième nez</b>, après avoir fait tourner le verre : l'oxygène libère le reste. Classer ce qu'on sent dans les trois familles ci-dessous.</li>
+    <li><b>La bouche</b>, une petite gorgée gardée 5 à 10 secondes : l'attaque (première impression, souple ou vive), le milieu (corps et tanins), la finale (combien de secondes le goût reste après avoir avalé). La longueur de la finale est le meilleur indicateur de qualité.</li>
+  </ol>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Famille d'arômes</th><th>D'où ils viennent</th><th>Exemples</th></tr></thead><tbody>
+    <tr><td><b>Primaires</b></td><td>Le raisin lui-même (chapitre 2)</td><td>Fruits, fleurs, végétal (poivron, buis), minéral (pierre à fusil)</td></tr>
+    <tr><td><b>Secondaires</b></td><td>La fermentation (chapitre 5)</td><td>Brioche, levure, beurre (malolactique), banane (macération carbonique)</td></tr>
+    <tr><td><b>Tertiaires</b></td><td>L'élevage et le vieillissement</td><td>Vanille, toasté, cuir, sous-bois, champignon, tabac, noix, miel</td></tr>
+  </tbody></table></div>
+
+  <h3 id="vn-structure" class="ag-part">16. La structure et l'équilibre</h3>
+  <p>Cinq paramètres, à noter de 1 à 5. Chacun renvoie à une cause de la partie I : déguster, c'est remonter le modèle à l'envers.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Paramètre</th><th>Comment le sentir</th><th>Ce qu'il indique</th></tr></thead><tbody>
+    <tr><td><b>Acidité</b></td><td>On salive sur les côtés de la langue</td><td>Climat frais, nuits fraîches (acide malique conservé), aptitude à vieillir</td></tr>
+    <tr><td><b>Tanins</b></td><td>Les gencives et les dents s'assèchent, comme après un thé fort</td><td>Cépage à peau épaisse, macération longue, bois</td></tr>
+    <tr><td><b>Alcool</b></td><td>Une chaleur dans la gorge</td><td>Climat chaud, raisins très mûrs (beaucoup de sucre)</td></tr>
+    <tr><td><b>Sucre</b></td><td>Une douceur au bout de la langue</td><td>Vin moelleux ou liquoreux ; un sec n'en a pas</td></tr>
+    <tr><td><b>Corps</b></td><td>Le poids en bouche : de l'eau au lait entier</td><td>Concentration, alcool, extraction</td></tr>
+  </tbody></table></div>
+  <p>Un vin est <b>équilibré</b> quand aucun paramètre ne domine. L'acidité compense le sucre ; le fruit compense le tanin. Un vin du nord risque l'excès d'acidité ; un vin du sud, l'excès d'alcool.</p>
+
+  <h3 id="vn-defauts" class="ag-part">17. Les défauts</h3>
+  <p>À reconnaître pour ne pas les prendre pour un style.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Défaut</th><th>Odeur</th><th>Cause</th></tr></thead><tbody>
+    <tr><td><b>Bouchonné</b> (TCA)</td><td>Carton mouillé, cave humide, fruit éteint</td><td>Bouchon contaminé : le vin est à renvoyer</td></tr>
+    <tr><td><b>Oxydé</b></td><td>Pomme blette, noix, couleur brunie</td><td>Trop d'air ; normal pour un vin jaune, pas pour un vin jeune</td></tr>
+    <tr><td><b>Réduit</b></td><td>Œuf, allumette, chou</td><td>Manque d'air : disparaît souvent après 15 minutes en carafe</td></tr>
+    <tr><td><b>Brett</b> (<i>Brettanomyces</i>)</td><td>Écurie, sueur de cheval, pansement</td><td>Levure parasite ; à petite dose, certains l'acceptent</td></tr>
+    <tr><td><b>Acidité volatile</b></td><td>Vinaigre, vernis à ongles</td><td>Bactéries acétiques</td></tr>
+  </tbody></table></div>
+
+  <h3 id="vn-service" class="ag-part">18. Service et accords</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Type de vin</th><th>Température</th><th>Aération</th></tr></thead><tbody>
+    <tr><td>Effervescent</td><td>6-8 °C</td><td>Aucune</td></tr>
+    <tr><td>Blanc léger, rosé</td><td>8-10 °C</td><td>Aucune</td></tr>
+    <tr><td>Blanc de garde (Meursault)</td><td>11-13 °C</td><td>Facultative</td></tr>
+    <tr><td>Rouge léger (Beaujolais, pinot noir)</td><td>14-16 °C</td><td>15 à 30 min dans le verre</td></tr>
+    <tr><td>Rouge puissant (Bordeaux, Rhône)</td><td>16-18 °C</td><td>1 h en carafe s'il est jeune</td></tr>
+  </tbody></table></div>
+  <p>Un vin servi trop chaud paraît alcooleux et lourd. En hiver, une pièce chauffée est déjà trop chaude pour un rouge.</p>
+  <p><b>Accords : trois règles suffisent au début.</b></p>
+  <ol>
+    <li><b>Même poids.</b> Un plat léger avec un vin léger, un plat riche avec un vin corsé.</li>
+    <li><b>L'acidité coupe le gras.</b> Un blanc vif avec un fromage ou une friture, un Chinon avec une charcuterie.</li>
+    <li><b>Le tanin aime la protéine et le gras</b>, pas le poisson ni le sucre. Une côte de bœuf avec un Bordeaux plutôt qu'avec un Beaujolais.</li>
+  </ol>
+  <p>En cas de doute, l'accord régional marche presque toujours : bœuf bourguignon et pinot noir de Bourgogne, choucroute et riesling, huîtres et muscadet, comté et vin jaune.</p>
+
+  <p class="muted" style="font-size:.8rem;margin-top:24px"><b>Sources principales.</b> INAO : <a href="https://www.inao.gouv.fr/produit/mercurey-blanc-23382" target="_blank" rel="noopener">fiche Mercurey</a>, <a href="https://www.inao.gouv.fr/histoire-1905-1935" target="_blank" rel="noopener">histoire 1905-1935</a>, <a href="https://www.inao.gouv.fr/histoire-1935-1970" target="_blank" rel="noopener">histoire 1935-1970</a>, fiches <a href="https://www.inao.gouv.fr/produit/chateauneuf-du-pape-rouge-8937" target="_blank" rel="noopener">Châteauneuf-du-Pape</a>, <a href="https://www.inao.gouv.fr/produit/pauillac-24316" target="_blank" rel="noopener">Pauillac</a>, <a href="https://www.inao.gouv.fr/produit/margaux-17485" target="_blank" rel="noopener">Margaux</a>, <a href="https://www.inao.gouv.fr/produit/saint-emilion-grand-cru-17448" target="_blank" rel="noopener">Saint-Émilion grand cru</a>, <a href="https://www.inao.gouv.fr/produit/champagne-21054" target="_blank" rel="noopener">Champagne</a>. Ministère de l'Agriculture : <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-84e3b2df-7c1c-489f-8058-fc3b3babba25/telechargement" target="_blank" rel="noopener">cahier des charges de l'AOC Mercurey</a> (2025). BIVB : <a href="https://www.vins-bourgogne.fr/vignerons-savoir-faire/une-histoire-d-age/plongez-au-coeur-de-l-histoire-des-vins-de-bourgogne,2401,9246.html" target="_blank" rel="noopener">histoire des vins de Bourgogne</a>. G. V. Jones, « Climate and terroir: impacts of climate variability and change on wine », in <i>Fine Wine and Terroir</i>, Geoscience Canada, 2006. A. Nesbitt et al., <a href="https://oeno-one.eu/article/view/5398" target="_blank" rel="noopener">OENO One, 2022</a>. T. Labbé et al., <a href="https://cp.copernicus.org/articles/15/1485/2019/" target="_blank" rel="noopener">Climate of the Past, 2019</a>. A. Pons et al., <a href="https://oeno-one.eu/article/view/1868" target="_blank" rel="noopener">OENO One, 2017</a>. C. Drop et al., <a href="https://oeno-one.eu/article/view/10063" target="_blank" rel="noopener">OENO One, 2026</a>.</p>
+</section>
+
+<section id="fromage" class="panel">
+  <div class="panel-head"><h2>Le fromage expliqué à un ingénieur : du lait à la cave <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Un fromage, c'est du lait dont on a retiré l'eau, puis qu'on a confié à des microbes. Toutes les familles sortent du même procédé ; ce qui change, c'est le réglage de quelques curseurs : combien d'eau on retire, à quelle température, quels microbes on laisse travailler, et combien de temps. Et comme pour le vin, le lieu explique les réglages.</p>
+
+  <h2 id="fr-partie1" class="cr-partie">I. Le procédé : un seul procédé, quelques réglages</h2>
+
+  <h3 id="fr-modele" class="ag-part">1. Le modèle : du lait à un gel, puis on retire l'eau</h3>
+  <p>Le lait est surtout de l'eau (près de 90 %), avec des protéines (les caséines), de la matière grasse et du sucre (le lactose). Pour faire du fromage, on fait coaguler les caséines en un gel qui emprisonne la matière grasse, puis on chasse l'eau, qui part sous forme de petit-lait.</p>
+  <div id="fr-flux" class="chart"></div>
+  <p>Deux façons de faire cailler le lait :</p>
+  <ul>
+    <li><b>La présure</b>, une enzyme tirée de l'estomac du veau, coupe les caséines : le gel se forme vite, il est souple et élastique. C'est la base des pâtes pressées et des pâtes molles.</li>
+    <li><b>L'acidité</b> : des bactéries lactiques transforment le lactose en acide lactique, qui fait précipiter les caséines. Le caillage est lent, le caillé fragile. C'est la technique la plus courante pour les fromages de chèvre fermiers (<a href="https://hal.inrae.fr/hal-02629259" target="_blank" rel="noopener">INRAE, projet LACTAFF, 2018</a>).</li>
+  </ul>
+  <p><b>Le curseur principal est l'eau.</b> Moins il reste d'eau, plus le fromage est ferme, se conserve longtemps et peut être fabriqué en grand format. Plus il en reste, plus il est souple, et plus il doit être mangé vite.</p>
+
+  <h3 id="fr-familles" class="ag-part">2. Les familles : où l'on règle les curseurs</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Famille</th><th>Ce qu'on fait</th><th>Résultat</th><th>Exemples AOP</th></tr></thead><tbody>
+    <tr><td><b style="color:#7c2d12">Pâte pressée cuite</b></td><td>On chauffe le caillé pour lui faire perdre son eau, on le presse, on affine des mois</td><td>Grande meule dure, qui se garde et voyage</td><td>Comté (40 kg, au moins 4 mois), Beaufort (au moins 5 mois), Abondance</td></tr>
+    <tr><td><b style="color:#d97706">Pâte pressée non cuite</b></td><td>On presse le caillé sans le chauffer</td><td>Pâte souple à ferme, meule moyenne</td><td>Saint-Nectaire, Cantal, Salers, Reblochon, Morbier, Ossau-Iraty</td></tr>
+    <tr><td><b style="color:#64748b">Pâte molle, croûte fleurie</b></td><td>Peu égoutté, moulé sans presser ; une moisissure blanche couvre la croûte</td><td>Pâte coulante, croûte duvet blanc, affinage de quelques semaines</td><td>Camembert de Normandie, Brie de Meaux (au moins 4 semaines), Chaource, Neufchâtel</td></tr>
+    <tr><td><b style="color:#dc2626">Pâte molle, croûte lavée</b></td><td>Peu égoutté ; on lave régulièrement la croûte pendant l'affinage, en milieu humide</td><td>Croûte orangée, goût puissant</td><td>Munster, Époisses, Langres, Maroilles, Livarot, Pont-l'Évêque, Mont d'Or</td></tr>
+    <tr><td><b style="color:#2563eb">Pâte persillée</b></td><td>On ajoute une moisissure bleue (<i>Penicillium roqueforti</i>), qui se développe dans la pâte</td><td>Veines bleu-vert, goût piquant</td><td>Roquefort (au moins 90 jours), Bleu d'Auvergne, Fourme d'Ambert, Bleu de Gex</td></tr>
+    <tr><td><b style="color:#16a34a">Pâte lactique (chèvres)</b></td><td>Caillage lent par l'acidité, petits moules</td><td>Petit format, pâte fine, croûte de levures ou de moisissures</td><td>Sainte-Maure, Valençay, Selles-sur-Cher, Crottin, Pélardon, Picodon, Rocamadour</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Durées d'affinage minimales et formats : fiches des AOP de l'<a href="https://www.inao.gouv.fr/rechercher-un-produit" target="_blank" rel="noopener">INAO</a>.</p>
+
+  <h3 id="fr-microbes" class="ag-part">3. La croûte : des microbes qu'on élève</h3>
+  <p>L'affinage n'est pas un simple séchage : c'est un élevage. Des bactéries, des levures et des moisissures digèrent lentement les protéines et les graisses, ce qui crée les arômes et assouplit la pâte. Le fromager choisit ses microbes par les conditions de la cave :</p>
+  <ul>
+    <li><b>Une cave sèche et fraîche</b> favorise les moisissures blanches (croûte fleurie) ou une croûte naturelle qui sèche.</li>
+    <li><b>Une cave humide, et une croûte lavée</b> à l'eau salée, favorisent des bactéries orangées : c'est la croûte du Munster, née d'un savoir-faire d'affinage « en conditions humides » imposé par le climat des Vosges (<a href="https://www.inao.gouv.fr/rechercher-un-produit?search_api_fulltext=Munster" target="_blank" rel="noopener">INAO</a>).</li>
+    <li><b>Une cave naturelle ventilée</b> : à Roquefort-sur-Soulzon, les caves sont creusées dans des éboulis calcaires et aérées par des fissures naturelles, les « fleurines », qui entretiennent l'humidité et la fraîcheur où le <i>Penicillium roqueforti</i> se développe (INAO). Le fromage dépend ici de la géologie, comme le vin.</li>
+    <li><b>Les chèvres fermiers</b> portent une couverture de surface dominée soit par une levure (<i>Geotrichum</i>), soit par une moisissure (<i>Penicillium</i>), selon les conditions de leur hâloir (INRAE, LACTAFF).</li>
+  </ul>
+
+  <h2 id="fr-partie2" class="cr-partie">II. Le lieu : pourquoi tel fromage ici</h2>
+
+  <h3 id="fr-carte-ch" class="ag-part">4. La carte des fromages AOP</h3>
+  <p>Colorez par famille, puis par lait : la carte se lit presque comme celle des vins. Cliquez sur un fromage pour sa fiche officielle.</p>
+  <div id="fr-carte-ctl" style="margin:8px 0"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:999 1 520px;min-width:0"><div id="fr-carte" class="chart" style="border:1px solid var(--line);border-radius:12px;overflow:hidden"></div></div><div id="fr-fiche" class="callout small" style="margin:0;flex:1 1 260px;min-width:0;max-height:620px;overflow:auto"></div></div>
+  <p class="muted" style="font-size:.8rem">Fromages AOP : fiches produits de l'INAO (<code>scripts/build_fromages.py</code>). Les points sont placés au centre du département principal de chaque appellation, pas sur l'aire exacte.</p>
+
+  <h3 id="fr-lois" class="ag-part">5. Trois lois de la carte</h3>
+  <ol>
+    <li><b>En montagne, de grosses meules qui se gardent.</b> Le lait d'été est abondant, l'hiver est long, et le village est loin du marché : il faut un fromage qui se conserve et voyage. D'où les meules de 40 kg du Comté, dont la grande taille « s'explique par la nécessité historique de produire un fromage qui se conserve et apte à voyager » (INAO), et celles du Beaufort. Le lait de plusieurs fermes est mis en commun dans les « fruitières », les coopératives de village du Jura.</li>
+    <li><b>Près des villes, des pâtes molles vendues vite.</b> Une pâte molle se garde quelques semaines : il faut un marché proche. Le Brie se vendait au marché de Meaux aux affineurs parisiens (INAO) ; la Normandie, herbagère et proche de Paris, a ses trois pâtes molles (Camembert, Livarot, Pont-l'Évêque).</li>
+    <li><b>Sur les terres sèches, des chèvres et des brebis.</b> Là où l'herbe est rare (Centre-Ouest, Causses, Provence, Corse), on élève des animaux sobres. Le Centre-Ouest et la Loire sont le pays des chèvres ; les Causses, celui des brebis de race Lacaune, dont le lait fait le Roquefort.</li>
+  </ol>
+  <p>Comme pour le vin (chapitre 3 de l'article sur le vin), ce n'est pas une théorie : c'est le résultat de siècles d'essais, que l'appellation a ensuite écrits dans un cahier des charges.</p>
+
+  <h2 id="fr-partie3" class="cr-partie">III. L'histoire et les appellations</h2>
+
+  <h3 id="fr-histoire" class="ag-part">6. De Roquefort à aujourd'hui</h3>
+  <p><b>Roquefort est le premier fromage reconnu en appellation d'origine, en 1925</b>, dix ans avant la création du Comité national des appellations d'origine pour les vins (INAO). Suivent le Bleu de Gex (1935), le Comté (1952), le Saint-Nectaire (1955), le Cantal (1956). Les fromages de chèvre arrivent surtout à partir des années 1970 à 2000.</p>
+  <div id="fr-frise" class="chart"></div>
+  <div class="legend-row" id="fr-frise-legend"></div>
+  <ul>
+    <li><b>Une technique qui voyage.</b> Au XVIIᵉ siècle, des fromagers suisses apportent en Savoie la technique du gruyère ; le Beaufort en est né. Vers 1960, sa production déclinait ; des agriculteurs l'ont sauvée en créant des coopératives (INAO).</li>
+    <li><b>Le poids des AOP.</b> Le Comté est la plus grosse appellation fromagère de France, avec plus de 60 000 tonnes vendues par an, fabriquées dans 150 fruitières de village, avec un lait collecté dans un cercle de 25 km autour de chacune (INAO).</li>
+    <li><b>Un nom ou un lieu.</b> Le mot « camembert » est devenu générique : n'importe qui peut en fabriquer. Seul le « Camembert de Normandie » est une appellation, au lait cru, avec au moins la moitié de vaches de race normande qui pâturent six mois par an (INAO).</li>
+  </ul>
+  <p class="muted" style="font-size:.8rem">Années de première reconnaissance données par les fiches de l'INAO ; les fromages dont la fiche ne donne pas d'année ne figurent pas sur la frise.</p>
+
+  <h2 id="fr-partie4" class="cr-partie">IV. Choisir et déguster</h2>
+
+  <h3 id="fr-deguster" class="ag-part">7. Lire, servir, associer</h3>
+  <ul>
+    <li><b>Lire l'étiquette</b> : le nom de l'appellation garantit le lieu, le lait et la méthode ; « lait cru » signifie que le lait n'a pas été chauffé, ce qui conserve ses microbes et donc des arômes plus variés.</li>
+    <li><b>Servir</b> : sortir le fromage du réfrigérateur une heure avant ; froid, il n'a presque pas de goût.</li>
+    <li><b>L'ordre d'un plateau</b> : du plus doux au plus fort, chèvre frais et pâtes pressées jeunes d'abord, croûtes lavées et bleus à la fin.</li>
+    <li><b>Associer</b> : la règle régionale de l'article sur le vin marche aussi ici, comté et vin jaune par exemple. Un bleu puissant aime un vin doux, dont le sucre équilibre le sel.</li>
+  </ul>
+</section>
+
+<section id="pain" class="panel">
+  <div class="panel-head"><h2>Le pain expliqué à un ingénieur : farine, eau, sel et microbes <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Le pain est le cousin de la bière : de l'amidon de céréale, de l'eau et une levure. Mais au lieu de dissoudre les sucres dans un liquide, on enferme le gaz de la fermentation dans une pâte élastique, puis on la cuit. Quatre ingrédients, trois transformations : le gluten, la fermentation, la cuisson.</p>
+
+  <h2 id="pa-partie1" class="cr-partie">I. Ce qui se passe dans la pâte</h2>
+
+  <h3 id="pa-modele" class="ag-part">1. Le modèle : un ballon qui se gonfle, puis se fige</h3>
+  <p>La farine de blé contient surtout de l'amidon, et des protéines qui, mouillées et travaillées, s'accrochent les unes aux autres : c'est le <b>gluten</b>. Il forme un réseau élastique, comme la paroi d'un ballon. La levure produit du gaz carbonique, que ce réseau retient : la pâte gonfle. À la cuisson, la chaleur dilate le gaz, l'amidon se gélifie et fige la mie, et la surface brunit en croûte.</p>
+  <div id="pa-flux" class="chart"></div>
+  <ul>
+    <li><b>Sans gluten, pas de mie alvéolée.</b> Le seigle, le riz ou le sarrasin forment un réseau faible ou nul : leurs pains sont denses.</li>
+    <li><b>Le sel</b> donne du goût, mais aussi de la tenue au réseau de gluten et ralentit un peu la fermentation.</li>
+    <li><b>La croûte</b> est la seule partie qui dépasse 100 °C : l'eau de la mie l'empêche de chauffer davantage. C'est là que se forment les arômes grillés, par les mêmes réactions que dans une viande saisie.</li>
+  </ul>
+
+  <h3 id="pa-levain" class="ag-part">2. Levure ou levain : une espèce ou une communauté</h3>
+  <p><b>La levure de boulanger</b> est une seule espèce, <i>Saccharomyces cerevisiae</i>, la même que celle du vin et de la bière, cultivée en usine. Elle est rapide et régulière. <b>Le levain</b> est un mélange de farine et d'eau qu'on entretient en le nourrissant : une communauté sauvage. Les bactéries y sont dix à cent fois plus nombreuses que les levures ; elles produisent des acides lactique et acétique, qui donnent au pain son goût acidulé et l'aident à se conserver, tandis que les levures font le gaz (<a href="https://espace-sciences.org/sciences-ouest/338/dossier/le-monde-des-pains-au-levain" target="_blank" rel="noopener">Espace des sciences, d'après INRAE, 2017</a>).</p>
+  <p>On trouve dans la plupart des levains français la bactérie <i>Lactobacillus sanfranciscensis</i>, et, à côté de la levure classique, des levures du genre <i>Kazachstania</i> ; les chercheurs en ont découvert deux espèces nouvelles dans des levains d'artisans. Ils étudient même s'il existe un « terroir du pain », selon la variété de blé (Espace des sciences, 2017).</p>
+
+  <h2 id="pa-partie2" class="cr-partie">II. La farine et la loi</h2>
+
+  <h3 id="pa-types" class="ag-part">3. Lire un type de farine</h3>
+  <p>Le chiffre d'une farine (T55, T65…) mesure ses <b>cendres</b> : ce qu'il reste quand on la brûle, c'est-à-dire les minéraux, surtout présents dans l'enveloppe du grain, le son. Plus le chiffre est élevé, plus la farine garde d'enveloppe : plus elle est bise, riche en fibres et en minéraux, et moins elle lève.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Type</th><th>Cendres (% de la matière sèche)</th><th>Nom</th><th>Usage</th></tr></thead><tbody>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fbf7ee;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T45</b></td><td>moins de 0,50</td><td>Farine blanche</td><td>Pâtisserie</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#f6efe0;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T55</b></td><td>0,50 à 0,60</td><td>Farine blanche</td><td>Pain courant, biscottes, viennoiseries</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#efe4cc;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T65</b></td><td>0,62 à 0,75</td><td>Farine blanche</td><td>Pain de tradition française</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#dcc9a3;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T80</b></td><td>0,75 à 0,90</td><td>Farine bise</td><td>Pain bis, pain de campagne</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#c2a578;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T110</b></td><td>1,00 à 1,20</td><td>Farine semi-complète</td><td>Pains bis et complets</td></tr>
+    <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#9c7b4f;border:1px solid var(--line);vertical-align:middle;margin-right:6px"></span><b>T150</b></td><td>plus de 1,40</td><td>Farine complète</td><td>Pain complet</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Types définis par l'arrêté du 13 juillet 1963 ; tableau du <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-2d4af2a0-4aa8-4ae2-9182-a99510800702/telechargement" target="_blank" rel="noopener">cahier des charges du Label Rouge LA 05/14</a> (2025).</p>
+
+  <h3 id="pa-loi" class="ag-part">4. Ce que garantit le nom du pain</h3>
+  <ul>
+    <li><b>« Pain de tradition française »</b> : le décret n° 93-1074 du 13 septembre 1993 interdit pour ce nom la surgélation et les additifs (émulsifiants, colorants, conservateurs). Le même décret encadre « pain maison » et « au levain » (<a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE9814.pdf" target="_blank" rel="noopener">réponse du ministère à la question n° 9814, Assemblée nationale</a>).</li>
+    <li><b>Le pain courant</b>, sans mention, peut contenir jusqu'à 14 additifs : acide ascorbique, lécithine de soja, mono- et diglycérides d'acides gras, acides lactique ou acétique contre la mie « filante » (<a href="https://info.agriculture.gouv.fr/boagri/document_administratif-66627156-d9d7-48b6-890e-6493e926e70f/telechargement" target="_blank" rel="noopener">cahier des charges du Label Rouge LA 20/06</a>).</li>
+    <li><b>Ce que la loi ne dit pas</b> : rien sur la qualité nutritionnelle. La plupart des pains sont faits de farine blanche ; des députés demandent un nom qui imposerait une farine T80 au moins, un levain naturel et moins de sel (même question parlementaire).</li>
+  </ul>
+
+  <h2 id="pa-partie3" class="cr-partie">III. En pratique</h2>
+
+  <h3 id="pa-calcul" class="ag-part">5. Le calculateur du boulanger</h3>
+  <p>Les boulangers comptent tout en pourcentage du poids de farine : c'est le « pourcentage du boulanger ». Le réglage clé est l'<b>hydratation</b>, l'eau rapportée à la farine. Plus il y a d'eau, plus la mie est alvéolée, et plus la pâte est difficile à travailler. Commencez vers 65 %, montez par pas de 5 points.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:8px 0">
+    <label>Farine <input type="range" id="pa-farine" min="250" max="2000" step="50" value="500" style="width:160px;vertical-align:middle"> <b id="pa-farine-v"></b></label>
+    <label>Hydratation <input type="range" id="pa-hyd" min="55" max="85" step="1" value="68" style="width:160px;vertical-align:middle"> <b id="pa-hyd-v"></b></label>
+    <label>Ferment <select id="pa-ferm" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"><option value="levure">Levure fraîche</option><option value="levain">Levain liquide</option></select></label>
+  </div>
+  <div id="pa-calc"></div>
+  <p class="muted" style="font-size:.8rem">Repères courants de boulangerie (sel à 1,8 %, levure fraîche à 1,5 %, levain liquide à 30 %), pas une norme ; la farine, la température et le levain changent les durées. Le pain perd environ 15 % de son poids d'eau à la cuisson.</p>
+
+  <h3 id="pa-erreurs" class="ag-part">6. Diagnostiquer son pain</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Ce qu'on voit</th><th>Cause probable</th><th>Correction</th></tr></thead><tbody>
+    <tr><td>Pain plat, qui s'étale</td><td>Pâte trop fermentée, ou trop hydratée pour la force de la farine</td><td>Raccourcir l'apprêt, baisser l'hydratation de 5 points, mieux tendre au façonnage</td></tr>
+    <tr><td>Mie dense et serrée</td><td>Pas assez de fermentation, ou gluten peu développé</td><td>Allonger le pointage, pétrir plus longtemps ou faire des rabats</td></tr>
+    <tr><td>Croûte pâle et molle</td><td>Four pas assez chaud, pas de vapeur</td><td>Préchauffer plus longtemps, mettre de l'eau dans un plat chaud au début de la cuisson</td></tr>
+    <tr><td>Goût fade</td><td>Fermentation trop rapide, pas assez de sel</td><td>Moins de levure et plus de temps (une nuit au froid), vérifier le sel</td></tr>
+    <tr><td>Goût très acide (levain)</td><td>Levain trop vieux ou trop de temps à chaud</td><td>Nourrir le levain plus souvent, raccourcir la fermentation</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:.8rem">Diagnostics courants de boulangerie domestique, donnés comme points de départ.</p>
+</section>
+
+<section id="cuisine" class="panel">
+  <div class="panel-head"><h2>La cuisine expliquée à un ingénieur : comprendre plutôt que suivre <span class="geo-fixed">France</span></h2></div>
+  <p class="lead">Une recette est une solution particulière ; la cuisine est le problème général. Derrière les milliers de recettes, il y a une poignée de décisions (quel produit, quelle chaleur, quel assaisonnement) et une poignée de phénomènes physiques (l'eau qui s'évapore, les protéines qui coagulent, l'amidon qui gonfle, les sucres qui brunissent). Cet article donne la carte d'ensemble, pour lire n'importe quelle recette et savoir quoi corriger.</p>
+  <ul class="mo-ul cr-toc">
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie1"><b>I. Le modèle et la chaleur</b></a> : 1. une recette en six décisions · 2. le thermomètre · 3. les modes de cuisson</li>
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie2"><b>II. Les ingrédients et les fondamentaux</b></a> : 4. les ingrédients · 5. les sauces · 6. les pâtes de base</li>
+    <li class="cr-toc-p"><a href="#cuisine" data-cu="cu-partie3"><b>III. Goûter, comprendre, progresser</b></a> : 7. assaisonner · 8. la cuisine française · 9. lire une recette, progresser</li>
+  </ul>
+
+  <h2 id="cu-partie1" class="cr-partie">I. Le modèle et la chaleur</h2>
+
+  <h3 id="cu-modele" class="ag-part">1. Une recette, c'est six décisions</h3>
+  <p>Toute recette répond, souvent sans le dire, aux mêmes six questions. Les repérer, c'est comprendre la recette et pouvoir la changer.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Décision</th><th>La question</th><th>Exemple : un bœuf bourguignon</th></tr></thead><tbody>
+    <tr><td><b>1. Le produit</b></td><td>De quoi est-il fait : eau, protéines, collagène, amidon, fibres, gras ?</td><td>Un morceau riche en collagène (paleron, joue) : dur cru, fondant après une longue cuisson</td></tr>
+    <tr><td><b>2. La chaleur</b></td><td>Quelle température, sèche ou humide, combien de temps ?</td><td>Saisir à feu vif (croûte), puis mijoter longtemps sous l'ébullition (fondre le collagène)</td></tr>
+    <tr><td><b>3. Le sel</b></td><td>Quand et combien ?</td><td>Au début sur la viande, puis à la fin après réduction</td></tr>
+    <tr><td><b>4. Le gras</b></td><td>Pour saisir, pour porter les arômes, pour lier ?</td><td>Lardons et un peu d'huile pour saisir</td></tr>
+    <tr><td><b>5. L'acide et les arômes</b></td><td>Qu'est-ce qui équilibre et parfume ?</td><td>Le vin rouge (acide et tanins), l'oignon, le thym, le laurier</td></tr>
+    <tr><td><b>6. La liaison</b></td><td>Comment la sauce prend-elle du corps ?</td><td>La farine du début, puis la gélatine du collagène, puis la réduction</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-thermo-ch" class="ag-part">2. Le thermomètre de la cuisine</h3>
+  <p>Cuire, c'est faire monter la température d'un aliment jusqu'à ce que quelque chose change. Presque tout se joue entre 60 et 180 °C. Survolez les points : les points pleins sont des mesures publiées, les points pointillés des ordres de grandeur.</p>
+  <div id="cu-thermo" class="chart"></div>
+  <ul>
+    <li><b>Les protéines prennent par paliers.</b> Dans le blanc d'œuf, chaque protéine coagule à sa température : vers 63 °C pour la plus fragile, 74 °C, puis 85 °C pour l'ovalbumine, qui fait plus de la moitié du blanc. D'où l'œuf parfait cuit longtemps à 63-65 °C : blanc à peine pris, jaune crémeux (<a href="https://hal.inrae.fr/hal-02664566" target="_blank" rel="noopener">Anton et al., « Les ovoproduits », INRA Productions animales, 2010</a>).</li>
+    <li><b>Plus c'est chaud, plus ça sèche.</b> Les protéines de la viande se contractent en cuisant et expulsent leur eau : 21,5 % du poids perdu après 30 min à 70 °C, 31,5 % à 100 °C, 58,2 % à 140 °C (<a href="https://hal.inrae.fr/hal-04661089" target="_blank" rel="noopener">INRAE, Innovations agronomiques, 2013</a>). Une viande tendre se cuit donc vite et pas trop : la cuisson à cœur compte plus que la durée.</li>
+    <li><b>L'eau plafonne à 100 °C.</b> Tant qu'il y a de l'eau, la surface ne dépasse guère 100 °C, et rien ne brunit. Pour une croûte, il faut sécher la surface : éponger la viande, ne pas surcharger la poêle (sinon elle bout dans son jus), chauffer fort.</li>
+    <li><b>Le brunissement, c'est le goût.</b> Au-delà de 140 °C environ, sucres et protéines réagissent ensemble (réactions de Maillard) et créent des centaines d'arômes : croûte du pain, viande saisie, café torréfié. Seul, le sucre caramélise vers 160 à 180 °C.</li>
+  </ul>
+
+  <h3 id="cu-modes-ch" class="ag-part">3. Les modes de cuisson : deux curseurs</h3>
+  <p>Tous les modes de cuisson se placent sur deux axes : la température du milieu, et sa nature (sec ou humide). À gauche, dans l'eau ou la vapeur, on cuit sans croûte et en douceur. À droite, à sec, on obtient une croûte mais on risque de dessécher.</p>
+  <div id="cu-modes" class="chart" style="max-width:860px"></div>
+  <p><b>La règle qui en découle : traiter séparément la surface et le cœur.</b> On saisit à feu vif pour la croûte, puis on finit doucement pour le cœur (viande rôtie, puis repos). Ou l'inverse : cuisson douce, puis coup de chaleur final. Les plats mijotés font la même chose : saisir d'abord, braiser ensuite. Températures : ordres de grandeur de la pratique courante.</p>
+
+  <h2 id="cu-partie2" class="cr-partie">II. Les ingrédients et les fondamentaux</h2>
+
+  <h3 id="cu-ingredients" class="ag-part">4. Les ingrédients, vus par un ingénieur</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Ingrédient</th><th>Ce qui compte</th><th>Ce qu'on en déduit</th></tr></thead><tbody>
+    <tr><td><b>Viande tendre</b> (filet, entrecôte)</td><td>Peu de collagène : la tendreté est déjà là</td><td>Cuisson courte et vive ; le danger est de trop cuire</td></tr>
+    <tr><td><b>Viande à braiser</b> (joue, paleron, jarret)</td><td>Beaucoup de collagène, qui se transforme en gélatine avec le temps, dans l'humide</td><td>Cuisson longue sous l'ébullition ; c'est le temps qui attendrit</td></tr>
+    <tr><td><b>Poisson</b></td><td>Peu de collagène, protéines fragiles</td><td>Cuisson très courte ou douce (pocher, vapeur, unilatéral)</td></tr>
+    <tr><td><b>Œuf</b></td><td>Protéines qui prennent par paliers de 60 à 85 °C ; jaune émulsifiant</td><td>La température fait la texture ; le jaune lie les sauces (mayonnaise, hollandaise)</td></tr>
+    <tr><td><b>Légumes</b></td><td>Fibres et pectine qui ramollissent ; chlorophylle qui ternit à la chaleur longue ou à l'acide</td><td>Verts : eau bouillante salée, cuisson courte, refroidir aussitôt. Racines : départ à l'eau froide</td></tr>
+    <tr><td><b>Féculents</b> (riz, pâtes, pommes de terre, farine)</td><td>L'amidon gonfle et se gélifie dans l'eau chaude</td><td>C'est un épaississant : risotto crémeux, sauce liée à la farine, purée</td></tr>
+    <tr><td><b>Matières grasses</b></td><td>Montent bien plus haut que 100 °C ; portent les arômes</td><td>Saisir, frire, parfumer (beurre noisette), donner du moelleux</td></tr>
+    <tr><td><b>Sel</b></td><td>Renforce les goûts, attire l'eau</td><td>Saler une viande à l'avance la rend plus juteuse ; saler des légumes crus les fait dégorger</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-sauces-ch" class="ag-part">5. Les sauces : cinq mères et deux familles</h3>
+  <p>La cuisine classique française range les sauces en arbre : quelques sauces « mères », dont dérivent des dizaines de « filles » par un ingrédient ajouté. C'est la classification d'Auguste Escoffier, au début du XXᵉ siècle. Apprendre les mères, c'est apprendre toutes les filles.</p>
+  <div id="cu-sauces" class="chart"></div>
+  <p>Derrière l'arbre, deux familles seulement, selon ce qui donne du corps :</p>
+  <ul>
+    <li><b>Les sauces liées</b> : un épaississant gonfle dans le liquide. Le <b>roux</b> (beurre et farine cuits ensemble) apporte l'amidon de la farine ; plus on le cuit, plus il colore et moins il épaissit. Autres liaisons : la fécule, le jaune d'œuf, la réduction (on évapore l'eau), la gélatine d'un fond.</li>
+    <li><b>Les émulsions</b> : des gouttelettes de gras dispersées dans un peu d'eau, tenues par un émulsifiant. Le jaune d'œuf en contient (la lécithine) : c'est le secret de la mayonnaise (froide) et de la hollandaise (chaude, à ne pas trop chauffer sous peine de cuire l'œuf). La vinaigrette, sans émulsifiant, se sépare vite ; une pointe de moutarde la stabilise.</li>
+  </ul>
+
+  <h3 id="cu-pates" class="ag-part">6. Les pâtes de base : gérer le gluten et la vapeur</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Pâte</th><th>Le principe</th><th>Erreur classique</th></tr></thead><tbody>
+    <tr><td><b>Brisée</b> (tartes salées)</td><td>Le beurre enrobe la farine pour <i>limiter</i> le gluten : la pâte reste friable</td><td>Trop la travailler : elle devient élastique et dure</td></tr>
+    <tr><td><b>Sablée</b> (biscuits, tartes sucrées)</td><td>Encore plus de beurre et du sucre : texture qui s'effrite</td><td>Pâte trop chaude, qui colle et se déforme à la cuisson</td></tr>
+    <tr><td><b>Feuilletée</b></td><td>Des centaines de couches de pâte et de beurre ; au four, l'eau de la pâte devient vapeur et soulève chaque couche</td><td>Beurre qui fond pendant le tourage : les couches se mélangent</td></tr>
+    <tr><td><b>À choux</b></td><td>Pâte cuite d'abord (l'amidon gonfle), puis des œufs ; au four, l'eau se vaporise et gonfle une coque creuse</td><td>Ouvrir le four trop tôt : les choux retombent</td></tr>
+    <tr><td><b>À pain</b></td><td>On <i>développe</i> le gluten pour retenir le gaz</td><td>Voir l'article sur le pain</td></tr>
+  </tbody></table></div>
+
+  <h2 id="cu-partie3" class="cr-partie">III. Goûter, comprendre, progresser</h2>
+
+  <h3 id="cu-assaisonner" class="ag-part">7. Assaisonner : goûter, puis corriger</h3>
+  <p>Le geste qui sépare un cuisinier d'un exécutant de recette : goûter à chaque étape et corriger. Cinq leviers, qui se compensent entre eux :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Si c'est…</th><th>Essayer d'ajouter…</th><th>Pourquoi</th></tr></thead><tbody>
+    <tr><td>Fade</td><td>Du sel, par petites pincées</td><td>Le sel renforce tous les autres goûts</td></tr>
+    <tr><td>Lourd, plat, « gras »</td><td>Un acide : citron, vinaigre, vin</td><td>L'acidité réveille et coupe le gras (comme dans les accords mets-vins)</td></tr>
+    <tr><td>Trop acide</td><td>Une pointe de sucre ou de gras (beurre, crème)</td><td>Le sucre et le gras arrondissent</td></tr>
+    <tr><td>Trop salé</td><td>Diluer (plus de liquide, de féculent), de l'acide</td><td>On ne retire pas le sel ; on le dilue ou on le masque un peu</td></tr>
+    <tr><td>Sans relief</td><td>Un peu d'amertume ou de fraîcheur : herbes, zeste, poivre au dernier moment</td><td>Le contraste donne du relief</td></tr>
+  </tbody></table></div>
+
+  <h3 id="cu-france" class="ag-part">8. La cuisine française : un repas, des terroirs</h3>
+  <ul>
+    <li><b>Un patrimoine de l'humanité, mais pas celui qu'on croit.</b> Le 16 novembre 2010, l'UNESCO a inscrit le « repas gastronomique des Français » au patrimoine culturel immatériel : une pratique sociale pour célébrer les moments importants de la vie, le plaisir de bien manger, de bien boire et d'être ensemble. Pas la haute cuisine en tant que telle (<a href="https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28404.pdf" target="_blank" rel="noopener">réponse du ministère de la Culture, Assemblée nationale, question n° 28404</a>).</li>
+    <li><b>Des cuisines régionales qui suivent les produits</b>, comme les vins et les fromages : le beurre et la crème dans l'Ouest et le Nord herbagers, l'huile d'olive en Provence, la graisse de canard dans le Sud-Ouest. Les appellations des vins, des fromages et des volailles en gardent la trace (voir les articles sur le vin, le fromage et le pain).</li>
+  </ul>
+
+  <h3 id="cu-progresser" class="ag-part">9. Lire une recette, et progresser</h3>
+  <p><b>Une grille en cinq questions, à poser à n'importe quelle recette</b> : 1) quel est le produit, et de quoi est-il fait ? 2) que veut-on de la chaleur : une croûte, un cœur tendre, faire fondre du collagène, gonfler de l'amidon ? 3) qu'est-ce qui lie ou épaissit ? 4) où sont le sel, l'acide, le gras ? 5) à quel moment faut-il goûter ? Si une recette ne répond pas, c'est à vous de le faire.</p>
+  <p><b>Dix exercices, un principe chacun.</b> Cochez au fur et à mesure (la progression reste sur cet appareil). <span class="muted" id="cu-parcours-compte"></span></p>
+  <div id="cu-parcours" class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th></th><th>Exercice</th><th>Le principe qu'il enseigne</th></tr></thead><tbody>
+    <tr><td><input type="checkbox" data-k="oeuf" aria-label="Fait"></td><td>Œufs à 3, 6 et 9 minutes</td><td>Les protéines prennent par paliers</td></tr>
+    <tr><td><input type="checkbox" data-k="vinaigrette" aria-label="Fait"></td><td>Vinaigrette, puis mayonnaise</td><td>L'émulsion, et le rôle de l'émulsifiant</td></tr>
+    <tr><td><input type="checkbox" data-k="legumes" aria-label="Fait"></td><td>Haricots verts croquants et verts</td><td>Eau bouillante salée, cuisson courte, refroidissement</td></tr>
+    <tr><td><input type="checkbox" data-k="steak" aria-label="Fait"></td><td>Un steak avec une vraie croûte</td><td>Surface sèche, poêle très chaude, repos</td></tr>
+    <tr><td><input type="checkbox" data-k="bechamel" aria-label="Fait"></td><td>Béchamel, puis gratin</td><td>La liaison à l'amidon (roux)</td></tr>
+    <tr><td><input type="checkbox" data-k="risotto" aria-label="Fait"></td><td>Risotto</td><td>L'amidon qui épaissit, le bouillon ajouté peu à peu</td></tr>
+    <tr><td><input type="checkbox" data-k="poulet" aria-label="Fait"></td><td>Poulet rôti</td><td>Surface et cœur ; la cuisson à cœur, le repos</td></tr>
+    <tr><td><input type="checkbox" data-k="braise" aria-label="Fait"></td><td>Bœuf bourguignon ou daube</td><td>Saisir, puis braiser : le collagène devient gélatine</td></tr>
+    <tr><td><input type="checkbox" data-k="brisee" aria-label="Fait"></td><td>Pâte brisée, tarte</td><td>Limiter le gluten avec le gras</td></tr>
+    <tr><td><input type="checkbox" data-k="caramel" aria-label="Fait"></td><td>Caramel, puis sauce caramel</td><td>Le sucre qui brunit, et la peur du feu</td></tr>
+  </tbody></table></div>
+</section>
+
 <section id="meteo" class="panel">
   <div class="panel-head"><h2>La météo : fronts, nuages, dépressions et vent <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Comment lire le ciel ? Pourquoi la pluie arrive-t-elle avec un front chaud et les averses avec un front froid ? Comment un marin peut-il prévoir le vent en sachant où est la dépression ? Cet article, écrit pour des ingénieurs, explique la mécanique de l'atmosphère aux latitudes moyennes avec les équations et les ordres de grandeur, une maquette 3D d'une dépression et deux simulateurs (ascension d'une particule d'air, vent autour d'une dépression).</p>
@@ -9600,6 +10607,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="capital dechets education emploi inegalites logement sante transports" data-src="societe.js?v=20261118d"></script>
 <script data-lazy="industrie inegalites population" data-src="eco2.js?v=20261118d"></script>
 <script data-lazy="climat" data-src="empreinte.js?v=20261118d"></script>
+<script data-lazy="climat" data-src="climat2.js?v=20261205b"></script>
 <script data-lazy="argent-prive pib repartition" data-src="argentprive.js?v=20261118d"></script>
 <script data-lazy="argent-prive argent-public repartition" data-src="repartition.js?v=20261118d"></script>
 <script data-lazy="patrimoine" data-src="patrimoine.js?v=20261118d"></script>
@@ -9628,9 +10636,15 @@ for snr_db in (10, 15, 20):
 <script data-lazy="climat-physique" data-src="climatviz.js?v=20261118b"></script>
 <script data-lazy="chimie" data-src="chimie.js?v=20261118w"></script>
 <script data-lazy="eau" data-src="eau2.js?v=20261118e"></script>
+<script data-lazy="eau" data-src="eau3.js?v=20261205a"></script>
 <script data-lazy="energie-physique" data-src="energiephys.js?v=20261118b"></script>
 <script data-lazy="telecom" data-src="telecom.js?v=20261118b"></script>
 <script data-lazy="voile" data-src="voile.js?v=20261118b"></script>
+<script data-lazy="vin" data-src="vin.js?v=20261202e"></script>
+<script data-lazy="roches" data-src="pierre.js?v=20261205a"></script>
+<script data-lazy="fromage" data-src="fromage.js?v=20261204a"></script>
+<script data-lazy="pain" data-src="pain.js?v=20261204a"></script>
+<script data-lazy="cuisine" data-src="cuisine.js?v=20261204a"></script>
 <script data-lazy="meteo" data-src="parapente.js?v=20261118b"></script>
 <script data-lazy="nucleaire" data-src="nucleairefr.js?v=20261201a"></script>
 <script data-lazy="nucleaire" data-src="nucleaire.js?v=20261118d"></script>
@@ -9646,6 +10660,8 @@ for snr_db in (10, 15, 20):
 <script data-lazy="agriculture air argent-public biodiversite catastrophes climat foret transition" data-src="env.js?v=20261118d"></script>
 <script data-lazy="agriculture alimentation biodiversite" data-src="agriculture.js?v=20261118d"></script>
 <script data-lazy="agriculture" data-src="rendements.js?v=20261118d"></script>
+<script data-lazy="foret" data-src="foret2.js?v=20261205b"></script>
+<script data-lazy="agriculture" data-src="agro.js?v=20261205b"></script>
 <script data-lazy="logement monnaie" data-src="monnaie.js?v=20261202a"></script>
 <script data-lazy="monnaie" data-src="monnaiecredit.js?v=20261202b"></script>
 <script data-lazy="tdb-eco" data-src="tdb.js?v=20261202b"></script>
@@ -9656,7 +10672,9 @@ for snr_db in (10, 15, 20):
 <script data-lazy="capital patrimoine-hist" data-src="patrimoinehist.js?v=20261118d"></script>
 <script data-lazy="industrie" data-src="innovation.js?v=20261118d"></script>
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-<script data-lazy="soussol" data-src="lib/leaflet/leaflet.js"></script>
+<script data-lazy="soussol atlas" data-src="lib/leaflet/leaflet.js"></script>
+<script data-lazy="atlas" data-src="atlas.js?v=20261205b"></script>
+<script data-lazy="sols" data-src="sols.js?v=20261205a"></script>
 <script data-lazy="soussol" data-src="soussol.js?v=20261118d"></script>
 <script data-lazy="simulateur" data-src="histoire.js?v=20261118d"></script>
 <script data-lazy="chimie chomage" data-src="chomage.js?v=20261118d"></script>
