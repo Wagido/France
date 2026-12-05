@@ -2906,25 +2906,25 @@
   }
  ],
  "cereales": {
-  "production": 64241,
-  "import": 6184,
-  "export": 29079,
-  "interieur": 36542,
-  "animaux": 19408,
-  "alimentation": 8439,
-  "semences": 1094,
-  "pertes": 730,
-  "transformation": 3848,
-  "autres": 2956,
-  "moy_prod": 63655,
-  "moy_int": 35018,
-  "moy_animaux": 18072
+  "production": 53553,
+  "import": 6055,
+  "export": 29915,
+  "interieur": 31738,
+  "animaux": 16713,
+  "alimentation": 7852,
+  "semences": 1025,
+  "pertes": 585,
+  "transformation": 3805,
+  "autres": 2511,
+  "moy_prod": 60290,
+  "moy_int": 34047,
+  "moy_animaux": 17451
  },
- "cereales_an": 2023,
+ "cereales_an": 2024,
  "autres": [
   {
    "l": "Légumes secs",
-   "taux": 122
+   "taux": 118
   },
   {
    "l": "Oléagineux",
@@ -2932,7 +2932,7 @@
   },
   {
    "l": "Légumes",
-   "taux": 65
+   "taux": 66
   },
   {
    "l": "Fruits",
@@ -2940,7 +2940,7 @@
   }
  ],
  "kcal": {
-  "total": 3490,
-  "animal": 1207
+  "total": 3421,
+  "animal": 1189
  }
 }
