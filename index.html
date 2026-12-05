@@ -6845,7 +6845,7 @@
   <div class="panel-head">
     <h2>Climat : nos émissions et notre empreinte carbone <span class="geo-tag"></span></h2>
   </div>
-  <p class="muted" style="margin:0 0 8px">Deux façons de compter : <a href="#climat" data-to="cl-p1">1. les gaz émis sur le territoire</a> · <a href="#climat" data-to="empreinte">2. l'empreinte carbone, qui ajoute ce que nous importons et retire ce que nous exportons</a></p>
+  <p class="muted" style="margin:0 0 8px">Deux façons de compter : <a href="#climat" data-to="cl-p1">1. les gaz émis sur le territoire</a> · <a href="#climat" data-to="empreinte">2. l'empreinte carbone, qui ajoute ce que nous importons et retire ce que nous exportons</a> · <b>pour l'ingénieur :</b> <a href="#climat" data-to="cl-p3">3. décomposer les émissions</a> · <a href="#climat" data-to="cl-p4">4. la trajectoire 2050</a> · <a href="#climat" data-to="cl-p5">5. le budget carbone</a> · <a href="#climat" data-to="cl-p5b">6. ce que pèsent nos choix</a> · <a href="#climat" data-to="cl-p6">7. le climat de votre ville demain</a></p>
   <h3 id="cl-p1" class="ag-part">1. Ce qui est émis en France</h3>
   <div class="kpis" id="cl-kpis"></div>
   <p class="lead">En millions de tonnes d'équivalent CO₂ (chaque gaz est converti selon son effet sur le réchauffement). Ce sont les émissions produites sur le territoire. Celles des produits importés n'y sont pas (voir la partie 2, l'empreinte carbone), et celles des forêts et des sols sont montrées à part, sous zéro quand elles absorbent du CO₂.</p>
@@ -6875,6 +6875,67 @@
   <p class="muted" id="ec-usage-note" style="font-size:.85rem"></p>
   <h3>Comparer les pays : l'empreinte</h3><div id="ec-cmp" class="chart"></div>
   <p class="muted" style="font-size:.84rem">Eurostat, modèle entrées-sorties mondial FIGARO (env_ac_ghgfp), émissions directes des ménages comprises. Pour la France, le SDES et l'INSEE publient leur propre calcul, très proche (8,2 t contre 8,1 t par habitant en 2024).</p>
+  <h3 id="cl-p3" class="ag-part">3. Pour l'ingénieur : décomposer les émissions</h3>
+  <p class="lead">Pourquoi les émissions de CO₂ de la France ont-elles baissé alors que le pays s'est enrichi ? L'économiste japonais Yoichi Kaya a proposé en 1990 une identité qui sépare les causes.</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">CO₂ = population × <span title="PIB par habitant">PIB/habitant</span> × <span title="énergie consommée par unité de PIB">énergie/PIB</span> × <span title="CO₂ émis par unité d'énergie">CO₂/énergie</span></p>
+  <p>Ce n'est pas une théorie, c'est une identité : les termes se simplifient et l'égalité est toujours vraie. Mais elle dit où agir. Les deux premiers facteurs font monter les émissions (plus d'habitants, plus riches). Seuls les deux derniers peuvent les faire baisser : <b>l'efficacité</b> (produire la même richesse avec moins d'énergie) et la <b>décarbonation</b> (moins de CO₂ par unité d'énergie).</p>
+  <div id="cl-kaya" class="chart"></div>
+  <div id="cl-kaya-leg" style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;margin:4px 0 12px"></div>
+  <p style="margin-bottom:4px"><b>La part de chaque facteur.</b> En logarithmes, les effets s'additionnent : la somme des quatre barres donne la variation des émissions.</p>
+  <div id="cl-kaya-b" class="chart"></div>
+  <p><b>Ce que dit le calcul.</b> Depuis 1990, la population et la richesse par habitant ont poussé les émissions vers le haut. L'économie est devenue beaucoup plus sobre en énergie (désindustrialisation, services, meilleure efficacité), et l'énergie un peu moins carbonée. Le SDES, avec une méthode voisine pour le CO₂ de l'énergie consommée, trouve la même chose de 1990 à 2023 : population +17 %, PIB par habitant +40 %, énergie par unité de PIB −40 %, carbone par unité d'énergie −27 %, au total −27 %.</p>
+  <p>Le contenu carbone de l'énergie française baisse peu, parce que l'électricité était déjà presque décarbonée en 1990 grâce au nucléaire et à l'hydraulique : 19,6 g de CO₂ par kWh produit en 2025 (RTE). Ce qui reste à décarboner, ce sont les usages du pétrole et du gaz : voitures, camions, chauffage, industrie.</p>
+
+  <h3 id="cl-p4" class="ag-part">4. Pour l'ingénieur : la trajectoire jusqu'en 2050</h3>
+  <p class="lead">La France s'est fixé la neutralité carbone en 2050. À quel rythme faut-il baisser ?</p>
+  <ul>
+    <li><b>Où on en est.</b> 359 Mt d'équivalent CO₂ émis sur le territoire en 2025 (estimation provisoire), contre 547 Mt en 1990 : −34 % en 35 ans. La baisse s'est accélérée : −3,2 % par an de 2019 à 2025 (Citepa, 2026).</li>
+    <li><b>L'objectif 2030.</b> La stratégie nationale bas-carbone (SNBC 3, adoptée en juillet 2026) vise au moins −50 % d'émissions brutes par rapport à 1990, soit environ 274 Mt. Il faut pour cela baisser de 5,3 % par an à partir de 2025 : un effort 65 % plus fort que celui de 2019-2025 (Citepa).</li>
+    <li><b>La neutralité en 2050.</b> Les émissions restantes, surtout agricoles, devront être compensées par le puits des forêts et des sols. Or la SNBC 3 n'attend de ce puits qu'environ 23 Mt en 2050 (voir l'onglet <a href="#foret">Forêt</a>). Le CO₂ de l'énergie doit donc presque disparaître. Repère du site : −90 % par rapport à 1990.</li>
+  </ul>
+  <p>Choisissez l'évolution de chaque facteur de Kaya de 2022 à 2050 :</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Population <input type="range" id="cl-p-pop" min="-0.5" max="1" step="0.1" value="0.2" style="width:110px;vertical-align:middle"> <b id="cl-p-pop-v"></b></label>
+    <label>PIB/habitant <input type="range" id="cl-p-pib" min="-1" max="3" step="0.1" value="1" style="width:110px;vertical-align:middle"> <b id="cl-p-pib-v"></b></label>
+    <label>Énergie/PIB <input type="range" id="cl-p-e" min="-5" max="1" step="0.1" value="-2" style="width:110px;vertical-align:middle"> <b id="cl-p-e-v"></b></label>
+    <label>CO₂/énergie <input type="range" id="cl-p-c" min="-15" max="1" step="0.5" value="-3" style="width:110px;vertical-align:middle"> <b id="cl-p-c-v"></b></label>
+  </div>
+  <div id="cl-proj" class="chart"></div>
+  <div id="cl-proj-r"></div>
+  <p class="muted" style="font-size:.78rem">Le calcul porte sur le CO₂ des combustibles fossiles et du ciment (Global Carbon Project, via Our World in Data), le seul gaz que l'identité de Kaya décrit bien. Le méthane et le protoxyde d'azote, surtout agricoles, suivent d'autres logiques (partie 8 de l'onglet <a href="#agriculture" data-to="agr-p7">Agriculture</a>).</p>
+
+  <h3 id="cl-p5" class="ag-part">5. Pour l'ingénieur : le budget carbone</h3>
+  <p class="lead">Le réchauffement dépend presque linéairement de la quantité totale de CO₂ émise depuis le début de l'ère industrielle. On peut donc parler d'un « budget » : ce qu'il reste à émettre avant de dépasser une limite.</p>
+  <p>Selon le Global Carbon Project (repris par le SDES, 2026), il reste à partir de 2026, avec une chance sur deux : <b>170 milliards de tonnes de CO₂</b> pour rester sous +1,5 °C, et <b>1 055 milliards</b> pour rester sous +2 °C. Le monde en émet environ 43 milliards par an (2025, changements d'usage des sols compris).</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <span style="display:inline-flex;gap:6px" id="cl-b-lim"></span>
+    <label>Baisse des émissions mondiales à partir de 2026 <input type="range" id="cl-b-r" min="0" max="15" step="0.5" value="0" style="width:140px;vertical-align:middle"> <b id="cl-b-r-v"></b></label>
+  </div>
+  <div id="cl-budget" class="chart"></div>
+  <div id="cl-budget-r"></div>
+  <p class="muted" style="font-size:.78rem">Une baisse de <i>r</i> % par an, poursuivie indéfiniment, émet au total les émissions actuelles divisées par <i>r</i> : à 5 % par an, vingt années d'émissions actuelles. La part de la France est calculée au prorata de sa population (0,8 % de l'humanité) : c'est une convention parmi d'autres. Si l'on tenait compte des émissions passées, la part de la France serait déjà dépensée.</p>
+
+  <h3 id="cl-p5b" class="ag-part">6. Pour l'ingénieur : ce que pèsent nos choix</h3>
+  <p class="lead">L'empreinte d'un Français est de 8,3 t d'équivalent CO₂ par an (2025), dont 2,1 t pour les déplacements, 1,9 t pour l'alimentation et 1,7 t pour le logement. La SNBC 3 vise 2,3 à 3,1 t en 2050. Que changent nos choix ?</p>
+  <div id="cl-choix" style="display:grid;gap:10px;margin:10px 0"></div>
+  <div id="cl-choix-g" class="chart"></div>
+  <div id="cl-choix-r"></div>
+  <p class="muted" style="font-size:.78rem">Facteurs d'émission de l'ADEME (Base Empreinte et Agribalyse, données du simulateur Impact CO₂, 2026), fabrication des véhicules comprise. Avion : effet des traînées de condensation compris. Chauffage : par m² de logement et par an, pour un logement moyen. Les autres postes (équipements, services publics, achats) ne sont pas comptés ici.</p>
+
+  <h3 id="cl-p6" class="ag-part">7. Où ira le climat de votre ville ?</h3>
+  <p class="lead">Pour préparer le pays, l'État a fixé en 2026 une « trajectoire de réchauffement de référence pour l'adaptation » (TRACC) : +2 °C en 2030, +2,7 °C en 2050 et +4 °C en 2100 en France métropolitaine, par rapport à l'ère préindustrielle.</p>
+  <p>Un réchauffement de quelques degrés semble abstrait. Une façon de le rendre concret : chercher l'endroit qui a <i>aujourd'hui</i> le climat que votre ville aura demain. Le site compare les températures moyennes annuelles de mailles d'environ 50 km (NASA POWER, 2001-2025) ; le réchauffement à ajouter est compté à partir du climat actuel.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Ville <select id="cl-ana-v" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Réchauffement en plus d'aujourd'hui <input type="range" id="cl-ana-t" min="0.5" max="4" step="0.1" value="1.5" style="width:140px;vertical-align:middle"> <b id="cl-ana-t-v"></b></label>
+  </div>
+  <div id="cl-ana" class="chart"></div>
+  <div id="cl-ana-r"></div>
+  <ul>
+    <li>Les niveaux de la TRACC sont comptés depuis l'ère préindustrielle, et une bonne part du réchauffement est déjà là (voir les mesures dans <a href="#climat-physique">Énergie de la Terre et climat</a>). Le curseur ci-dessus ajoute donc le réchauffement à venir au climat d'aujourd'hui. À +4 °C, le ministère résume : Paris aurait le climat de Montpellier, Lyon celui de Rome.</li>
+    <li>À +4 °C, Météo-France prévoit en moyenne 7,7 jours de plus par an au-dessus de 35 °C et des pluies d'été en baisse de 19 %. Les surfaces touchées par la sécheresse seraient multipliées par 3,5 par rapport aux années 1990, et l'enneigement de moyenne montagne réduit de 60 %. Selon le ministère, l'été 2025 « serait considéré comme un été relativement frais » à la fin du siècle.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 3 à 7 : Our World in Data, jeu CO₂ (Global Carbon Project, Energy Institute, Maddison Project, ONU) ; SDES, « Les facteurs d'évolution des émissions de CO₂ liées à la consommation finale d'énergie de 1990 à 2023 », 2026 ; RTE, Bilan électrique 2025 ; Citepa, « Émissions 2024 et 2025 d'après l'inventaire Secten 2026 » ; SDES, Chiffres clés du climat 2026 (émissions, empreinte, budget carbone d'après le Global Carbon Budget) ; ministère de la Transition écologique, SNBC 3 (décret du 16 juillet 2026) et projet de SNBC 3, partie 1 (empreinte 2050) ; Haut Conseil pour le climat, avis sur la SNBC 3, 2026 ; ADEME, Base Empreinte, Agribalyse et simulateur Impact CO₂ ; ministère de la Transition écologique, dossier de presse TRACC, 27 janvier 2026 ; Météo-France, 2024, repris par le SDES ; NASA POWER, climatologie 2001-2025.</p>
 </section>
 
 <section id="catastrophes" class="panel">
@@ -10486,6 +10547,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="capital dechets education emploi inegalites logement sante transports" data-src="societe.js?v=20261118d"></script>
 <script data-lazy="industrie inegalites population" data-src="eco2.js?v=20261118d"></script>
 <script data-lazy="climat" data-src="empreinte.js?v=20261118d"></script>
+<script data-lazy="climat" data-src="climat2.js?v=20261205b"></script>
 <script data-lazy="argent-prive pib repartition" data-src="argentprive.js?v=20261118d"></script>
 <script data-lazy="argent-prive argent-public repartition" data-src="repartition.js?v=20261118d"></script>
 <script data-lazy="patrimoine" data-src="patrimoine.js?v=20261118d"></script>
@@ -10538,7 +10600,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="agriculture air argent-public biodiversite catastrophes climat foret transition" data-src="env.js?v=20261118d"></script>
 <script data-lazy="agriculture alimentation biodiversite" data-src="agriculture.js?v=20261118d"></script>
 <script data-lazy="agriculture" data-src="rendements.js?v=20261118d"></script>
-<script data-lazy="foret" data-src="foret2.js?v=20261205a"></script>
+<script data-lazy="foret" data-src="foret2.js?v=20261205b"></script>
 <script data-lazy="agriculture" data-src="agro.js?v=20261205b"></script>
 <script data-lazy="logement monnaie" data-src="monnaie.js?v=20261202a"></script>
 <script data-lazy="monnaie" data-src="monnaiecredit.js?v=20261202b"></script>
