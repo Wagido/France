@@ -425,6 +425,9 @@ for ((i = 0; i < ${#DEPS[@]}; i += 8)); do
   get "eau/stations_piezo_$((i / 8)).json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/stations?format=json&size=20000&code_departement=$g&date_recherche=2023-01-01&fields=$F"
 done
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
+# Climat : données d'Our World in Data pour la décomposition de Kaya -> scripts/build_kaya.py
+mkdir -p climat
+get climat/owid-co2-data.csv "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv" && python3 -c "import csv;r=list(csv.reader(open(\"climat/owid-co2-data.csv\")));i=r[0].index(\"iso_code\");csv.writer(open(\"climat/owid-co2-data.csv\",\"w\",newline=\"\")).writerows([r[0]]+[x for x in r[1:] if x[i]==\"FRA\" or x[0]==\"World\"])"
 # Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
 B="https://data-api.ecb.europa.eu/service/data"
 get monnaie/credits_menages_fr.csv "$B/BSI/M.FR.N.A.A22+A21+A23.A.1.U2.2250.Z01.E?format=csvdata&detail=dataonly&startPeriod=2003-01"
