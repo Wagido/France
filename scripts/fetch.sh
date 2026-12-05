@@ -417,6 +417,13 @@ mkdir -p eau
 for c in 00487X0015/S1 03128X0011/F 03783X0046/71; do
   get "eau/piezo_${c//\//_}.json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/chroniques?code_bss=$c&size=20000&fields=date_mesure,profondeur_nappe,niveau_nappe_eau"
 done
+# Eau et atlas : stations piézométriques actives (Hub'Eau), par groupes de départements -> scripts/build_nappes_types.py
+F="code_bss,date_fin_mesure,x,y,nb_mesures_piezo,noms_masse_eau_edl,codes_masse_eau_edl,profondeur_investigation,nom_commune,code_departement"
+DEPS=($(printf "%02d " $(seq 1 19) $(seq 21 95)) 2A 2B)
+for ((i = 0; i < ${#DEPS[@]}; i += 8)); do
+  g="$(IFS=,; echo "${DEPS[*]:i:8}")"
+  get "eau/stations_piezo_$((i / 8)).json" "https://hubeau.eaufrance.fr/api/v1/niveaux_nappes/stations?format=json&size=20000&code_departement=$g&date_recherche=2023-01-01&fields=$F"
+done
 get nucleaire/owid_deces_twh.csv "https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh.csv?v=1&csvType=full&useColumnShortNames=false"
 # Monnaie, partie 2 : crédits des banques françaises par destination, bilan des banques, billets et réserves (BCE)
 B="https://data-api.ecb.europa.eu/service/data"

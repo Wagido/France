@@ -6382,7 +6382,7 @@
   <div class="panel-head">
     <h2>Agriculture : peut-on être autonome sans intrants ? <span class="geo-fixed">France</span></h2>
   </div>
-  <p class="muted" style="margin:0 0 8px">Six parties : <a href="#agriculture" data-to="ag-p1">1. ce qu'on cultive</a> · <a href="#agriculture" data-to="agr-p1">2. ce qui fait pousser une plante</a> · <a href="#agriculture" data-to="agr-p2">3. les rendements</a> · <a href="#agriculture" data-to="agr-p3">4. les intrants</a> · <a href="#agriculture" data-to="agr-p4">5. et en bio ?</a> · <a href="#agriculture" data-to="agr-p5">6. nourrir la France sans intrants ?</a></p>
+  <p class="muted" style="margin:0 0 8px">Neuf parties : <a href="#agriculture" data-to="ag-p1">1. ce qu'on cultive</a> · <a href="#agriculture" data-to="agr-p1">2. ce qui fait pousser une plante</a> · <a href="#agriculture" data-to="agr-p2">3. les rendements</a> · <a href="#agriculture" data-to="agr-p3">4. les intrants</a> · <a href="#agriculture" data-to="agr-p4">5. et en bio ?</a> · <a href="#agriculture" data-to="agr-p5">6. nourrir la France sans intrants ?</a> · <b>pour l'ingénieur :</b> <a href="#agriculture" data-to="agr-p6">7. du soleil au grain</a> · <a href="#agriculture" data-to="agr-p7">8. la dose d'azote</a> · <a href="#agriculture" data-to="agr-p8">9. l'eau d'été du maïs</a></p>
   <div class="kpis" id="agr-kpis"></div>
 
   <h3 id="ag-p1" class="ag-part">1. Ce qu'on cultive</h3>
@@ -6548,6 +6548,86 @@
   <div class="callout small" id="agr-sim-txt"></div>
 
   <div class="callout small" id="agr-concl"></div>
+  <h3 id="agr-p6" class="ag-part">7. Pour l'ingénieur : du soleil au grain</h3>
+  <p class="lead">Un champ de blé est une usine solaire. On peut calculer sa production comme celle d'une centrale : l'énergie reçue, multipliée par une suite de rendements.</p>
+  <p>C'est le modèle de l'agronome britannique John Monteith (années 1970), à la base des modèles de culture actuels comme STICS de l'INRAE :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Grain = <i>R</i><sub>g</sub> × 0,48 × <i>ε</i><sub>a</sub> × <i>ε</i><sub>b</sub> × <i>IR</i></p>
+  <ul>
+    <li><i>R</i><sub>g</sub> : le rayonnement solaire reçu pendant la culture (ici de février à juillet), en mégajoules par mètre carré.</li>
+    <li><b>0,48</b> : la part de ce rayonnement que la chlorophylle peut utiliser (la lumière « photosynthétiquement active », du bleu au rouge). Elle varie très peu : 0,48 ± 0,02.</li>
+    <li><i>ε</i><sub>a</sub> : la part de cette lumière que les feuilles absorbent. Faible en hiver, quand le sol est presque nu ; proche du maximum quand le couvert est fermé, en mai. C'est la moyenne sur la saison.</li>
+    <li><i>ε</i><sub>b</sub> : l'efficience de conversion, en grammes de matière sèche par mégajoule absorbé. Environ 2,2 g en moyenne sur le cycle du blé selon la mesure de référence (Gallagher et Biscoe, 1978), davantage dans de bonnes conditions.</li>
+    <li><i>IR</i> : l'indice de récolte, la part de la matière sèche aérienne qui finit dans le grain. Environ la moitié pour un blé moderne ; c'est lui, plus que la biomasse, que la sélection a fait monter.</li>
+  </ul>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Région <select id="agro-lieu" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Lumière absorbée <i>ε</i><sub>a</sub> <input type="range" id="agro-ea" min="0.4" max="0.8" step="0.05" value="0.6" style="width:130px;vertical-align:middle"> <b id="agro-ea-v"></b></label>
+    <label>Efficience <i>ε</i><sub>b</sub> <input type="range" id="agro-eb" min="1.6" max="3" step="0.1" value="2.2" style="width:130px;vertical-align:middle"> <b id="agro-eb-v"></b></label>
+    <label>Indice de récolte <input type="range" id="agro-ir" min="0.35" max="0.55" step="0.01" value="0.5" style="width:130px;vertical-align:middle"> <b id="agro-ir-v"></b></label>
+  </div>
+  <div id="agro-soleil" class="chart" style="min-height:250px"></div>
+  <div id="agro-soleil-r"></div>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>Une usine solaire peu efficace.</b> Un blé convertit à peine 1 % de l'énergie solaire reçue en matière végétale. Le maximum théorique de la photosynthèse est d'environ 4,6 % pour les plantes comme le blé (Zhu, Long et Ort, 2008). Ce qui manque : la lumière tombée sur le sol nu en début de saison, celle que les feuilles ne peuvent pas utiliser à pleine lumière, et la respiration de la plante.</li>
+    <li><b>Le plafond physique.</b> En plein rendement, un blé du nord de la France peut produire au plus environ 23,5 t de matière sèche par hectare. Des essais à Mons-en-Chaussée (Somme) ont mesuré de 17 à 22 t en 1984 (Gosse et al., 1986). Avec un indice de récolte de 0,5, cela fait 85 à 110 quintaux de grain : un champ moyen en France en produit nettement moins (graphique de la partie 3).</li>
+    <li><b>Le plateau depuis 1996.</b> Jusqu'en 1996, le rendement du blé français gagnait 1,2 quintal par hectare et par an. Depuis, il plafonne. Pour l'INRAE et Arvalis (Brisson et al., 2010), la cause principale est le climat : sécheresses à la montaison et coups de chaleur pendant le remplissage du grain, qui réduisent <i>ε</i><sub>b</sub> et l'indice de récolte. Le progrès génétique a continué, mais il ne suffit plus à compenser.</li>
+  </ul>
+
+  <h3 id="agr-p7" class="ag-part">8. Pour l'ingénieur : combien d'azote apporter ?</h3>
+  <p class="lead">L'agriculteur ne choisit pas sa dose d'engrais au hasard. Il fait un bilan, comme un comptable : ce que la plante va prendre, moins ce que le sol lui donnera déjà.</p>
+  <p>C'est la <b>méthode du bilan</b> du COMIFER, imposée dans les zones vulnérables aux nitrates (73 % de la surface agricole en 2021). Simplifiée :</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Dose = <i>b</i> × <i>y</i> − <i>P</i><sub>i</sub> − <i>R</i><sub>i</sub> − <i>M</i><sub>h</sub> − autres apports</p>
+  <ul>
+    <li><i>b</i> × <i>y</i> : le besoin. <i>y</i> est le rendement visé, <i>b</i> l'azote absorbé par quintal de grain : 3 kg pour le blé tendre (de 2,8 à 3,5 selon la variété).</li>
+    <li><i>P</i><sub>i</sub> : l'azote déjà dans la plante à la sortie de l'hiver.</li>
+    <li><i>R</i><sub>i</sub> : le <b>reliquat</b>, l'azote minéral resté dans le sol, que l'on mesure en février en analysant la terre.</li>
+    <li><i>M</i><sub>h</sub> : l'azote que la vie du sol libère en décomposant l'humus pendant la culture. Plus le sol est riche en matière organique, plus il est grand (<a href="#sols">Sols</a>).</li>
+    <li>Autres apports : un précédent de pois ou de luzerne, une prairie retournée, du fumier ou du lisier.</li>
+  </ul>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Rendement visé <input type="range" id="agro-y" min="40" max="110" step="5" value="80" style="width:130px;vertical-align:middle"> <b id="agro-y-v"></b></label>
+    <label><i>P</i><sub>i</sub> <input type="range" id="agro-pi" min="0" max="60" step="5" value="20" style="width:110px;vertical-align:middle"> <b id="agro-pi-v"></b></label>
+    <label><i>R</i><sub>i</sub> <input type="range" id="agro-ri" min="0" max="120" step="5" value="40" style="width:110px;vertical-align:middle"> <b id="agro-ri-v"></b></label>
+    <label><i>M</i><sub>h</sub> <input type="range" id="agro-mh" min="0" max="120" step="5" value="50" style="width:110px;vertical-align:middle"> <b id="agro-mh-v"></b></label>
+    <label>Autres <input type="range" id="agro-au" min="0" max="100" step="5" value="0" style="width:110px;vertical-align:middle"> <b id="agro-au-v"></b></label>
+  </div>
+  <div id="agro-azote" class="chart" style="min-height:0"></div>
+  <div id="agro-azote-r"></div>
+  <p class="muted" style="font-size:.78rem">Les valeurs par défaut de <i>P</i><sub>i</sub>, <i>R</i><sub>i</sub> et <i>M</i><sub>h</sub> sont des exemples. Les vraies se lisent dans les grilles régionales et dans l'analyse de terre. La méthode complète ajoute d'autres termes : azote de l'eau d'irrigation, reliquat laissé à la récolte, etc.</p>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>Les engrais azotés, c'est du gaz naturel.</b> Le procédé Haber-Bosch fixe l'azote de l'air en ammoniac avec de l'hydrogène tiré du gaz. Il consomme au moins 28 GJ par tonne d'ammoniac dans les meilleures usines, environ 41 GJ en moyenne mondiale. L'ammoniac pèse à lui seul près de 2 % de l'énergie finale consommée dans le monde (Agence internationale de l'énergie, 2021).</li>
+    <li><b>Au champ, le protoxyde d'azote pèse plus que l'usine.</b> Une petite part de l'azote apporté s'échappe sous forme de N₂O : 1 % par défaut selon le GIEC (1,6 % pour les engrais de synthèse en climat humide, d'après l'affinement de 2019). C'est peu, mais ce gaz réchauffe 273 fois plus que le CO₂.</li>
+    <li><b>Ce que la plante ne prend pas part ailleurs.</b> En 2020, les sols agricoles français ont reçu en moyenne 52 kg d'azote par hectare de plus que ce que les récoltes ont emporté (Insee). Cet excédent part vers les nappes sous forme de nitrates et vers l'air.</li>
+    <li><b>L'alternative : les légumineuses.</b> Pois, féverole, luzerne, trèfle vivent avec des bactéries qui fixent l'azote de l'air. Elles en tirent de la moitié aux neuf dixièmes de leurs besoins, et en laissent pour la culture suivante. Mais elles couvraient à peine 0,26 million d'hectares de protéagineux en 2022, contre près de 9 millions pour les céréales.</li>
+  </ul>
+
+  <h3 id="agr-p8" class="ag-part">9. Pour l'ingénieur : l'eau d'été du maïs</h3>
+  <p class="lead">Le maïs pousse en été, quand il pleut le moins et que l'air réclame le plus d'eau. D'où l'irrigation, et les conflits autour de l'eau.</p>
+  <p>Le besoin d'une culture se calcule en deux temps, selon la méthode de la FAO (bulletin n° 56) :</p>
+  <ol>
+    <li>L'<b>évapotranspiration de référence</b> <i>ET</i><sub>0</sub> : l'eau qu'évaporerait un gazon bien arrosé. Elle dépend seulement du climat : soleil, chaleur, sécheresse de l'air, vent. Nous l'avons calculée mois par mois pour chaque région, avec la formule de Penman-Monteith.</li>
+    <li>On la multiplie par un <b>coefficient cultural</b> <i>K</i><sub>c</sub> : environ 1,2 pour un maïs en pleine végétation, qui transpire donc plus qu'un gazon.</li>
+  </ol>
+  <p>Le sol sert de tampon : sa <a href="#sols">réserve utile</a> se vide jour après jour. On admet que la plante commence à souffrir quand un peu plus de la moitié de cette réserve est consommée. L'irrigant apporte alors un tour d'eau de 30 mm.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Région <select id="agro-lieu2" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit"></select></label>
+    <label>Réserve utile du sol <input type="range" id="agro-ru" min="40" max="220" step="10" value="120" style="width:130px;vertical-align:middle"> <b id="agro-ru-v"></b></label>
+    <label>Remplie au 1<sup>er</sup> juillet à <input type="range" id="agro-r0" min="20" max="100" step="5" value="60" style="width:110px;vertical-align:middle"> <b id="agro-r0-v"></b></label>
+  </div>
+  <div id="agro-eau" class="chart" style="min-height:0"></div>
+  <div id="agro-eau-r"></div>
+  <p class="muted" style="font-size:.78rem">Simulation jour par jour en juillet et août. Les pluies du mois sont réparties en averses régulières, ce qui est une simplification. Le climat est une moyenne 2001-2020 sur une maille d'environ 50 km : un été sec réclame bien davantage.</p>
+  <p><b>Ce que disent les chiffres nationaux.</b></p>
+  <ul>
+    <li>En 2020, 1,8 million d'hectares étaient irrigués, soit 6,8 % de la surface agricole. Les surfaces équipées pour l'irrigation ont augmenté de 23 % depuis 2010. Le maïs occupe 38 % des surfaces irriguées, le blé 12 %, les légumes et fruits environ 9 % (SDES, 2024).</li>
+    <li>On apporte en moyenne environ 1 900 m³ d'eau par hectare irrigué, soit 190 mm. L'agriculture a prélevé 3,4 milliards de m³ en 2020, 11 % des prélèvements d'eau, dont 92 % pour l'irrigation. Le volume varie de 2,1 à 3,4 milliards de m³ selon les années : il dépend de la sécheresse de l'été.</li>
+    <li>Mais l'eau d'irrigation est presque entièrement évaporée par les plantes : elle ne revient pas à la rivière. C'est pourquoi l'agriculture représente 58 % de l'eau <i>consommée</i> en France, et l'essentiel en été, quand les rivières sont au plus bas (<a href="#eau" data-to="eau-amont">Eau</a>).</li>
+    <li>Les <b>retenues de substitution</b>, ou « bassines », sont des réservoirs remplis en hiver, en pompant dans la nappe ou la rivière, pour irriguer l'été. Elles déplacent le prélèvement vers la saison où l'eau abonde. Leur effet réel sur les nappes et les rivières est discuté au cas par cas. Une mission du Sénat a écarté en 2023 l'idée d'un moratoire.</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 7 à 9 : Monteith J. L., « Climate and the efficiency of crop production in Britain », Phil. Trans. R. Soc. B, 1977 ; Varlet-Grancher C. et al., « Rayonnement solaire absorbé ou intercepté par un couvert végétal », Agronomie, 1989 (part de lumière utile 0,48) ; Gallagher J. N. et Biscoe P. V., « Radiation absorption, growth and yield of cereals », J. Agric. Sci., 1978 ; Gosse G. et al., « Production maximale de matière sèche et rayonnement solaire intercepté par un couvert végétal », Agronomie, 1986 ; Zhu X.-G., Long S. P., Ort D. R., Curr. Opin. Biotechnol., 2008 ; Brisson N. et al., « Why are wheat yields stagnating in Europe? A comprehensive data analysis for France », Field Crops Research, 2010 ; COMIFER, méthode du bilan prévisionnel, et arrêtés régionaux « GREN » (Nouvelle-Aquitaine, annexe céréales à paille) ; Agence internationale de l'énergie, Ammonia Technology Roadmap, 2021 ; GIEC, lignes directrices 2006 affinées en 2019 (facteur d'émission de N₂O) et 6ᵉ rapport (pouvoir de réchauffement 273) ; SDES, « La France face aux neuf limites planétaires », 2023 (azote, zones vulnérables) ; Insee Références, « L'évolution des surplus d'azote et de phosphore », 2024 ; DRAAF Grand Est, Gazote n° 2, 2021 (fixation par les légumineuses) ; FAO, bulletin d'irrigation et de drainage n° 56, 1998 (<i>ET</i><sub>0</sub>, <i>K</i><sub>c</sub>) ; NASA POWER, climatologie 2001-2020 ; SDES, « L'irrigation des surfaces agricoles : évolution entre 2010 et 2020 », 2024 ; Sénat, rapport d'information n° 871 (2022-2023) sur la gestion durable de l'eau.</p>
+
   <p class="muted" style="font-size:.78rem">Sources : FAOSTAT (rendements des cultures 1961-2024, engrais minéraux par élément nutritif, pesticides par catégorie, bilans alimentaires) ; Agreste, enquête Terres labourables (rendements bio et conventionnels 2018-2022) ; repères historiques du rendement du blé : Académie d'agriculture de France, <a href="https://www.academie-agriculture.fr/publications/encyclopedie/reperes/0102r02-evolution-du-rendement-moyen-annuel-du-ble-france-entiere" target="_blank" rel="noopener">évolution du rendement moyen du blé de 1815 à 2024</a>, statistique agricole décennale de 1892 et presse agricole. Les valeurs agronomiques (besoins en azote, en eau, fixation par les légumineuses) sont des ordres de grandeur usuels. Le simulateur est un calcul simple, pas un modèle : il ne tient compte ni des autres cultures, ni des changements de rotation, ni du climat.</p>
 </section>
 
@@ -7602,7 +7682,7 @@
     <li><b>Le climat décide de ce qui mûrit, la roche de ce qui y réussit.</b> La vigne demande un été assez chaud, puis préfère les sols drainés et pauvres ; l'herbe prospère là où il pleut et où le sol reste frais.</li>
     <li><b>L'histoire fige le reste.</b> Beaucoup de terres pourraient porter autre chose : l'absence de vigne en Bretagne ou la place du cidre en Normandie sont des choix anciens, inscrits ensuite dans les appellations.</li>
   </ul>
-  <p class="muted" style="font-size:.78rem">Sources des couches : carte géologique au 1/1 000 000 et au 1/250 000 du BRGM et ombrage du relief, via la Géoplateforme de l'IGN ; sols dominants de France métropolitaine (INRAE, GIS Sol), regroupés en familles et simplifiés par le site ; climat : NASA POWER (réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km) ; vignobles : délimitation parcellaire des AOC viticoles (INAO) ; fromages : INAO, points placés au centre du département ; pierres : BRGM ; nappes : Hub'Eau (BRGM). Les lectures résument les articles liés.</p>
+  <p class="muted" style="font-size:.78rem">Sources des couches : carte géologique au 1/1 000 000 et au 1/250 000 du BRGM et ombrage du relief, via la Géoplateforme de l'IGN ; sols dominants de France métropolitaine (INRAE, GIS Sol), regroupés en familles et simplifiés par le site ; climat : NASA POWER (réanalyse MERRA-2, moyennes 2001-2025, mailles d'environ 50 km) ; vignobles : délimitation parcellaire des AOC viticoles (INAO) ; fromages : INAO, points placés au centre du département ; pierres : BRGM ; occupation du sol : Corine Land Cover 2018 (programme européen Copernicus, diffusé par le SDES et la Géoplateforme), 44 classes, zones d'au moins 25 ha ; nappes : 3 145 piézomètres actifs de Hub'Eau (BRGM, OFB) et leur masse d'eau souterraine. Le type de nappe (alluvions, craie, calcaires, sables et grès, socle, volcans) et son caractère libre ou captif sont déduits par le site du nom officiel de la masse d'eau, qui décrit la roche réservoir. Les lectures résument les articles liés.</p>
 </section>
 
 <section id="chimie" class="panel">
@@ -10393,6 +10473,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="agriculture air argent-public biodiversite catastrophes climat foret transition" data-src="env.js?v=20261118d"></script>
 <script data-lazy="agriculture alimentation biodiversite" data-src="agriculture.js?v=20261118d"></script>
 <script data-lazy="agriculture" data-src="rendements.js?v=20261118d"></script>
+<script data-lazy="agriculture" data-src="agro.js?v=20261205b"></script>
 <script data-lazy="logement monnaie" data-src="monnaie.js?v=20261202a"></script>
 <script data-lazy="monnaie" data-src="monnaiecredit.js?v=20261202b"></script>
 <script data-lazy="tdb-eco" data-src="tdb.js?v=20261202b"></script>
@@ -10404,7 +10485,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="industrie" data-src="innovation.js?v=20261118d"></script>
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
 <script data-lazy="soussol atlas" data-src="lib/leaflet/leaflet.js"></script>
-<script data-lazy="atlas" data-src="atlas.js?v=20261205a"></script>
+<script data-lazy="atlas" data-src="atlas.js?v=20261205b"></script>
 <script data-lazy="sols" data-src="sols.js?v=20261205a"></script>
 <script data-lazy="soussol" data-src="soussol.js?v=20261118d"></script>
 <script data-lazy="simulateur" data-src="histoire.js?v=20261118d"></script>

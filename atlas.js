@@ -1,12 +1,13 @@
 /* Atlas (brouillon) : une seule carte de France, du sous-sol à l'assiette.
    Fonds : géologie (BRGM, tuiles de la Géoplateforme), sols (INRAE simplifié, data/sols_carte.json),
    pluie et température annuelles (NASA POWER, data/climat_atlas.json), relief (IGN).
+   Fond « occupation du sol » : Corine Land Cover 2018 (tuiles et requête WFS au clic, Géoplateforme).
    Calques : vignobles (data/vin_carte.json), fromages AOP (data/fromages.json), pierres (data/pierres.json),
-   nappes suivies (data/nappes.json). Un clic donne la chaîne « roche, sol, climat, production » au point choisi. */
+   types de nappes (data/nappes_types.json, 3 000 piézomètres Hub'Eau) et nappes suivies (data/nappes.json). Un clic donne la chaîne « roche, sol, climat, production » au point choisi. */
 (() => {
 "use strict";
 const $ = s => document.querySelector(s);
-const WMTS = (layer, fmt, tms, style = "normal") => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=${style}&TILEMATRIXSET=${tms}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${fmt}`;
+const WMTS = (layer, fmt, tms, style = "normal") => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=${encodeURIComponent(style)}&TILEMATRIXSET=${tms}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${fmt}`;
 const IGN = '<a href="https://cartes.gouv.fr" target="_blank" rel="noopener">IGN</a>';
 const f0 = v => Math.round(v).toLocaleString("fr-FR"), f1 = v => v.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 
@@ -16,6 +17,7 @@ const calques = {}, actifs = new Set(["vignobles", "fromages"]);
 const FONDS = {
   geologie:    "Géologie",
   sols:        "Sols",
+  occupation:  "Occupation du sol",
   pluie:       "Pluie annuelle",
   temperature: "Température annuelle",
   plan:        "Plan IGN",
@@ -27,8 +29,19 @@ const CALQUES = {
   vignobles: ["Vignobles", "#7c2d12"],
   fromages:  ["Fromages AOP", "#ca8a04"],
   pierres:   ["Pierres de construction", "#e11d48"],
-  nappes:    ["Nappes suivies", "#2563eb"],
+  nappes:    ["Types de nappes", "#2563eb"],
 };
+// Corine Land Cover : nomenclature de niveau 3 (libellés courts) et grands groupes pour la légende
+const CLC = { 111: "Tissu urbain continu", 112: "Tissu urbain discontinu", 121: "Zones industrielles ou commerciales", 122: "Routes et voies ferrées", 123: "Zones portuaires", 124: "Aéroports",
+  131: "Extraction de matériaux", 132: "Décharges", 133: "Chantiers", 141: "Espaces verts urbains", 142: "Équipements sportifs et de loisirs",
+  211: "Terres arables (labours)", 212: "Périmètres irrigués en permanence", 213: "Rizières", 221: "Vignobles", 222: "Vergers et petits fruits", 223: "Oliveraies",
+  231: "Prairies", 241: "Cultures annuelles et permanentes associées", 242: "Mosaïque de cultures et de prairies (bocage)", 243: "Agriculture et espaces naturels mêlés", 244: "Territoires agroforestiers",
+  311: "Forêt de feuillus", 312: "Forêt de conifères", 313: "Forêt mélangée", 321: "Pelouses et pâturages naturels", 322: "Landes et broussailles", 323: "Végétation sclérophylle (garrigue, maquis)", 324: "Forêt et végétation arbustive en mutation",
+  331: "Plages, dunes et sable", 332: "Roches nues", 333: "Végétation clairsemée", 334: "Zones incendiées", 335: "Glaciers et neiges éternelles",
+  411: "Marais intérieurs", 412: "Tourbières", 421: "Marais maritimes", 422: "Marais salants", 423: "Zones intertidales",
+  511: "Cours et voies d'eau", 512: "Plans d'eau", 521: "Lagunes littorales", 522: "Estuaires", 523: "Mers et océans" };
+const CLC_LEG = [["#e6004d", "Villes, routes, industrie"], ["#ffffa8", "Terres arables"], ["#e68000", "Vignes"], ["#e6e64d", "Prairies"], ["#ffe64d", "Mosaïque de cultures, bocage"],
+  ["#80ff00", "Forêts de feuillus"], ["#00a600", "Forêts de conifères"], ["#ccf24d", "Pelouses, landes, garrigues"], ["#a6a6ff", "Zones humides"], ["#00ccf2", "Eau"]];
 const PLUIE = d3.scaleSequential([500, 1600], d3.interpolateBlues).clamp(true);
 const TEMP = d3.scaleSequential([5, 16], d3.interpolateOranges).clamp(true);
 
@@ -89,6 +102,7 @@ function fondTuiles(k) {
     L.tileLayer(WMTS("BRGM_SCAN_F_GEOL1M", "image/jpeg", "PM_0_11"), { pane: "fond", attribution: att, maxZoom: 10, maxNativeZoom: 11, opacity: .75 }),
     L.tileLayer(WMTS("BRGM_SCAN_F_GEOL250", "image/jpeg", "PM_0_14"), { pane: "fond", attribution: att, minZoom: 11, maxZoom: 13, opacity: .75 }),
   ]);
+  if (k === "occupation") return L.tileLayer(WMTS("LANDCOVER.CLC18_FR", "image/png", "PM_0_16", "CORINE Land Cover - France métropolitaine"), { pane: "fond", attribution: "Corine Land Cover 2018 (UE, SDES) via " + IGN, maxZoom: 16, opacity: .75 });
   if (k === "plan") return L.tileLayer(WMTS("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png", "PM_0_19"), { pane: "fond", attribution: "© " + IGN, maxZoom: 19 });
   if (k === "sols") return L.imageOverlay(D.sols.image, D.sols.bornes_latlon, { pane: "fond", opacity: .8, interactive: false, className: "at-pix", attribution: "INRAE, GIS Sol via " + IGN });
   // pluie ou température : mailles de la réanalyse
@@ -105,8 +119,11 @@ function legende() {
     const sc = fond === "pluie" ? PLUIE : TEMP, [a, b] = sc.domain(), u = fond === "pluie" ? " mm/an" : " °C";
     h = `<span style="display:inline-flex;align-items:center;gap:8px">${f0(a)}${u}<i style="display:inline-block;width:160px;height:10px;border-radius:3px;background:linear-gradient(90deg,${d3.range(0, 1.01, .1).map(t => sc(a + t * (b - a))).join(",")})"></i>${f0(b)}${u}</span>`;
   } else if (fond === "geologie") h = `<span class="muted">Couleurs de la carte du BRGM : en gros, rouges et roses = granites et socle ancien ; bleus = calcaires du Jurassique ; verts = craie et terrains du Crétacé ; jaunes et orangés = sables, argiles, calcaires plus récents ; beiges pâles = alluvions. Zoomez pour la carte au 1/250 000.</span>`;
+  else if (fond === "occupation") h = CLC_LEG.map(([c, l]) => chip(c, l)).join("") + `<span class="muted">Corine Land Cover 2018 : 44 classes, zones d'au moins 25 ha. Cliquez pour lire la classe exacte.</span>`;
   else h = `<span class="muted">Plan IGN.</span>`;
-  h += [...actifs].map(k => chip(CALQUES[k][1], CALQUES[k][0], k !== "vignobles")).join("");
+  h += [...actifs].filter(k => k !== "nappes").map(k => chip(CALQUES[k][1], CALQUES[k][0], k !== "vignobles")).join("");
+  if (actifs.has("nappes")) h += `<span style="flex-basis:100%;height:0"></span><b style="font-size:.78rem">Nappes (${f0(D.ntypes.stations.length)} piézomètres) :</b>` + D.ntypes.types.map(t => chip(t.couleur, t.nom, true)).join("")
+    + `<span class="muted">◆ = les trois nappes de l'article Eau</span>`;
   el.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;align-items:center">${h}</div>`;
 }
 function setFond(k) {
@@ -132,8 +149,12 @@ function construireCalques() {
   calques.pierres = L.layerGroup(D.pierres.pierres.map(([n, lo, la, k, p, age, vu]) =>
     L.circleMarker([la, lo], { radius: 6, color: "#fff", weight: 1.5, fillColor: PF[k][1], fillOpacity: 1 }).bindTooltip(`<b>${p}</b><br>${n}<br>${age}<br><span style="opacity:.75">${vu}</span>`)));
   const POS = { "00487X0015/S1": [49.9, 2.93], "03128X0011/F": [48.05, -3.3], "03783X0046/71": [47.98, 7.48] };   // communes des piézomètres
-  calques.nappes = L.layerGroup(D.nappes.stations.map(s => L.marker(POS[s.code], { icon: L.divIcon({ className: "", html: `<span style="display:block;width:14px;height:14px;transform:rotate(45deg);background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb"></span>`, iconSize: [14, 14], iconAnchor: [7, 7] }) })
-    .bindTooltip(`<b>Nappe suivie : ${s.nom}</b><br>${s.texte}<br>Eau à ${f1(s.profondeur_moyenne)} m sous le sol en moyenne`)));
+  const NT = D.ntypes, rendu = L.canvas({ padding: .3 });
+  const points = NT.stations.map(([lo, la, t, cap, me, com]) => { const T = NT.types[t];
+    return L.circleMarker([la, lo], { renderer: rendu, radius: 3.2, color: "#fff", weight: .6, fillColor: T.couleur, fillOpacity: .9 })
+      .bindTooltip(`<b>${NT.masses[me]}</b><br>${T.nom}, nappe ${cap ? "captive (sous une couche imperméable)" : "libre"}<br><span style="opacity:.75">Piézomètre à ${com}</span>`); });
+  calques.nappes = L.layerGroup(points.concat(D.nappes.stations.map(s => L.marker(POS[s.code], { icon: L.divIcon({ className: "", html: `<span style="display:block;width:14px;height:14px;transform:rotate(45deg);background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb"></span>`, iconSize: [14, 14], iconAnchor: [7, 7] }) })
+    .bindTooltip(`<b>Nappe suivie : ${s.nom}</b><br>${s.texte}<br>Eau à ${f1(s.profondeur_moyenne)} m sous le sol en moyenne`))));
 }
 function setCalque(k, on) {
   on ? actifs.add(k) : actifs.delete(k);
@@ -173,16 +194,34 @@ function ici(la, lo) {
   const vin = D.vin.zones.filter(f => dans(f, lo, la)).sort((a, b) => d3.geoArea(a) - d3.geoArea(b))[0], vinProche = vin ? null : D.vin.zones.map(f => [f, km(lo, la, ...d3.geoCentroid(f))]).sort((a, b) => a[1] - b[1])[0];
   const sr = id => D.vin.sousRegions[id];
   const fro = D.fromages.filter(f => f.dep === dep.properties.code);
+  const NT = D.ntypes, np = NT.stations.map(s => [s, km(lo, la, s[0], s[1])]).sort((a, b) => a[1] - b[1])[0];
   const pie = D.pierres.pierres.map(p => [p, km(lo, la, p[1], p[2])]).sort((a, b) => a[1] - b[1])[0];
   const ligne = (t, c) => `<div style="display:grid;grid-template-columns:92px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line)"><b style="font-size:.8rem">${t}</b><div style="font-size:.86rem">${c}</div></div>`;
   P.innerHTML = `<p style="margin:0 0 4px"><b>${dep.properties.nom}</b> <span class="muted" style="font-size:.8rem">${f1(la)}° N, ${f1(Math.abs(lo))}° ${lo < 0 ? "O" : "E"}</span></p>`
     + ligne("Roche", `Lisez la couleur sous le point sur le fond <a href="#" data-fond="geologie">Géologie</a>. ${pie && pie[1] < 60 ? `Pierre de construction la plus proche : <b>${pie[0][4]}</b> (${pie[0][0]}, à ${f0(pie[1])} km).` : ""}`)
     + ligne("Sol", fs ? `<i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${fs.couleur};border:1px solid var(--line);margin-right:5px;vertical-align:-1px"></i><b>${fs.nom}</b>. ${fs.texte}` : "Pas de donnée (ville, eau ou zone non cartographiée).")
+    + ligne("Occupation", `<span id="at-clc">lecture de Corine Land Cover…</span>`)
+    + ligne("Nappe", np && np[1] < 25 ? `<i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${NT.types[np[0][2]].couleur};margin-right:5px;vertical-align:-1px"></i><b>${NT.types[np[0][2]].nom}</b>, nappe ${np[0][3] ? "captive" : "libre"} : ${NT.masses[np[0][4]]} <span class="muted">(piézomètre de ${np[0][5]}, à ${f0(np[1])} km)</span>. ${NT.types[np[0][2]].texte}` : "Pas de piézomètre actif à moins de 25 km.")
     + ligne("Climat", `≈ ${f1(m[3])} °C de moyenne annuelle, ≈ ${f0(m[4])} mm de pluie par an, dont ${f0(m[5])} mm en juin, juillet et août <span class="muted">(maille de 50 km environ, 2001-2025)</span>.`)
     + ligne("Vigne", vin ? `Dans le vignoble <b>${sr(vin.properties.id)?.nom}</b> : ${sr(vin.properties.id)?.cepages}. <span class="muted">${sr(vin.properties.id)?.geol}.</span>` : `Hors des aires d'appellation viticole. La plus proche : ${sr(vinProche[0].properties.id)?.nom}, à ${f0(vinProche[1])} km.`)
     + ligne("Fromages", fro.length ? fro.map(f => `<b>${f.nom}</b>`).join(", ") + " (AOP de ce département)." : "Aucune AOP fromagère rattachée à ce département.")
     + `<p class="muted" style="margin:8px 0 0;font-size:.78rem">Articles : <a href="#roches">Roches</a> · <a href="#sols">Sols</a> · <a href="#eau">Eau</a> · <a href="#vin">Vin</a> · <a href="#fromage">Fromage</a></p>`;
   P.querySelectorAll("[data-fond]").forEach(a => a.onclick = e => { e.preventDefault(); setFond(a.dataset.fond); });
+  occupation(la, lo);
+}
+// Corine Land Cover au point cliqué : requête WFS de la Géoplateforme (la dernière demande l'emporte)
+let clcDemande = 0;
+async function occupation(la, lo) {
+  const n = ++clcDemande;
+  const u = `https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=LANDCOVER.CLC18_FR:clc18_fr&OUTPUTFORMAT=application/json&COUNT=1&PROPERTYNAME=code_18,area_ha&CQL_FILTER=${encodeURIComponent(`INTERSECTS(geom,SRID=4326;POINT(${lo.toFixed(5)} ${la.toFixed(5)}))`)}`;
+  let txt;
+  try {
+    const r = await fetch(u).then(x => x.json()), f = r.features && r.features[0];
+    txt = f ? `<b>${CLC[f.properties.code_18] || "classe " + f.properties.code_18}</b> <span class="muted">(zone de ${f0(f.properties.area_ha)} ha, Corine Land Cover 2018 ; <a href="#" data-fond="occupation">voir la carte</a>)</span>` : "Pas de donnée à ce point.";
+  } catch (e) { txt = `<span class="muted">Service Corine Land Cover indisponible.</span>`; }
+  const el = $("#at-clc"); if (!el || n !== clcDemande) return;
+  el.innerHTML = txt;
+  el.querySelectorAll("[data-fond]").forEach(a => a.onclick = e => { e.preventDefault(); setFond(a.dataset.fond); });
 }
 
 /* ---------------------------------------------------------------- commandes */
@@ -219,11 +258,11 @@ async function init() {
   if (map) return;
   if (!el.offsetWidth) { setTimeout(init, 300); return; }          // l'onglet est caché
   try {
-    const u = ["data/sols_carte.json", "data/climat_atlas.json", "data/vin_carte.json", "data/fromages.json", "data/pierres.json", "data/nappes.json", "data/departements.geo.json"];
-    const [s, c, v, fr, p, n, dep] = await Promise.all(u.map(x => fetch(x).then(r => r.json())));
+    const u = ["data/sols_carte.json", "data/climat_atlas.json", "data/vin_carte.json", "data/fromages.json", "data/pierres.json", "data/nappes.json", "data/departements.geo.json", "data/nappes_types.json"];
+    const [s, c, v, fr, p, n, dep, nt] = await Promise.all(u.map(x => fetch(x).then(r => r.json())));
     v.zones.forEach(d3ok);
     await pixelsSols(s);
-    D = { sols: s, climat: c, vin: v, fromages: fr.fromages.filter(f => f.produit), pierres: p, nappes: n, dep: { features: dep.features.filter(f => !/^97/.test(f.properties.code)).map(d3ok) } };
+    D = { sols: s, climat: c, vin: v, fromages: fr.fromages.filter(f => f.produit), pierres: p, nappes: n, ntypes: nt, dep: { features: dep.features.filter(f => !/^97/.test(f.properties.code)).map(d3ok) } };
   } catch (e) { console.error(e); return; }
   map = L.map(el, { scrollWheelZoom: false, minZoom: 5, maxZoom: 13, zoomSnap: .5 }).setView([46.6, 2.4], el.offsetWidth < 520 ? 5 : 6);
   map.createPane("fond").style.zIndex = 250;                        // entre le relief (200) et les calques (400)
