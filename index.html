@@ -6760,10 +6760,75 @@
   <div class="panel-head">
     <h2>Forêt : un puits de carbone qui s'essouffle <span class="geo-fixed">France</span></h2>
   </div>
+  <p class="muted" style="margin:0 0 8px">Cinq parties : <a href="#foret" data-to="fo-p0">le puits de carbone</a> · <a href="#foret" data-to="fo-p1">1. la forêt en chiffres</a> · <b>pour l'ingénieur :</b> <a href="#foret" data-to="fo-p2">2. le bilan du bois</a> · <a href="#foret" data-to="fo-p3">3. la croissance d'un peuplement</a> · <a href="#foret" data-to="fo-p4">4. une forêt qui meurt plus</a></p>
   <div class="kpis" id="foret-kpis"></div>
+  <h3 id="fo-p0" class="ag-part">Le puits de carbone</h3>
   <h3>CO₂ absorbé chaque année par la forêt française (millions de tonnes)</h3><div id="fo-fr" class="chart"></div><div class="legend-row" id="fo-fr-legend"></div>
   <h3>CO₂ absorbé par hectare de forêt : la France et les autres pays</h3><div id="fo-pays"></div>
   <div class="callout small" id="foret-txt"></div>
+
+  <h3 id="fo-p1" class="ag-part">1. La forêt française en chiffres</h3>
+  <p class="lead">La forêt couvre aujourd'hui près d'un tiers de la France. C'est deux fois plus qu'au début du XIXᵉ siècle.</p>
+  <ul>
+    <li><b>Une forêt qui a doublé.</b> Vers 1830, elle couvrait environ 9,2 millions d'hectares (Cinotti, 1996). En 2024, elle en couvre 17,6 millions, soit 32 % du territoire métropolitain. Elle gagne encore environ 80 000 ha par an. Ce sont surtout des terres agricoles abandonnées, en montagne et dans le Massif central, que les arbres reconquièrent : les géographes parlent de « transition forestière ».</li>
+    <li><b>Une forêt surtout privée.</b> Les trois quarts (13,2 millions d'hectares) appartiennent à environ 3,3 millions de propriétaires privés, souvent sur de très petites parcelles : 5 % des propriétaires détiennent la moitié de la surface privée. L'État possède 1,55 million d'hectares (forêts domaniales), les communes et autres collectivités environ 2,8 millions, gérés par l'ONF.</li>
+    <li><b>Une forêt de plus en plus dense.</b> Elle porte 2,9 milliards de m³ de bois, soit 173 m³ par hectare, contre 137 en 1985. Les feuillus font 65 % du volume ; les chênes à eux seuls un tiers.</li>
+    <li><b>Un grand réservoir de carbone.</b> 2,8 milliards de tonnes de carbone : un peu moins de la moitié dans les arbres vivants, autant dans les 30 premiers centimètres du sol, le reste dans le bois mort et la litière (SDES, 2026). C'est environ 10 milliards de tonnes de CO₂, une trentaine d'années des émissions actuelles de la France.</li>
+  </ul>
+
+  <h3 id="fo-p2" class="ag-part">2. Pour l'ingénieur : le bilan du bois</h3>
+  <p class="lead">Une forêt est un stock. Comme un compte en banque, il augmente si les entrées dépassent les sorties.</p>
+  <p class="eq" style="text-align:center;font-size:1.05rem">Variation du stock = production − mortalité − récolte</p>
+  <p>L'Inventaire forestier de l'IGN mesure chaque année des milliers de placettes. Il en déduit la <b>production</b> (le bois que les arbres fabriquent en grossissant), la <b>mortalité</b> (les arbres morts sur pied) et les <b>prélèvements</b> (le bois récolté). Pour passer du bois au CO₂, on enchaîne quatre coefficients :</p>
+  <ul>
+    <li>l'<b>infradensité</b>, la masse sèche d'un m³ de bois frais : 0,55 t pour les feuillus, 0,44 t pour les résineux ;</li>
+    <li>le <b>facteur d'expansion des branches</b> : le volume mesuré est celui du tronc, il faut ajouter les branches (× 1,56 pour les feuillus, × 1,30 pour les résineux) ;</li>
+    <li>le <b>facteur des racines</b> (× 1,28 et × 1,30) ;</li>
+    <li>la <b>part de carbone</b> dans le bois sec, environ la moitié, puis × 44/12 pour passer du carbone au CO₂.</li>
+  </ul>
+  <p>Au total, un m³ de tronc de feuillu représente environ <b>1,9 t de CO₂</b>, un m³ de résineux environ 1,2 t (INRA et IGN, 2017). Les résineux, au bois plus léger, stockent moins par m³.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <label>Production <input type="range" id="fo-prod" min="60" max="110" step="0.1" value="87.8" style="width:120px;vertical-align:middle"> <b id="fo-prod-v"></b></label>
+    <label>Mortalité <input type="range" id="fo-mort" min="0" max="35" step="0.1" value="16.7" style="width:120px;vertical-align:middle"> <b id="fo-mort-v"></b></label>
+    <label>Récolte <input type="range" id="fo-rec" min="20" max="90" step="1" value="57" style="width:120px;vertical-align:middle"> <b id="fo-rec-v"></b></label>
+    <span style="display:inline-flex;gap:6px;flex-wrap:wrap"><button type="button" data-fo-mort="7.4">Mortalité de 2005-2013</button><button type="button" data-fo-mort="16.7">Mortalité de 2015-2023</button></span>
+  </div>
+  <div id="fo-bilan" class="chart" style="min-height:0"></div>
+  <div id="fo-bilan-r"></div>
+  <p><b>Ce que dit le calcul.</b></p>
+  <ul>
+    <li><b>La mortalité a plus que doublé.</b> Elle est passée de 7,4 millions de m³ par an en 2005-2013 à 16,7 millions en 2015-2023 (IGN, repris par le SDES). Dans le même temps, la croissance des arbres a baissé d'environ 10 % et la récolte a augmenté. Le stock continue de croître, mais beaucoup moins vite : c'est l'essoufflement du puits.</li>
+    <li><b>Ce bilan simplifié ne compte que les arbres.</b> L'inventaire officiel (Citepa) ajoute les sols, le bois mort, les défrichements, et se calcule autrement. Il est révisé à chaque édition : pour 2022, le puits forestier valait 46 Mt de CO₂ dans l'édition 2025 des « Chiffres clés du climat », 59 Mt dans l'édition 2026. Les ordres de grandeur et le sens de l'évolution, eux, ne changent pas.</li>
+    <li><b>Récolter plus : bon ou mauvais pour le climat ?</b> Un m³ récolté sort de la forêt avec son carbone. Mais s'il remplace du béton, de l'acier ou du fioul, il évite des émissions. L'INRA et l'IGN (2017) retiennent en moyenne 1,6 t de CO₂ évitée par m³ utilisé en construction ou en industrie, et 0,5 t pour le bois de chauffage. Or la moitié de la récolte (49 % en 2022) part en bois énergie. À court terme, récolter plus réduit donc le puits ; à long terme, tout dépend de la repousse et de l'usage du bois. C'est le grand débat de la filière.</li>
+  </ul>
+
+  <h3 id="fo-p3" class="ag-part">3. Pour l'ingénieur : la croissance d'un peuplement</h3>
+  <p class="lead">Quand faut-il couper ? Les forestiers ont une réponse depuis le XIXᵉ siècle : quand l'arbre cesse de grossir assez vite.</p>
+  <p>Un peuplement grandit selon une courbe en S : lentement quand les arbres sont jeunes, très vite à l'âge adulte, puis de moins en moins. On distingue deux vitesses :</p>
+  <ul>
+    <li>l'<b>accroissement courant</b> : le bois produit cette année ;</li>
+    <li>l'<b>accroissement moyen</b> : tout le bois produit depuis la plantation, divisé par l'âge.</li>
+  </ul>
+  <p>Le volume récolté à long terme, par hectare et par an, est maximal si l'on coupe quand l'accroissement moyen atteint son sommet : c'est l'<b>âge d'exploitabilité</b>. À ce moment précis, les deux courbes se croisent.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0">
+    <span style="display:inline-flex;gap:6px;flex-wrap:wrap" id="fo-ess"></span>
+    <label>Coupe à <input type="range" id="fo-age" min="20" max="250" step="5" value="55" style="width:150px;vertical-align:middle"> <b id="fo-age-v"></b></label>
+  </div>
+  <div id="fo-crois" class="chart" style="min-height:0"></div>
+  <div id="fo-crois-r"></div>
+  <p class="muted" style="font-size:.78rem">Courbes types (modèle de Chapman-Richards), calées sur des ordres de grandeur publiés : un douglas produit en moyenne plus de 13 m³ par hectare et par an (IGN, cité par Ferron, 2021) et se coupe vers 45 à 60 ans ; un chêne sessile se coupe traditionnellement entre 180 et 200 ans (Chevalier, 2008). La moyenne de la forêt française est de 5,3 m³ par hectare et par an. Une vraie table de production dépend de la station et de la sylviculture.</p>
+  <p><b>Ce que dit le calcul.</b> Le douglas produit trois à quatre fois plus vite que le chêne : c'est pourquoi on l'a tant planté depuis 1950. Mais un peuplement jeune et coupé tôt stocke moins de carbone sur pied qu'une vieille futaie. L'arbre « le plus rentable » n'est pas forcément celui qui stocke le plus, ni celui qui résiste le mieux aux sécheresses à venir.</p>
+
+  <h3 id="fo-p4" class="ag-part">4. Une forêt qui meurt plus</h3>
+  <ul>
+    <li><b>Les sécheresses de 2018, 2019, 2020 et 2022</b> ont affaibli les épicéas, les sapins, les pins sylvestres et les hêtres. En 2022, 38 % des jeunes plants sont morts (Académie des sciences, 2023).</li>
+    <li><b>Les scolytes</b>, de petits coléoptères qui pondent sous l'écorce, profitent des arbres affaiblis par la sécheresse. De 2018 à mi-2023, ils ont tué environ 22 millions de m³ d'épicéas et 15 millions de m³ de sapins dans le Grand Est, en Bourgogne-Franche-Comté et en Auvergne-Rhône-Alpes (ministère de l'Agriculture, département de la santé des forêts).</li>
+    <li><b>La chalarose</b>, un champignon venu d'Asie et signalé en France en 2008, décime les frênes : un quart d'entre eux sont abîmés.</li>
+    <li><b>Les incendies de 2022</b> ont brûlé 62 000 ha de forêt, dont près de 20 000 ha à Landiras et 6 000 ha à La Teste-de-Buch, en Gironde.</li>
+    <li><b>Et demain ?</b> Selon l'Académie des sciences (2023), le chêne, le hêtre et le pin sylvestre « risquent de disparaître d'une grande partie de la France avant la fin du XXIᵉ siècle ». Un arbre planté aujourd'hui vivra dans le climat de 2100 : voyez où se déplace le climat de votre ville dans l'onglet <a href="#climat" data-to="cl-p6">Climat</a>.</li>
+    <li><b>La réponse des forestiers</b> : mélanger les essences (la « forêt mosaïque »), tester des essences plus méridionales sur de petites parcelles (les « îlots d'avenir » de l'ONF, de 0,5 à 2 ha) et renouveler 10 % de la forêt d'ici 2032 en plantant un milliard d'arbres (plan France 2030).</li>
+  </ul>
+  <p class="muted" style="font-size:.78rem">Sources des parties 1 à 4 : SDES, « Milieux forestiers en France : état des connaissances en 2025 », 2026 (surface, propriété, volume, production, mortalité, stock de carbone) ; SDES, « Les comptes de la forêt française de 2007 à 2022 », 2025 (prélèvements) ; SDES, « Chiffres clés du climat », éditions 2025 et 2026 (puits forestier) ; Cinotti B., « Évolution des surfaces boisées en France », Revue forestière française, 1996 ; Birot Y., Académie d'agriculture, 2024 ; Sénat, rapport n° 636 (2023-2024) sur le financement de la filière forêt-bois ; Académie des sciences, « Les forêts françaises face au changement climatique », 2023 ; INRA et IGN, « Quel rôle pour les forêts et la filière forêt-bois françaises dans l'atténuation du changement climatique ? », 2017, annexes (coefficients de conversion et de substitution) ; Ferron J.-L., 2021, et Chevalier R., 2008 (croissance et révolutions) ; ministère de l'Agriculture, département de la santé des forêts, bilans scolytes 2021 et 2023, et « La chalarose du frêne, 12 ans après » ; SDES, « Chiffres clés des risques naturels » (incendies 2022) ; CGAAER, rapport n° 24100, 2025 (îlots d'avenir, forêt mosaïque) ; ministère de l'Agriculture, feuille de route forêt, 2022.</p>
 </section>
 
 <section id="air" class="panel">
@@ -10473,6 +10538,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="agriculture air argent-public biodiversite catastrophes climat foret transition" data-src="env.js?v=20261118d"></script>
 <script data-lazy="agriculture alimentation biodiversite" data-src="agriculture.js?v=20261118d"></script>
 <script data-lazy="agriculture" data-src="rendements.js?v=20261118d"></script>
+<script data-lazy="foret" data-src="foret2.js?v=20261205a"></script>
 <script data-lazy="agriculture" data-src="agro.js?v=20261205b"></script>
 <script data-lazy="logement monnaie" data-src="monnaie.js?v=20261202a"></script>
 <script data-lazy="monnaie" data-src="monnaiecredit.js?v=20261202b"></script>
