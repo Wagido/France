@@ -30,7 +30,7 @@
   {
    "code": "MT",
    "nom": "Malte",
-   "heures_an": 1850,
+   "heures_an": 1849,
    "annee_h": "2025",
    "vie_active": 39.2,
    "annee_v": 2025,
@@ -39,11 +39,11 @@
   {
    "code": "PL",
    "nom": "Pologne",
-   "heures_an": 1989,
+   "heures_an": 1993,
    "annee_h": "2025",
    "vie_active": 35.9,
    "annee_v": 2025,
-   "heures_vie": 71400.0
+   "heures_vie": 71500.0
   },
   {
    "code": "LV",

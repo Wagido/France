@@ -1,6 +1,6 @@
 {
  "build.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/gov_10a_exp.json",
    "data/sources/gov_10a_exp_d1.json",
@@ -62,7 +62,7 @@
   ]
  },
  "build_agriculture.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/agri/bio.json",
    "data/sources/agri/cult_pays.json",
@@ -74,7 +74,7 @@
   ]
  },
  "build_argent_prive.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/empreinte/FR.json",
    "data/sources/energie/owid_europe.csv",
@@ -89,7 +89,7 @@
   ]
  },
  "build_chomage.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/chomage/bdm_chomage.xml",
    "data/sources/chomage/lfsi_sla_a.json",
@@ -100,20 +100,25 @@
   ]
  },
  "build_climats.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/climats/contributions.json",
    "data/sources/climats/epargne_pays.json",
    "data/sources/climats/fbcf_pays.json",
+   "data/sources/climats/inflation_mensuelle.json",
+   "data/sources/climats/pib_trimestriel.json",
    "data/sources/climats/rd_pays.json",
-   "data/sources/climats/volumes.json"
+   "data/sources/climats/volumes.json",
+   "data/sources/histoire/jst_macrohistory.xlsx",
+   "data/sources/irt_lt_mcby_a_fr.json",
+   "data/sources/nama_10_gdp.json"
   ],
   "ecrits": [
    "data/climats.json"
   ]
  },
  "build_competences.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/gov_exp_soussecteurs.json"
   ],
@@ -122,7 +127,7 @@
   ]
  },
  "build_couper.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/finances.json",
    "data/sources/gov_10a_exp_pays_pib.json"
@@ -132,7 +137,7 @@
   ]
  },
  "build_desindustrialisation.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/indus_emp.json",
    "data/sources/indus_va.json"
@@ -141,8 +146,23 @@
    "data/desindustrialisation.json"
   ]
  },
+ "build_dette.py": {
+  "date": "2026-12-04",
+  "lus": [
+   "data/sources/dette/detention_pays.json",
+   "data/sources/dette/detention_secteurs.json",
+   "data/sources/dette/taux_10ans.json",
+   "data/sources/gov_10a_exp.json",
+   "data/sources/gov_10a_main.json",
+   "data/sources/gov_10dd_edpt1.json",
+   "data/sources/pib_courant_fr.json"
+  ],
+  "ecrits": [
+   "data/dette.json"
+  ]
+ },
  "build_echanges.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/energie/comext_2716.json",
    "data/sources/energie/nrg_cb_e_echanges.json",
@@ -153,7 +173,7 @@
   ]
  },
  "build_eco2.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/societe/FR.json",
    "data/sources/eco2/demo_pjanbroad.json",
@@ -217,7 +237,7 @@
   ]
  },
  "build_empreinte.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/empreinte/env_ac_ainah_r2.json",
    "data/sources/empreinte/ghgfp_AT.json",
@@ -317,7 +337,7 @@
   ]
  },
  "build_energie.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/energie/nrg_bal_c.json",
    "data/sources/energie/nrg_bal_c_long.json",
@@ -357,7 +377,7 @@
   ]
  },
  "build_environnement.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/env/aires.json",
    "data/sources/env/aires_mer.json",
@@ -378,12 +398,19 @@
   ]
  },
  "build_exterieur.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/histoire.json",
+   "data/sources/gov_10a_main.json",
+   "data/sources/gov_10dd_edpt1.json",
    "data/sources/gov_p51g_b9.json",
+   "data/sources/histoire/jst_macrohistory.xlsx",
+   "data/sources/pib_courant_fr.json",
    "data/sources/prosperite/imf.json",
+   "data/sources/prosperite/imf_dette.json",
+   "data/sources/prosperite/imf_iip.json",
    "data/sources/prosperite/imf_jumeaux.json",
+   "data/sources/prosperite/imf_ngdpd.json",
    "data/sources/tipsii10.json"
   ],
   "ecrits": [
@@ -391,7 +418,7 @@
   ]
  },
  "build_france2050.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/france2050/demographie.json",
    "data/sources/france2050/energie_finale.json",
@@ -406,7 +433,7 @@
   ]
  },
  "build_generations.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/generations/cofog.json",
    "data/sources/generations/demo.json",
@@ -423,7 +450,7 @@
   ]
  },
  "build_histoire.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/finances.json",
    "data/sources/histoire/bdm_histoire.xml",
@@ -437,7 +464,7 @@
   ]
  },
  "build_innovation.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/innov/rd_e_gerdtot.json",
    "data/sources/innov/sdg_09_40.json"
@@ -447,7 +474,7 @@
   ]
  },
  "build_limites.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/limites/owid_co2_monde.csv",
    "data/sources/limites/owid_energy_monde.csv",
@@ -465,7 +492,7 @@
   ]
  },
  "build_logement.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/logement/bdm_logement.xml",
    "data/sources/logement/ilc_di03.json",
@@ -482,7 +509,7 @@
   ]
  },
  "build_matieres.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/matieres/cei_srm030.json",
    "data/sources/matieres/env_ac_mfa.json",
@@ -524,7 +551,7 @@
   ]
  },
  "build_monnaie.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/histoire/bdm_histoire.xml",
    "data/sources/histoire/jst_macrohistory.xlsx",
@@ -532,14 +559,34 @@
    "data/sources/monnaie/ecb_agregats.csv",
    "data/sources/monnaie/ecb_target2.csv",
    "data/sources/monnaie/ecb_taux.csv",
-   "data/sources/monnaie/pib_zone_euro.json"
+   "data/sources/monnaie/estr.csv",
+   "data/sources/monnaie/pib_zone_euro.json",
+   "data/sources/monnaie/taux_marche_ze.csv"
   ],
   "ecrits": [
    "data/monnaie.json"
   ]
  },
+ "build_monnaie_credit.py": {
+  "date": "2026-12-04",
+  "lus": [
+   "data/sources/monnaie/banques_fr.csv",
+   "data/sources/monnaie/banques_ze.csv",
+   "data/sources/monnaie/billets_ze.csv",
+   "data/sources/monnaie/credits_autres_fr.csv",
+   "data/sources/monnaie/credits_entreprises_duree_fr.csv",
+   "data/sources/monnaie/credits_menages_fr.csv",
+   "data/sources/monnaie/credits_nouveaux_entreprises_fr.csv",
+   "data/sources/monnaie/credits_nouveaux_menages_fr.csv",
+   "data/sources/monnaie/ecb_agregats.csv",
+   "data/sources/monnaie/reserves_ze.csv"
+  ],
+  "ecrits": [
+   "data/monnaie_credit.json"
+  ]
+ },
  "build_niveau_vie.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/argent_prive.json",
    "data/logement.json",
@@ -559,8 +606,18 @@
    "data/niveau_vie.json"
   ]
  },
+ "build_nucleaire_fr.py": {
+  "date": "2026-12-04",
+  "lus": [
+   "data/sources/nucleaire/owid_deces_twh.csv",
+   "data/sources/nucleaire/production_fr.json"
+  ],
+  "ecrits": [
+   "data/nucleaire_fr.json"
+  ]
+ },
  "build_patrimoine_hist.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/gov_10a_exp_pays_pib.json",
    "data/sources/patrimoine_hist/ilc_scp03.json",
@@ -572,7 +629,7 @@
   ]
  },
  "build_prelevements.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/bop_iip_fr.json",
    "data/sources/gov_10a_main_pays_te.json",
@@ -583,7 +640,7 @@
   ]
  },
  "build_prosperite.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/prosperite/bm_pauvrete.json",
    "data/sources/prosperite/imf.json",
@@ -597,7 +654,7 @@
   ]
  },
  "build_rendements.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/agri/fao_engrais_fr.csv",
    "data/sources/agri/fao_pesticides_fr.csv",
@@ -609,7 +666,7 @@
   ]
  },
  "build_repartition.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/finances.json",
    "data/sources/gov_10a_main.json",
@@ -621,7 +678,7 @@
   ]
  },
  "build_retraites.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/finances.json",
    "data/sources/cor_RA2026_P3.xlsx",
@@ -639,7 +696,7 @@
   ]
  },
  "build_societe.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/capital/ilc_pw01.json",
    "data/sources/capital/ilc_pw02.json",
@@ -736,7 +793,7 @@
   ]
  },
  "build_sociologie.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/retraites/ip1928.xlsx",
    "data/sources/sociologie/legislatives2024_t1_circonscriptions.csv",
@@ -748,8 +805,26 @@
    "data/sociologie.json"
   ]
  },
+ "build_tableau_eco.py": {
+  "date": "2026-12-04",
+  "lus": [
+   "data/dette.json",
+   "data/monnaie.json",
+   "data/monnaie_credit.json",
+   "data/sources/gov_10a_main.json",
+   "data/sources/marches/eurostoxx.csv",
+   "data/sources/marches/eurusd.csv",
+   "data/sources/marches/or_usd.json",
+   "data/sources/nama_10_gdp.json",
+   "data/sources/nasa_10_nf_tr.json",
+   "data/sources/nasa_revenus.json"
+  ],
+  "ecrits": [
+   "data/tableau_eco.json"
+  ]
+ },
  "build_territoire.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/regions/demo_r_pjan.json",
    "data/sources/regions/eco2mix_regions.json",
@@ -762,7 +837,7 @@
   ]
  },
  "build_themes.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/themes/comext_historique.json",
    "data/sources/themes/comext_partenaires.json",
@@ -829,7 +904,7 @@
   ]
  },
  "build_travail_vie.py": {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "lus": [
    "data/sources/lfsi_dwl_a.json",
    "data/themes/index.json"
