@@ -97,13 +97,26 @@ function draw() {
   stack("#cu-g-circuits", "D'où viennent les recettes des films français (CNC, 1 823 films)", [
     ["Salles en France", 49, C.teal], ["Étranger", 36, C.etr], ["Vidéo, vidéo à la demande", 10, C.mg], ["Ventes à la télévision après la sortie", 5, C.diff]],
     { unit: " %", d: 0, note: "Hors préachats, qui sont des financements obtenus avant le tournage." });
-  stack("#cu-g-pertes", "Les 837 films sortis de 2015 à 2018 : 3 941 M€ de coût, comment ils ont été couverts (millions d'euros)", [
-    ["Recettes des films (salles, télévision, vidéo, étranger)", 2811, C.teal], ["Aides publiques", 833, C.pub], ["Trou restant, après les gains des films à succès", 297, C.gris]],
-    { unit: " M€", d: 0, note: "Quatre années de films : environ 985 M€ de coût par an. Le manque avant aides (1 130 M€, 29 % du coût) est le solde de tous les films, gains des films rentables déduits. Source : IGF, revue de dépenses (2024)." });
-  stack("#cu-g-exemple", "Exemple : un film à 5 M€ qui fait 100 000 entrées (ordre de grandeur, en M€)", [
-    ["Chaînes et plateformes : droits payés avant le tournage (32,3 %)", 1.62, C.diff], ["Crédit d'impôt (12,8 %)", 0.64, "#f87171"], ["Aides du CNC et des régions (11,9 %)", 0.6, C.pub],
-    ["Étranger (10,8 %)", 0.54, C.etr], ["Salles (part du distributeur)", 0.25, C.teal], ["Manque : distributeur, SOFICA, producteur", 1.35, C.gris]],
-    { unit: " M€", d: 2, note: "Exemple construit avec la structure moyenne des coûts définitifs de 2024 ; chaque film est différent. Argent public : environ 1,2 M€, soit 24,7 %. Les recettes vidéo et les rediffusions, faibles pour un tel film, réduiraient un peu le manque." });
+  {
+    const P = [["Crédit d'impôt (budget de l'État)", .518, "#f87171"], ["Soutien automatique du CNC (taxes du secteur)", .235, C.pub], ["Aides sélectives du CNC", .142, "#b91c1c"], ["Aides des régions (impôts locaux)", .105, "#7f1d1d"]];
+    const bil = (sel, title, k, d, unit, note) => {
+      const el = $(sel); if (!el) return;
+      const cost = 3941 * k, rec = 2811 * k, pub = 833 * k, priv = 297 * k;
+      const fin = [["Recettes des films (chaînes, salles, étranger, vidéo)", rec, C.teal], ...P.map(([l, p, c]) => [l, pub * p, c]), ["Perte des financeurs privés (producteurs, distributeurs, SOFICA)", priv, C.gris]];
+      const bar = (lab, sg) => `<div class="cu-row" style="grid-template-columns:150px 1fr"><span><b>${lab}</b></span><span class="cu-stack" style="height:30px">${sg.map(([n, v, c]) =>
+        `<span style="width:${(100 * v / cost).toFixed(2)}%;background:${c}" title="${n} : ${fr(v, d)}${unit}">${v / cost > .07 ? fr(v, d) : ""}</span>`).join("")}</span></div>`;
+      const tr = (l, v, c, b) => `<tr${b ? ' style="font-weight:650"' : ""}><td>${c ? `<i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${c};margin-right:6px"></i>` : ""}${l}</td><td style="text-align:right">${fr(v, d)}${unit}</td><td style="text-align:right">${fr(100 * v / cost, 0)} %</td></tr>`;
+      el.innerHTML = `<div class="cu-g"><h4>${title}</h4><div class="cu-rows">${bar("Ce qu'ils ont coûté", [["Coût", cost, "#475569"]])}${bar("Qui l'a payé", fin)}</div>
+        <div class="table-scroll"><table class="cmp-t ro-t" style="max-width:640px;margin-top:8px"><tbody>
+        ${tr("Coût de fabrication", cost, "#475569", 1)}${tr(fin[0][0], rec, C.teal)}${fin.slice(1, 5).map(f => tr(f[0], f[1], f[2])).join("")}
+        ${tr("dont total payé par la collectivité", pub, null, 1)}${tr(fin[5][0], priv, C.gris)}</tbody></table></div>
+        <p class="cu-note">${note}</p></div>`;
+    };
+    bil("#cu-g-moyen", "Le film moyen : ce qu'il a coûté, qui l'a payé (M€)", 1 / 837, 2, " M€",
+      "Film moyen des 837 films sortis de 2015 à 2018 (IGF : coût 3 941 M€, recettes 2 811 M€, aides 833 M€). L'argent public est réparti selon la structure 2024 du CNC (crédit d'impôt 52 %, soutien automatique 23 %, aides sélectives 14 %, régions 11 %). Attention : la moitié des films coûtent moins de 3,4 M€, et la plupart rapportent bien moins que la moyenne, tirée par quelques succès.");
+    bil("#cu-g-annee", "Toute la production française sur une année moyenne (M€)", 1 / 4, 0, " M€",
+      "Un quart des 837 films de 2015-2018 (IGF), soit environ 210 films par an. Répartition de l'argent public selon la structure 2024 du CNC.");
+  }
   rows("#cu-g-ailleurs", "Part des films nationaux dans les entrées en salle, 2024", [
     ["France : films français", 44.4, C.prod], ["France : films américains", 36.7, C.gris], ["Allemagne : films allemands", 20.6, C.ora], ["Allemagne : films américains", 63.2, C.gris]],
     { unit: " %", d: 1, max: 70, note: "Entrées par habitant en 2024 : France 2,7 (181,5 millions d'entrées) ; Allemagne 1,1 (90,1 millions). Aides publiques au cinéma : environ 17 € par habitant en France, 4 € en Allemagne." });
