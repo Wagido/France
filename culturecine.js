@@ -88,9 +88,9 @@ function draw() {
   stack("#cu-g-circuits", "D'où viennent les recettes des films français (CNC, 1 823 films)", [
     ["Salles en France", 49, C.teal], ["Étranger", 36, C.etr], ["Vidéo, vidéo à la demande", 10, C.mg], ["Ventes à la télévision après la sortie", 5, C.diff]],
     { unit: " %", d: 0, note: "Hors préachats, qui sont des financements obtenus avant le tournage." });
-  stack("#cu-g-pertes", "Les pertes des films étudiés par l'IGF : qui les absorbe ? (millions d'euros)", [
-    ["Aides publiques", 833, C.pub], ["Reste à la charge des financeurs privés", 297, C.gris]],
-    { unit: " M€", d: 0, note: "Pertes totales avant aides : 1 130 M€. Les aides en couvrent près des trois quarts." });
+  stack("#cu-g-pertes", "Les 837 films sortis de 2015 à 2018 : 3 941 M€ de coût, comment ils ont été couverts (millions d'euros)", [
+    ["Recettes des films (salles, télévision, vidéo, étranger)", 2811, C.teal], ["Aides publiques", 833, C.pub], ["Perte restante des financeurs privés", 297, C.gris]],
+    { unit: " M€", d: 0, note: "Quatre années de films : environ 985 M€ de coût par an. Le manque avant aides (1 130 M€, 29 % du coût) est le solde de tous les films, gains des films rentables déduits. Source : IGF, revue de dépenses (2024)." });
   cols("#cu-g-taxes", "Les taxes affectées au CNC (millions d'euros)", ["2019", "2020", "2021", "2022", "2023", "2024", "2025*"],
     [{ l: "Billets de cinéma (TSA)", c: C.pub, v: [154.4, 28.5, 56.9, 117.9, 146.6, 152.9, 143] },
      { l: "Chaînes de télévision (TST-E)", c: C.diff, v: [298.7, 236.7, 238.9, 292.2, 245.3, 258.7, 256.6] },
