@@ -22,16 +22,6 @@ function stack(el, rows, postes, cols, opts = {}) {
   }).join("")}</div><div class="legend-row">${postes.map((p, k) => `<span><i style="border-top-color:${cols[k]};opacity:1;border-top-width:10px;width:14px"></i>${p}</span>`).join("")}</div>`;
 }
 
-document.addEventListener("click", e => {
-  const a = e.target.closest?.("a[data-to]"); if (!a) return;
-  const t = document.getElementById(a.dataset.to); if (!t) return;
-  e.preventDefault(); e.stopPropagation();
-  const panel = t.closest("section.panel"), cur = location.hash.slice(1);
-  if (panel && panel.id && panel.id !== cur && (panel.hidden || !panel.offsetParent)) {
-    location.hash = "#" + panel.id;
-    setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
-  } else t.scrollIntoView({ behavior: "smooth", block: "start" });
-}, true);
 async function init() {
   if (!window.TH || !$("#ff-capex")) { setTimeout(init, 100); return; }
   let D; try { D = await fetch("data/energie_formation.json", { cache: "no-cache" }).then(r => r.json()); }

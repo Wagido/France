@@ -1,4 +1,4 @@
-/* Télécoms, chapitre 17 : le GPS de A à Z. Simulateur de corrélation (acquisition) et de trilatération. */
+/* Télécoms, chapitre 14 : le GPS de A à Z. Simulateur de corrélation (acquisition) et de trilatération. */
 (() => {
 "use strict";
 const $ = s => document.querySelector(s);

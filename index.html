@@ -9574,15 +9574,29 @@
 
 <section id="telecom" class="panel">
   <div class="panel-head"><h2>Les télécommunications : de l'onde au réseau <span class="geo-fixed">Monde</span></h2></div>
-  <p class="lead">Comment une information traverse-t-elle l'air, une fibre de verre ou 36 000 km de vide ? Cet article, écrit pour des ingénieurs, suit le plan d'un cours d'école : la physique des ondes et des antennes, la théorie du signal et de l'information (Fourier, Shannon, modulations), le choix des fréquences, puis les grands systèmes (wifi, téléphone mobile, fibre, câbles sous-marins, satellites) et, pour finir, comment écouter les ondes et programmer soi-même une radio, une antenne ou un module wifi. Chaque notion est illustrée par un graphique ou un simulateur.</p>
+  <p class="lead">Comment une information traverse-t-elle l'air, une fibre de verre ou 36 000 km de vide ? Cet article, écrit pour des ingénieurs, suit le plan d'un cours d'école : la physique des ondes et des antennes, la théorie du signal et de l'information (Fourier, Shannon, modulations), le choix des fréquences, puis les grands systèmes (wifi, téléphone mobile, fibre, câbles sous-marins, satellites) et, pour finir, comment écouter les ondes et programmer soi-même une radio, une antenne ou un module wifi. Chaque notion est illustrée par un graphique ou un simulateur, et reliée à quelque chose que l'on peut observer soi-même.</p>
   <div class="kpis" id="tc-kpis"></div>
+  <p style="margin:18px 0 6px"><b>Entrer par ce que l'on voit</b> : onze observations de tous les jours, et le chapitre qui les explique.</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Vous avez remarqué que…</th><th>Ce qu'il y a derrière</th><th>Chapitre</th></tr></thead><tbody>
+    <tr><td>Le ciel est bleu, le soleil couchant est rouge</td><td>les petites longueurs d'onde sont plus dispersées</td><td><a href="#telecom" data-to="tc-maison">1.4</a></td></tr>
+    <tr><td>Un écran devient noir derrière des lunettes de soleil</td><td>le champ E a une direction</td><td><a href="#telecom" data-to="tc-maison">1.4</a></td></tr>
+    <tr><td>Le téléphone ne passe plus dans l'ascenseur</td><td>le métal annule l'onde</td><td><a href="#telecom" data-to="tc-maison">1.4</a></td></tr>
+    <tr><td>La carte sans contact ne marche qu'à 4 cm</td><td>une induction, pas une onde</td><td><a href="#telecom" data-to="tc-maison">1.4</a></td></tr>
+    <tr><td>Les râteaux de télévision ont des brins de 20 à 30 cm</td><td>la résonance à λ/2</td><td><a href="#telecom" data-to="tc-capte">2.1</a></td></tr>
+    <tr><td>La radio revient quand on avance d'un mètre</td><td>les échos s'ajoutent ou s'annulent</td><td><a href="#telecom" data-to="tc-propag">3</a></td></tr>
+    <tr><td>L'image de la télévision se fige d'un coup</td><td>les codes correcteurs</td><td><a href="#telecom" data-to="tc-ofdm">7</a></td></tr>
+    <tr><td>Le wifi 5 GHz ne passe pas le deuxième mur</td><td>le compromis portée-débit</td><td><a href="#telecom" data-to="tc-choix">8</a></td></tr>
+    <tr><td>Toutes les barres, mais rien ne charge</td><td>la cellule est partagée</td><td><a href="#telecom" data-to="tc-mobile">10</a></td></tr>
+    <tr><td>Les paraboles regardent toutes vers le sud</td><td>l'orbite géostationnaire</td><td><a href="#telecom" data-to="tc-cables">12</a></td></tr>
+    <tr><td>Le GPS marche en mode avion</td><td>il ne fait que recevoir</td><td><a href="#telecom" data-to="tc-gps2">14</a></td></tr>
+  </tbody></table></div>
   <ul class="mo-ul cr-toc">
-    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie1"><b>I. La physique : ondes, antennes, propagation</b></a><ul><li><a href="#telecom" data-to="tc-onde">1. L'onde électromagnétique et le spectre</a></li><li><a href="#telecom" data-to="tc-maxwell">1.1 Les équations de Maxwell en images</a></li><li><a href="#telecom" data-to="tc-maxwell-math">1.2 Les ondes de Maxwell en équations</a></li><li><a href="#telecom" data-to="tc-antenne">2. L'antenne : rayonner et capter</a></li><li><a href="#telecom" data-to="tc-propag">3. La propagation : affaiblissement, obstacles, atmosphère</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie1"><b>I. La physique : ondes, antennes, propagation</b></a><ul><li><a href="#telecom" data-to="tc-onde">1. L'onde électromagnétique et le spectre</a></li><li><a href="#telecom" data-to="tc-onde3d">1.1 Voir l'onde en trois dimensions</a></li><li><a href="#telecom" data-to="tc-maxwell">1.2 Les quatre équations de Maxwell en images</a></li><li><a href="#telecom" data-to="tc-photons-t">1.3 Des photons, pas de matière</a></li><li><a href="#telecom" data-to="tc-maison">1.4 Cinq expériences à la maison</a></li><li><a href="#telecom" data-to="tc-maxwell-math">1.5 Pour aller plus loin : les équations</a></li><li><a href="#telecom" data-to="tc-antenne">2. L'antenne : rayonner et capter</a></li><li><a href="#telecom" data-to="tc-capte">2.1 Comment un simple fil capte une onde</a></li><li><a href="#telecom" data-to="tc-gain">2.2 Gain et antennes réseau</a></li><li><a href="#telecom" data-to="tc-propag">3. La propagation : affaiblissement, obstacles, atmosphère</a></li></ul></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie2"><b>II. Le signal et l'information</b></a><ul><li><a href="#telecom" data-to="tc-fourier">4. Fourier et l'échantillonnage : le signal vu en fréquences</a></li><li><a href="#telecom" data-to="tc-shannon">5. Shannon : la limite absolue du débit</a></li><li><a href="#telecom" data-to="tc-modul">6. Les modulations : mettre des bits sur une onde</a></li><li><a href="#telecom" data-to="tc-ofdm">7. OFDM, accès multiple et codes correcteurs</a></li></ul></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie3"><b>III. Pourquoi telle fréquence et pas une autre ?</b></a><ul><li><a href="#telecom" data-to="tc-choix">8. Le compromis portée, débit, pénétration</a></li></ul></li>
-    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie4"><b>IV. Les grands systèmes</b></a><ul><li><a href="#telecom" data-to="tc-wifi">9. Le wifi</a></li><li><a href="#telecom" data-to="tc-mobile">10. Le téléphone mobile : de la 1G à la 5G</a></li><li><a href="#telecom" data-to="tc-fibre">11. La fibre optique</a></li><li><a href="#telecom" data-to="tc-cables">12. Câbles sous-marins et satellites : pourquoi les deux ?</a></li></ul></li>
-    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie5"><b>V. Autres angles</b></a><ul><li><a href="#telecom" data-to="tc-internet">13. Internet : couches, paquets, latence</a></li><li><a href="#telecom" data-to="tc-gps">14. GPS, santé, énergie, souveraineté</a></li></ul></li>
-    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie6"><b>VI. Pratique : programmer sa radio, son antenne, son wifi</b></a><ul><li><a href="#telecom" data-to="tc-sdr">15. La radio logicielle (SDR)</a></li><li><a href="#telecom" data-to="tc-code">16. Coder : wifi, antenne réseau, liaison radio</a></li><li><a href="#telecom" data-to="tc-gps2">17. Le GPS de A à Z : comment un récepteur trouve sa position</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie4"><b>IV. Les grands systèmes</b></a><ul><li><a href="#telecom" data-to="tc-wifi">9. Le wifi</a></li><li><a href="#telecom" data-to="tc-mobile">10. Le téléphone mobile : de la 1G à la 5G</a></li><li><a href="#telecom" data-to="tc-fibre">11. La fibre optique</a></li><li><a href="#telecom" data-to="tc-cables">12. Câbles sous-marins et satellites : pourquoi les deux ?</a></li><li><a href="#telecom" data-to="tc-internet">13. Internet : couches, paquets, latence</a></li><li><a href="#telecom" data-to="tc-gps2">14. Le GPS de A à Z : comment un récepteur trouve sa position</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie5"><b>V. Les ondes et la société</b></a><ul><li><a href="#telecom" data-to="tc-gps">15. Santé, énergie, souveraineté</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie6"><b>VI. Pratique : programmer sa radio, son antenne, son wifi</b></a><ul><li><a href="#telecom" data-to="tc-sdr">16. La radio logicielle (SDR)</a></li><li><a href="#telecom" data-to="tc-code">17. Coder : wifi, antenne réseau, liaison radio</a></li></ul></li>
   </ul>
   <p class="muted" style="font-size:.8rem">Sauf mention d'une source en lien, les valeurs de cet article (débits, latences, capacités des câbles, normes) sont des valeurs usuelles des cours et des normes.</p>
 
@@ -9591,14 +9605,25 @@
   <p>Une charge électrique qui oscille crée un champ électrique et un champ magnétique variables, qui s'entretiennent l'un l'autre et se propagent à la vitesse de la lumière : c'est l'onde électromagnétique, prévue par Maxwell en 1865 et produite par Hertz en 1887. La radio, le wifi, la lumière d'une fibre optique et les rayons X sont <b>le même phénomène</b> ; seule change la fréquence.</p>
   <div class="callout small"><ul>
     <li><b>Longueur d'onde</b> : λ = c / f. À 100 MHz (radio FM), λ = 3 m ; à 2,4 GHz (wifi, micro-ondes), 12,5 cm ; à 193 THz (fibre optique), 1,55 µm.</li>
-    <li><b>Énergie d'un photon</b> : E = h f. Même à 5 GHz, elle vaut 2 × 10⁻⁵ eV, cent mille fois moins que l'énergie d'une liaison chimique (≈ 1 à 5 eV) : les ondes radio ne cassent pas les molécules, elles ne peuvent que chauffer (chapitre 14).</li>
+    <li><b>Énergie d'un photon</b> : E = h f. Même à 5 GHz, elle vaut 2 × 10⁻⁵ eV, cent mille fois moins que l'énergie d'une liaison chimique (≈ 1 à 5 eV) : les ondes radio ne cassent pas les molécules, elles ne peuvent que chauffer (chapitre 15).</li>
     <li><b>Puissance en décibels</b> : les télécoms comptent en dB parce que les puissances varient sur 15 ordres de grandeur. 0 dBm = 1 mW ; 20 dBm = 100 mW (un routeur wifi) ; −90 dBm = 1 picowatt (un signal encore utilisable). +3 dB double la puissance, +10 dB la multiplie par 10.</li>
   </ul></div>
   <label style="display:block;max-width:640px;margin:8px 0">Fréquence <input type="range" id="tc-f" min="3" max="15" step="0.05" value="9.38" style="width:60%"> <b id="tc-f-v"></b></label>
   <div id="tc-spectre" class="chart"></div>
   <div id="tc-f-info" class="kpis"></div>
 
-  <h3 id="tc-maxwell" class="li-sub">1.1 Les équations de Maxwell en images</h3>
+  <h3 id="tc-onde3d" class="li-sub">1.1 Voir l'onde : en trois dimensions, pas à pas</h3>
+  <p>Le dessin habituel des manuels, une ligne avec des flèches, laisse croire que l'onde est un fil ondulé. C'est faux : un champ a une valeur <b>en chaque point de l'espace</b>, comme la température dans une pièce ou le vent sur une carte météo. Huit étapes pour passer d'un point à l'onde entière, puis remonter à sa source : une antenne ou une ampoule.</p>
+  <div class="callout" id="o3-hote"></div>
+  <p class="muted" style="font-size:.78rem;margin:4px 0 12px">Glissez sur l'image pour tourner autour. Les cases « boîte » et « boucle » vérifient deux des équations du 1.2. Étapes 1 à 6 : modèle idéal, une onde plane dans le vide, très loin de sa source, à une seule fréquence. Étapes 7 et 8 : schémas, sans respect des échelles (une vraie source n'émet pas autant dans toutes les directions, voir ci-dessous). La longueur d'une flèche représente une intensité (en V/m pour E, en teslas pour B), pas une distance. Le mouvement est très ralenti : à 100 MHz, le champ oscille cent millions de fois par seconde.</p>
+  <div class="callout small" id="tc-ampoule"><p style="margin:0 0 6px"><b>Et une ampoule ? Du point à la sphère, puis à la feuille</b></p><ul>
+    <li><b>Des sphères qui grandissent</b> : loin d'une petite source, les fronts d'onde (les surfaces où le champ est au même point de son cycle) sont des sphères qui s'éloignent à la vitesse c. L'énergie s'étale sur une surface 4πr² : à distance double, la puissance reçue par m² est divisée par 4, et l'amplitude des champs par 2.</li>
+    <li><b>Une ampoule n'est pas un point</b> : chaque petit morceau du filament ou de la LED émet pour son compte, au hasard, des milliards de milliards de brèves bouffées de lumière, sans accord entre elles. La lumière qui en sort est une superposition désordonnée de longueurs d'onde, de directions de E et d'instants de départ. Une antenne, elle, fait osciller ses électrons tous ensemble : son onde est régulière.</li>
+    <li><b>Aucune source d'onde électromagnétique ne rayonne de façon parfaitement égale partout</b> : E doit rester perpendiculaire à la direction de propagation, et on ne peut pas « peigner » une sphère entière sans épi. Une antenne droite, par exemple, n'émet rien dans son axe. Une ampoule paraît à peu près uniforme parce que ses innombrables émetteurs sont orientés dans tous les sens (son culot fait quand même de l'ombre).</li>
+    <li><b>Retour aux feuilles</b> : très loin de la source, un petit morceau de sphère paraît plat, comme le sol paraît plat alors que la Terre est ronde. C'est l'onde plane du modèle ci-dessus (étape 7). La scène « antenne » du simulateur suivant (1.2) montre ces cercles qui s'éloignent, en coupe.</li>
+  </ul></div>
+
+  <h3 id="tc-maxwell" class="li-sub">1.2 Pourquoi elle existe : les quatre équations de Maxwell en images</h3>
   <p>Toute l'électricité, le magnétisme, la lumière et les ondes radio tiennent en quatre équations, écrites par James Clerk Maxwell en 1865. Elles parlent de deux champs, le champ électrique <b>E</b> et le champ magnétique <b>B</b>, et de deux opérations : la <b>divergence</b> et le <b>rotationnel</b>.</p>
   <div class="callout small"><ul>
     <li><b>La divergence</b> (div), c'est « ce qui sort » : imaginez une toute petite boîte autour d'un point ; si plus de champ en sort qu'il n'en entre, la divergence est positive (une source), si plus en entre, elle est négative (un puits).</li>
@@ -9629,35 +9654,60 @@
     <p id="mx-txt" style="margin:8px 0 0;font-size:.9rem"></p>
     <p class="muted" style="font-size:.78rem;margin:4px 0 0">Déplacez la souris (ou le doigt) sur le champ : la roue à aubes mesure le rotationnel, le cercle pointillé le flux et la circulation. Les champs sont vus en coupe, en deux dimensions (des fils chargés ou parcourus par un courant, perpendiculaires à l'écran). Dans la scène « onde », un clic crée une impulsion.</p>
   </div>
-  <p id="tc-onde3d" style="margin-top:18px"><b>L'onde en trois dimensions, pas à pas.</b> Le simulateur ci-dessus montre l'onde en coupe. Le dessin habituel des manuels, une ligne avec des flèches, laisse croire qu'elle est un fil ondulé. C'est faux : un champ a une valeur <b>en chaque point de l'espace</b>, comme la température dans une pièce ou le vent sur une carte météo. Huit étapes pour passer d'un point à l'onde entière, puis remonter à sa source : une antenne ou une ampoule.</p>
-  <div class="callout" id="o3-hote"></div>
-  <p class="muted" style="font-size:.78rem;margin:4px 0 12px">Glissez sur l'image pour tourner autour. Étapes 1 à 6 : modèle idéal, une onde plane dans le vide, très loin de sa source, à une seule fréquence. Étapes 7 et 8 : schémas, sans respect des échelles (une vraie source n'émet pas autant dans toutes les directions, voir ci-dessous). La longueur d'une flèche représente une intensité (en V/m pour E, en teslas pour B), pas une distance. Le mouvement est très ralenti : à 100 MHz, le champ oscille cent millions de fois par seconde.</p>
-  <div class="callout small" id="tc-ampoule"><p style="margin:0 0 6px"><b>Et une ampoule ? Du point à la sphère, puis à la feuille</b></p><ul>
-    <li><b>Des sphères qui grandissent</b> : loin d'une petite source, les fronts d'onde (les surfaces où le champ est au même point de son cycle) sont des sphères qui s'éloignent à la vitesse c. L'énergie s'étale sur une surface 4πr² : à distance double, la puissance reçue par m² est divisée par 4, et l'amplitude des champs par 2.</li>
-    <li><b>Une ampoule n'est pas un point</b> : chaque petit morceau du filament ou de la LED émet pour son compte, au hasard, des milliards de milliards de brèves bouffées de lumière, sans accord entre elles. La lumière qui en sort est une superposition désordonnée de longueurs d'onde, de directions de E et d'instants de départ. Une antenne, elle, fait osciller ses électrons tous ensemble : son onde est régulière.</li>
-    <li><b>Aucune source d'onde électromagnétique ne rayonne de façon parfaitement égale partout</b> : E doit rester perpendiculaire à la direction de propagation, et on ne peut pas « peigner » une sphère entière sans épi. Une antenne droite, par exemple, n'émet rien dans son axe. Une ampoule paraît à peu près uniforme parce que ses innombrables émetteurs sont orientés dans tous les sens (son culot fait quand même de l'ombre).</li>
-    <li><b>Retour aux feuilles</b> : très loin de la source, un petit morceau de sphère paraît plat, comme le sol paraît plat alors que la Terre est ronde. C'est l'onde plane du modèle ci-dessus (étape 7). La scène « antenne » du premier simulateur montre ces cercles qui s'éloignent, en coupe.</li>
-  </ul></div>
   <div class="callout small"><ul>
     <li><b>Comment naît l'onde</b> : dans le vide, sans charge ni courant, il reste rot E = −∂B/∂t et rot B = μ₀ε₀ ∂E/∂t. En combinant les deux, on obtient l'équation d'onde ∇²E = μ₀ε₀ ∂²E/∂t² : une perturbation qui se propage à la vitesse <b>c = 1/√(μ₀ε₀)</b>. Avec les valeurs mesurées en laboratoire pour ε₀ (électrostatique) et μ₀ (magnétisme), on trouve 299 792 km/s, la vitesse de la lumière : c'est ainsi que Maxwell a découvert que la lumière est une onde électromagnétique. Heinrich Hertz a produit les premières ondes radio en 1887.</li>
     <li><b>Dans l'onde</b>, E et B sont perpendiculaires entre eux et à la direction de propagation, en phase, avec |E| = c |B|. L'énergie transportée par seconde et par m² vaut le vecteur de Poynting, E × B / μ₀.</li>
     <li><b>Ce que la simulation calcule</b> : la scène « onde » découpe l'espace en cellules et applique à chaque pas de temps les deux équations de rotationnel sur une grille décalée (Yee, 1966). C'est exactement la méthode qu'utilisent les ingénieurs pour concevoir les antennes de téléphones, les radars ou les fours à micro-ondes.</li>
   </ul></div>
-  <div class="callout small" id="tc-photons"><p style="margin:0 0 6px"><b>Ces ondes se propagent avec quelles particules ? Aucune matière, mais des photons</b></p><ul>
-    <li><b>Une onde sans support</b> : le son est une vibration des molécules d'air, une vague un mouvement de l'eau ; sans air, pas de son (dans l'espace, une explosion est silencieuse). L'onde électromagnétique, elle, se propage dans le vide parfait : ce qui oscille, ce sont les champs E et B eux-mêmes, qui se recréent l'un l'autre de proche en proche (le simulateur ci-dessus). C'est pour cela que la lumière du Soleil et le signal GPS nous parviennent.</li>
+
+  <h3 id="tc-photons-t" class="li-sub">1.3 De quoi elle est faite : pas de matière, des photons</h3>
+  <div class="callout small" id="tc-photons"><ul>
+    <li><b>Une onde sans support</b> : le son est une vibration des molécules d'air, une vague un mouvement de l'eau ; sans air, pas de son (dans l'espace, une explosion est silencieuse). L'onde électromagnétique, elle, se propage dans le vide parfait : ce qui oscille, ce sont les champs E et B eux-mêmes, qui se recréent l'un l'autre de proche en proche (les simulateurs ci-dessus). C'est pour cela que la lumière du Soleil et le signal GPS nous parviennent.</li>
     <li><b>L'éther n'existe pas</b> : au XIXᵉ siècle, on imaginait un milieu invisible qui porterait les ondes, l'« éther ». En 1887, l'expérience de Michelson et Morley, qui devait mesurer le mouvement de la Terre à travers lui, n'en trouve aucune trace ; en 1905, la relativité restreinte d'Einstein montre qu'on n'en a pas besoin.</li>
     <li><b>Les photons, les grains de l'onde</b> : la même année 1905, Einstein explique l'effet photoélectrique (la lumière arrache des électrons à un métal par paquets d'énergie, pas en continu). Ces paquets sont les <b>photons</b> : d'énergie <b>E = h f</b> (h, constante de Planck = 6,63 × 10⁻³⁴ J·s), sans masse, toujours à la vitesse c. Un photon n'est pas une bille qui « porte » l'onde : c'est la plus petite quantité d'énergie que le champ électromagnétique peut échanger. L'onde et les photons sont deux descriptions du même objet : on voit l'onde quand les photons sont innombrables, les photons quand on détecte l'énergie un par un (l'expérience des fentes de Young faite photon par photon : chaque photon arrive en un point, et les franges d'interférence apparaissent peu à peu).</li>
   </ul>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th></th><th>Énergie d'un photon</th><th>Ordre de grandeur du nombre de photons</th><th>Description utile</th></tr></thead><tbody>
     <tr><td><b>Box wifi</b> (100 mW à 2,4 GHz)</td><td>1,6 × 10⁻²⁴ J (10⁻⁵ eV)</td><td>6 × 10²² par seconde</td><td>l'onde (Maxwell) : la granularité est indécelable</td></tr>
     <tr><td><b>Lumière visible</b></td><td>≈ 2 eV</td><td>≈ 10¹⁸ par seconde pour une lampe de 1 W lumineux</td><td>les deux : un seul photon peut déclencher une réaction (l'œil, un panneau solaire, la photosynthèse)</td></tr>
-    <tr><td><b>Ultraviolets, rayons X et gamma</b></td><td>de 5 eV à des millions d'eV</td><td></td><td>les photons : chacun peut casser une liaison chimique (rayonnements « ionisants », chapitre 14)</td></tr>
+    <tr><td><b>Ultraviolets, rayons X et gamma</b></td><td>de 5 eV à des millions d'eV</td><td></td><td>les photons : chacun peut casser une liaison chimique (rayonnements « ionisants », chapitre 15)</td></tr>
   </tbody></table></div>
   <ul style="margin-top:6px">
     <li><b>Et dans un câble ?</b> Ce ne sont pas les électrons qui transportent le signal : ils dérivent à peine, de l'ordre du millimètre par seconde. L'énergie voyage dans les <b>champs</b>, autour et entre les conducteurs (le vecteur de Poynting), à une vitesse proche de celle de la lumière (environ deux tiers de c dans un câble coaxial). Les conducteurs servent de guides au champ.</li>
   </ul></div>
 
-  <h3 id="tc-maxwell-math" class="li-sub">1.2 Les ondes de Maxwell en équations : de la théorie aux ordres de grandeur</h3>
+  <h3 id="tc-maison" class="li-sub">1.4 La vérifier chez soi : cinq expériences</h3>
+  <p>Rien de tout cela n'est réservé aux laboratoires. Cinq observations de cuisine ou de balcon, chacune reliée à une propriété de l'onde.</p>
+  <div class="callout" id="ex-1"><p style="margin:0 0 6px"><b>① Mesurer la vitesse de la lumière avec du chocolat</b> · l'onde stationnaire</p>
+    <p><b>L'expérience.</b> Retirez le plateau tournant du micro-ondes (et son entraîneur), posez une grande tablette de chocolat sur une assiette, chauffez 15 à 20 secondes en restant devant. Des points fondus apparaissent, le reste est encore dur. Mesurez l'écart entre deux points voisins.</p>
+    <p><b>L'explication.</b> L'onde rebondit sur les parois métalliques et se superpose à elle-même : à certains endroits les champs s'ajoutent toujours, à d'autres ils s'annulent toujours. Deux points chauds sont séparés d'une demi-longueur d'onde. La fréquence est inscrite à l'arrière du four, 2 450 MHz : il ne reste qu'à multiplier.</p>
+    <label>Écart mesuré : <input type="range" id="ex-four-d" min="4" max="8" step="0.1" value="6.1" style="vertical-align:middle"> <b id="ex-four-v"></b></label>
+    <div id="ex-four" class="chart"></div><p id="ex-four-t" style="margin:6px 0"></p>
+    <p class="muted" style="font-size:.8rem;margin:0">Dans un vrai four, l'onde rebondit dans les trois directions : les points sont moins réguliers que sur ce dessin, et l'on trouve souvent c à 10 ou 20 % près. C'est aussi pour cela qu'il y a un plateau tournant. Ne faites jamais tourner le four à vide, et pas de métal. À noter : 2 450 MHz n'est pas une « résonance de l'eau » ; les molécules d'eau, polaires, suivent le champ E avec un peu de retard, et ce frottement chauffe.</p></div>
+  <div class="callout" id="ex-2"><p style="margin:0 0 6px"><b>② Éteindre un écran avec des lunettes de soleil</b> · la direction de E</p>
+    <p><b>L'expérience.</b> Regardez un écran d'ordinateur à cristaux liquides à travers des lunettes polarisées, et tournez-les lentement. L'image s'assombrit, puis devient presque noire, puis revient.</p>
+    <p><b>L'explication.</b> La lumière d'un écran LCD sort avec un champ E dans une seule direction. Le verre polarisant ne laisse passer que la part de E qui suit son propre axe : cos θ pour le champ, cos² θ pour la lumière (loi de Malus, 1809). C'est exactement ce qui arrive à une antenne mal orientée (chapitre 2.1).</p>
+    <label>Angle entre E et l'axe du verre : <input type="range" id="ex-pola-a" min="0" max="90" step="1" value="35" style="vertical-align:middle"> <b id="ex-pola-v"></b></label>
+    <div id="ex-pola" class="chart"></div>
+    <p class="muted" style="font-size:.8rem;margin:0">Certains téléphones ont une couche qui brouille la polarisation : l'effet y est faible ou absent. Essayez aussi sur le ciel bleu, à angle droit du Soleil (jamais vers le Soleil), et sur les reflets d'une route mouillée : leur lumière est en partie polarisée, et c'est pour les couper que ces lunettes existent.</p></div>
+  <div class="callout" id="ex-3"><p style="margin:0 0 6px"><b>③ Faire taire un téléphone avec du papier d'aluminium</b> · la cage de Faraday</p>
+    <p><b>L'expérience.</b> Emballez un téléphone dans une ou deux couches d'aluminium bien refermées et appelez-le : il tombe sur messagerie. Laissez une fente de quelques centimètres : il se remet souvent à sonner. Un ascenseur fait le même effet, avec ses parois métalliques.</p>
+    <p><b>L'explication.</b> Le champ E de l'onde met en mouvement les électrons du métal, et ce courant rayonne à son tour une onde qui annule la première à l'intérieur. La feuille n'a pas besoin d'être épaisse : à 2 GHz, l'onde perd près des deux tiers de son amplitude tous les 2 µm d'aluminium (chapitre 1.5), et la feuille en fait 10 à 15. Ce sont les <b>trous</b> qui comptent : l'onde passe par une fente dont la longueur approche λ/2, et ne passe presque pas par un trou bien plus petit que λ.</p>
+    <p style="margin-bottom:0"><b>À voir aussi.</b> La porte du micro-ondes : ses trous d'un ou deux millimètres arrêtent une onde de 12 cm, mais laissent passer la lumière, dont la longueur d'onde est mille fois plus petite que le trou. Vous voyez le plat, il ne vous chauffe pas. <span class="muted">(Ne laissez pas le téléphone emballé : il émet plus fort pour retrouver le réseau, chauffe et se vide.)</span></p></div>
+  <div class="callout" id="ex-4"><p style="margin:0 0 6px"><b>④ Regarder le ciel changer de couleur</b> · la longueur d'onde face aux obstacles</p>
+    <p><b>L'observation.</b> Le ciel est bleu à midi, le Soleil orange ou rouge le soir. C'est la même lumière, et le même air.</p>
+    <p><b>L'explication.</b> Le champ E secoue les électrons des molécules d'air, qui se comportent comme de minuscules antennes et réémettent dans toutes les directions. Comme elles sont bien plus petites que λ, elles sont bien plus efficaces aux courtes longueurs d'onde : en 1/λ⁴ (Rayleigh, 1871). Le bleu est dispersé environ 4 fois plus que le rouge et nous arrive de partout. Le soir, la lumière traverse beaucoup plus d'air : le bleu s'est perdu en route, il reste le rouge.</p>
+    <label>Hauteur du Soleil : <input type="range" id="ex-ciel-h" min="0" max="90" step="1" value="40" style="vertical-align:middle"> <b id="ex-ciel-v"></b></label>
+    <div id="ex-ciel" class="chart"></div><p id="ex-ciel-t" style="margin:6px 0"></p>
+    <p class="muted" style="font-size:.8rem;margin:0">Calcul pour un air parfaitement pur ; les poussières et l'humidité rougissent encore les couchers de soleil. Le même phénomène limite la fibre optique (chapitre 11).</p></div>
+  <div class="callout" id="ex-5"><p style="margin:0 0 6px"><b>⑤ Payer sans contact… à 4 cm</b> · l'induction, sans onde</p>
+    <p><b>L'observation.</b> Une carte sans contact n'a pas de pile, et ne marche qu'à quelques centimètres, alors que le wifi traverse la maison. Pourquoi ?</p>
+    <p><b>L'explication.</b> Ce n'est pas une onde qui voyage. Le terminal fait osciller un champ B à 13,56 MHz dans une bobine ; la carte contient une bobine elle aussi ; le B qui varie y crée un courant (Faraday, chapitre 1.2), qui alimente la puce. La longueur d'onde serait de 22 m : à quelques centimètres, on est bien trop près pour que l'onde se soit détachée. Le champ d'une petite bobine s'effondre en 1/d³, alors que celui d'une onde baisse en 1/d. Cette faiblesse sert ici de sécurité.</p>
+    <label>Distance : <input type="range" id="ex-nfc-d" min="0" max="10" step="0.5" value="3" style="vertical-align:middle"> <b id="ex-nfc-v"></b></label>
+    <div id="ex-nfc" class="chart"></div><p id="ex-nfc-t" style="margin:6px 0"></p>
+    <p class="muted" style="font-size:.8rem;margin:0">Modèle simple : une bobine de 3,5 cm de rayon, la carte face à elle sur son axe. Même principe : la plaque à induction, la recharge sans fil, le badge d'immeuble.</p></div>
+
+  <h3 id="tc-maxwell-math" class="li-sub">1.5 Pour aller plus loin : les ondes de Maxwell en équations</h3>
+  <details class="callout"><summary><b>Ouvrir la démonstration complète</b> : de l'équation d'onde à l'énergie, à l'effet de peau et au rayonnement d'un dipôle (facultatif, la suite se lit sans)</summary>
   <p>Cette partie suit le raisonnement d'un cours de physique de premier cycle universitaire ou de classe préparatoire : des quatre équations à l'équation d'onde, puis à ce qu'elle dit de l'énergie, des matériaux et des antennes.</p>
 
   <p><b>1. Les outils.</b> L'opérateur nabla, ∇ = (∂/∂x, ∂/∂y, ∂/∂z), permet d'écrire, pour un champ <b>A</b> = (A<sub>x</sub>, A<sub>y</sub>, A<sub>z</sub>) :</p>
@@ -9677,7 +9727,7 @@
   <div class="mx-eq"><b>E</b>(z, t) = E₀ cos(kz − ωt) <b>e</b><sub>x</sub> &nbsp;&nbsp; avec &nbsp;&nbsp; k = 2π/λ (nombre d'onde), ω = 2πf (pulsation)</div>
   <p>En la remplaçant dans l'équation d'onde : −k² E = −(ω²/c²) E, donc <b>ω = c k</b>, c'est-à-dire <b>λ f = c</b> (la relation de dispersion du vide : toutes les fréquences vont à la même vitesse). Puis :</p>
   <ul class="mo-ul">
-    <li><b>L'onde est transverse</b> : ∇·<b>E</b> = 0 impose E<sub>z</sub> = 0. Le champ électrique est perpendiculaire à la direction de propagation ; sa direction s'appelle la <b>polarisation</b> (rectiligne ici ; circulaire pour le GPS, chapitre 17).</li>
+    <li><b>L'onde est transverse</b> : ∇·<b>E</b> = 0 impose E<sub>z</sub> = 0. Le champ électrique est perpendiculaire à la direction de propagation ; sa direction s'appelle la <b>polarisation</b> (rectiligne ici ; circulaire pour le GPS, chapitre 14).</li>
     <li><b>Le champ magnétique suit</b> : Faraday donne ∂B<sub>y</sub>/∂t = −∂E<sub>x</sub>/∂z, d'où <b>B</b> = (E₀/c) cos(kz − ωt) <b>e</b><sub>y</sub>. <b>E</b>, <b>B</b> et la direction de propagation forment un trièdre direct ; ils sont en phase, et <b>|B| = |E| / c</b> : le champ magnétique d'une onde est minuscule en teslas (pour E = 1 V/m, B = 3,3 nT).</li>
     <li><b>L'impédance du vide</b> : le rapport E / H (avec H = B/μ₀) vaut Z₀ = √(μ₀/ε₀) = μ₀c ≈ <b>377 Ω</b>. C'est la « résistance » que le vide oppose à l'onde ; une antenne bien conçue adapte l'impédance de son câble (50 Ω) à celle du vide.</li>
   </ul>
@@ -9720,9 +9770,37 @@
   <div class="mx-eq">∂H<sub>x</sub>/∂t = −(1/μ₀) ∂E<sub>z</sub>/∂y &nbsp;&nbsp;&nbsp; ∂H<sub>y</sub>/∂t = (1/μ₀) ∂E<sub>z</sub>/∂x &nbsp;&nbsp;&nbsp; ∂E<sub>z</sub>/∂t = (1/ε₀) (∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y)</div>
   <p>La méthode de Yee (1966) place E et H sur deux grilles décalées d'une demi-cellule, dans l'espace et dans le temps, et remplace chaque dérivée par une différence finie. À chaque pas, H est mis à jour à partir des différences de E voisins, puis E à partir des différences de H. Le schéma n'est stable que si c Δt ≤ Δx / √2 en 2D (condition de Courant-Friedrichs-Lewy) : l'onde ne doit pas franchir plus d'une cellule par pas de temps. Les bords absorbent l'onde par une couche amortissante, version simplifiée des « couches parfaitement adaptées » (PML) des logiciels industriels.</p>
   <p class="muted" style="font-size:.78rem">Pour approfondir : Richard Feynman, <i>Le Cours de physique de Feynman</i>, tome Électromagnétisme (1964) ; David J. Griffiths, <i>Introduction to Electrodynamics</i> (5ᵉ éd., 2023) ; José-Philippe Pérez, <i>Électromagnétisme : fondements et applications</i> (Dunod) ; Allen Taflove, <i>Computational Electrodynamics: The Finite-Difference Time-Domain Method</i>.</p>
+  </details>
 
   <h3 id="tc-antenne" class="ag-part">2. L'antenne : rayonner et capter</h3>
   <p>Une antenne est un conducteur dans lequel on fait osciller des électrons à la fréquence voulue. Elle rayonne efficacement quand sa taille est de l'ordre de la longueur d'onde : le <b>dipôle demi-onde</b> (deux brins de λ/4) est la référence. C'est pourquoi les antennes des grandes ondes sont des pylônes de plusieurs centaines de mètres et celles du wifi des pistes de 3 cm sur un circuit imprimé. La même antenne sert à émettre et à recevoir (réciprocité).</p>
+  <h3 id="tc-capte" class="li-sub">2.1 Comment un simple fil capte une onde</h3>
+  <ol style="max-width:100ch">
+    <li><b>L'onde arrive</b> : en chaque point du fil, il y a un champ E, donc une force sur les électrons.</li>
+    <li><b>Les électrons suivent</b> : E oscille, ils vont et viennent le long du fil au même rythme. C'est un courant alternatif.</li>
+    <li><b>La longueur compte</b> : arrivées au bout du fil, les charges s'accumulent et repoussent les suivantes. À une longueur proche de λ/2, ce va-et-vient tombe en rythme avec l'onde, comme une balançoire poussée au bon moment : c'est la <b>résonance</b>.</li>
+    <li><b>Le récepteur trie</b> : toutes les émissions arrivent en même temps sur le fil. Un filtre ne garde qu'une fréquence, puis on amplifie et on lit le message (chapitre 6).</li>
+  </ol>
+  <p>Émettre, c'est le même film à l'envers : on pousse les électrons avec un courant, ils rayonnent une onde. Dans le simulateur, vous êtes <b>face à l'onde</b>, qui vient vers vous : l'écran est une des « feuilles » du chapitre 1.1, et E y est le même partout.</p>
+  <div class="callout">
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:8px">
+      <div class="seg" id="an-f" role="group" aria-label="Fréquence"><button type="button" data-f="100000000">FM 100 MHz</button><button type="button" data-f="800000000">4G 800 MHz</button><button type="button" data-f="2450000000">wifi 2,45 GHz</button></div>
+      <label>Orientation du fil : <input type="range" id="an-ang" min="0" max="90" step="1" value="0" style="vertical-align:middle"> <b id="an-ang-v"></b></label>
+      <label>Longueur : <input type="range" id="an-l" min="0.05" max="0.85" step="0.01" value="0.48" style="vertical-align:middle"> <b id="an-l-v"></b></label>
+      <div class="seg"><button type="button" id="an-play"></button></div>
+    </div>
+    <canvas id="an-cv" role="img" aria-label="Un fil dans une onde : les électrons vont et viennent, le récepteur au centre s'allume" style="width:100%;max-width:900px;border-radius:8px;display:block"></canvas>
+    <p id="an-txt" style="margin:8px 0;font-size:.9rem"></p>
+    <p class="muted" style="margin:0;font-size:.85rem">Puissance reçue selon la longueur du fil, pour l'orientation choisie</p>
+    <div id="an-courbe" class="chart"></div>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Flèches orange : le champ E. Points bleus : les électrons (déplacement énormément exagéré). Au centre : le récepteur, d'autant plus lumineux qu'il reçoit de puissance. Calcul : dipôle mince, récepteur de 73 Ω sans circuit d'adaptation ; un vrai appareil ajoute ce circuit, qui permet d'utiliser des antennes plus courtes, au prix d'une bande plus étroite.</p>
+  </div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>Les râteaux de télévision sur les toits</b> : leurs brins sont le plus souvent horizontaux, parce que l'émetteur envoie un champ E horizontal. Ils mesurent 20 à 30 cm, la moitié de la longueur d'onde de la TNT. Et ils pointent tous vers le même émetteur.</li>
+    <li><b>Les écouteurs à fil qui servaient d'antenne FM</b> aux téléphones : il faut environ 75 cm (λ/4 à 100 MHz), que le téléphone n'a pas.</li>
+    <li><b>Toucher l'antenne d'un poste de radio</b> change la réception : votre corps, conducteur, la prolonge et la désaccorde, en bien ou en mal.</li>
+  </ul></div>
+  <h3 id="tc-gain" class="li-sub">2.2 Concentrer et orienter : gain et antennes réseau</h3>
   <div class="callout small"><ul>
     <li><b>Gain et directivité</b> : une antenne ne crée pas d'énergie ; elle la concentre dans certaines directions. Le gain (en dBi, par rapport à une source qui rayonne également dans toutes les directions) mesure cette concentration : 2,15 dBi pour un dipôle, 15 à 20 dBi pour un panneau de station 4G, 35 à 45 dBi pour une parabole de télévision par satellite.</li>
     <li><b>Surface effective</b> : à la réception, une antenne de gain G capte la puissance qui traverse une surface A = G λ² / 4π. À gain égal, une antenne capte <b>moins</b> à haute fréquence (λ plus petite) : c'est l'origine du terme en f² dans la formule de Friis (chapitre 3).</li>
@@ -9740,7 +9818,18 @@
   <h3 id="tc-propag" class="ag-part">3. La propagation : affaiblissement, obstacles, atmosphère</h3>
   <p>Dans le vide, la puissance se répartit sur une sphère de plus en plus grande : elle décroît en 1/d². Avec deux antennes, la <b>formule de Friis</b> donne la puissance reçue :</p>
   <p style="font-size:1.1rem;text-align:center"><b>P<sub>r</sub> = P<sub>e</sub> · G<sub>e</sub> · G<sub>r</sub> · (λ / 4π d)²</b>, soit en dB : affaiblissement = 20 log₁₀(d<sub>km</sub>) + 20 log₁₀(f<sub>MHz</sub>) + 32,4</p>
-  <p>Tout le métier de l'ingénieur radio tient dans le <b>bilan de liaison</b> : puissance émise + gains d'antennes − pertes &gt; sensibilité du récepteur + marge. Le récepteur, lui, est limité par le <b>bruit thermique</b> : kTB = −174 dBm par hertz de bande à 20 °C, soit −101 dBm pour 20 MHz de wifi, plus le facteur de bruit du récepteur (5 à 10 dB).</p>
+  <p><b>Le bilan de liaison : est-ce que ça va passer ?</b> C'est la question de base de l'ingénieur radio, et c'est une simple soustraction, comme un compte en banque. On part de la puissance émise, on retire ce qui se perd en route, et on regarde si ce qui arrive est encore plus fort que le bruit. C'est comme parler dans une pièce : on vous comprend si votre voix, affaiblie par la distance, dépasse encore le brouhaha.</p>
+  <p>On compte en décibels parce qu'ils transforment les multiplications en additions : −10 dB, c'est 10 fois moins ; −20 dB, 100 fois moins ; −30 dB, 1 000 fois moins. Le « dBm » est une puissance comparée à 1 milliwatt : 0 dBm = 1 mW. Exemple, un wifi à 5,5 GHz, à 10 m, derrière deux murs :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Étape</th><th>En dB</th><th>En clair</th></tr></thead><tbody>
+    <tr><td>La box émet</td><td>20 dBm</td><td>100 mW</td></tr>
+    <tr><td>Son antenne concentre un peu l'onde</td><td>+ 3 dB</td><td>2 fois plus vers vous</td></tr>
+    <tr><td>10 m de distance</td><td>− 67 dB</td><td>5 millions de fois moins</td></tr>
+    <tr><td>Deux murs porteurs</td><td>− 24 dB</td><td>250 fois moins</td></tr>
+    <tr><td><b>Ce qui arrive au téléphone</b></td><td><b>− 68 dBm</b></td><td>0,15 milliardième de watt</td></tr>
+    <tr><td>Le bruit dans le récepteur</td><td>− 94 dBm</td><td>le brouhaha</td></tr>
+    <tr><td><b>La différence</b></td><td><b>26 dB</b></td><td>le signal est 400 fois plus fort que le bruit : ça passe, et bien</td></tr>
+  </tbody></table></div>
+  <p><b>D'où vient ce bruit ?</b> De la chaleur : dans tout circuit, les électrons s'agitent au hasard, et cette agitation ressemble à un signal. On ne peut pas l'éviter, seulement la réduire en écoutant une bande plus étroite. Sa puissance vaut k T B (k : constante de Boltzmann, T : température, B : largeur de bande), soit −174 dBm pour chaque hertz écouté. Pour 20 MHz de wifi, cela fait −101 dBm, auxquels s'ajoutent 5 à 10 dB de bruit propre au récepteur (7 dans l'exemple). Quand on s'éloigne, le signal baisse mais pas le bruit : le débit diminue, puis la liaison coupe.</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:6px 0">
     <label>Liaison <select id="tc-lien"><option value="wifi">Wifi 5 GHz dans une maison</option><option value="4g">Antenne 4G (800 MHz) → téléphone</option><option value="5g">5G 3,5 GHz en ville</option><option value="geo">Satellite géostationnaire (12 GHz) → parabole</option><option value="leo">Satellite en orbite basse (12 GHz) → antenne plate</option><option value="lune">Terre → Lune (radioamateur 144 MHz)</option></select></label>
     <label>Distance <input type="range" id="tc-dist" min="0" max="1" step="0.005" value="0.5"> <b id="tc-dist-v"></b></label>
@@ -9758,6 +9847,12 @@
     <li><b>L'ionosphère</b> : en dessous d'environ 30 MHz (ondes courtes), les couches ionisées de la haute atmosphère, entre 80 et 400 km, réfléchissent les ondes ; par rebonds successifs, une émission fait le tour de la Terre. C'est ainsi que Marconi a traversé l'Atlantique en 1901, et que les radioamateurs et les armées communiquent encore sans infrastructure.</li>
     <li><b>Les trajets multiples</b> : en ville, l'onde arrive par plusieurs chemins (réflexions sur les façades) qui s'additionnent ou s'annulent selon la position : le signal varie de 20 à 30 dB en quelques centimètres (évanouissement de Rayleigh). Les systèmes modernes en tirent parti (MIMO, chapitre 7).</li>
   </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>La radio qui grésille au feu rouge</b> : avancez d'un mètre, elle revient. Les échos sur les immeubles s'ajoutent ou s'annulent selon l'endroit, et en FM (λ = 3 m) les creux sont espacés d'environ 1,5 m.</li>
+    <li><b>Le tunnel routier</b> : l'onde n'entre dans un tuyau que si sa demi-longueur d'onde tient dans sa largeur. Les grandes et moyennes ondes (λ de plusieurs centaines de mètres) sont coupées dès l'entrée ; la FM (3 m) y pénètre un peu. Dans les longs tunnels, on la réémet à l'intérieur.</li>
+    <li><b>La parabole pendant l'orage</b> : l'image se fige quand l'averse est la plus forte. À 12 GHz (λ = 2,5 cm), les gouttes ne sont plus négligeables devant la longueur d'onde.</li>
+    <li><b>Les ondes moyennes la nuit</b> : après le coucher du Soleil, un vieux poste AM capte des stations étrangères inaudibles le jour. La couche basse de l'ionosphère, qui absorbait l'onde, disparaît ; les couches hautes la renvoient vers le sol.</li>
+  </ul></div>
 
   <h2 id="tc-partie2" class="cr-partie">II. Le signal et l'information</h2>
   <h3 id="tc-fourier" class="ag-part">4. Fourier et l'échantillonnage : le signal vu en fréquences</h3>
@@ -9773,6 +9868,9 @@
   <label style="display:block;margin:6px 0">Fréquence d'échantillonnage <input type="range" id="tc-fe" min="0.6" max="8" step="0.05" value="4"> <b id="tc-fe-v"></b> (signal à 1 kHz)</label>
   <div id="tc-alias" class="chart"></div>
   <p class="muted" id="tc-alias-txt" style="font-size:.85rem;margin:4px 0 0"></p>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>La voix au téléphone classique</b> : « s » et « f » s'y confondent. Le réseau ne garde que 300 à 3 400 Hz, échantillonnés 8 000 fois par seconde ; les sifflantes sont au-dessus. Un appel par internet en « voix HD » monte à 7 kHz, et la différence s'entend tout de suite.</li>
+  </ul></div>
 
   <h3 id="tc-shannon" class="ag-part">5. Shannon : la limite absolue du débit</h3>
   <p>En 1948, Claude Shannon fonde la théorie de l'information. Il montre qu'un canal de largeur de bande B, perturbé par un bruit, a une <b>capacité</b> maximale, et qu'en dessous de cette capacité on peut transmettre <b>sans erreur</b> grâce à un codage adapté :</p>
@@ -9802,6 +9900,9 @@
     <li><b>Adaptation de lien</b> : votre téléphone et votre box changent de modulation plusieurs fois par seconde selon la qualité mesurée : 1024-QAM près du routeur, QPSK au fond du jardin. C'est pourquoi le débit baisse progressivement avec la distance au lieu de s'effondrer.</li>
     <li><b>Pourquoi la FM sonne mieux que l'AM</b> : le bruit modifie surtout l'amplitude ; en codant le son dans la fréquence, la FM y est peu sensible, au prix d'une bande dix fois plus large (200 kHz contre 9 kHz).</li>
   </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>Un éclair à la radio</b> : en AM, chaque éclair craque dans le haut-parleur, car il ajoute de l'amplitude ; en FM, presque rien.</li>
+  </ul></div>
 
   <h3 id="tc-ofdm" class="ag-part">7. OFDM, accès multiple et codes correcteurs</h3>
   <p>Envoyer des symboles très courts sur une bande large pose un problème : les échos (trajets multiples, chapitre 3) arrivent avec quelques microsecondes de retard et brouillent le symbole suivant. La solution, adoptée par le wifi, la 4G, la 5G, la TNT et l'ADSL, est l'<b>OFDM</b> : découper la bande en centaines ou milliers de <b>sous-porteuses</b> étroites, chacune portant des symboles lents (quelques microsecondes) qui supportent les échos. Les sous-porteuses sont espacées exactement de 1/T (T la durée d'un symbole) : leurs spectres se chevauchent, mais chacune s'annule au centre des autres (orthogonalité). Le calcul se fait par une transformée de Fourier rapide (FFT) dans la puce.</p>
@@ -9813,6 +9914,9 @@
     <tr><td><b>MIMO</b></td><td>plusieurs flux sur la même fréquence, séparés par la géométrie des antennes</td><td>wifi depuis 2009, 4G, 5G</td></tr>
     <tr><td><b>Codes correcteurs</b></td><td>on ajoute de la redondance calculée (par exemple 1 bit sur 3) qui permet de corriger les erreurs ; codes LDPC et polaires en 5G</td><td>partout ; c'est ce qui permet d'approcher la limite de Shannon</td></tr>
   </tbody></table></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>La télévision numérique ne « neige » plus</b> : l'image est parfaite, puis se fige en carrés, sans intermédiaire. Tant que les erreurs restent sous le seuil des codes correcteurs, elles sont toutes réparées ; au-delà, plus rien ne l'est.</li>
+  </ul></div>
 
   <h2 id="tc-partie3" class="cr-partie">III. Pourquoi telle fréquence et pas une autre ?</h2>
   <h3 id="tc-choix" class="ag-part">8. Le compromis portée, débit, pénétration</h3>
@@ -9848,7 +9952,11 @@
   <div class="callout small"><ul>
     <li><b>Le débit affiché n'est jamais atteint</b> : il suppose la meilleure modulation, la bande la plus large et le maximum de flux MIMO. Un téléphone à deux antennes à quelques mètres d'un routeur wifi 6 obtient typiquement 500 à 900 Mb/s ; le protocole (attentes, accusés de réception) consomme 30 à 50 % du débit radio.</li>
     <li><b>2,4 GHz ou 5 GHz ?</b> 2,4 GHz porte plus loin et traverse mieux les murs, mais n'offre que trois canaux propres de 20 MHz, partagés avec le Bluetooth, les micro-ondes et les voisins. 5 et 6 GHz offrent des dizaines de canaux et des largeurs de 80 à 320 MHz, mais sur une pièce ou deux.</li>
-    <li><b>Améliorer son wifi</b> : placer le routeur en hauteur et au centre, choisir un canal peu utilisé (chapitre 16), préférer un réseau maillé ou un câble Ethernet vers un second point d'accès plutôt qu'un répéteur, qui divise le débit par deux.</li>
+    <li><b>Améliorer son wifi</b> : placer le routeur en hauteur et au centre, choisir un canal peu utilisé (chapitre 17), préférer un réseau maillé ou un câble Ethernet vers un second point d'accès plutôt qu'un répéteur, qui divise le débit par deux.</li>
+  </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>Le micro-ondes contre le wifi</b> : lancez un test de débit en 2,4 GHz près du four, puis allumez-le. Sa cage laisse fuir une infime partie de ses 800 W, sans danger, mais c'est assez pour gêner un récepteur qui écoute des millionièmes de milliwatt. En 5 GHz, aucun effet.</li>
+    <li><b>La carte de votre appartement</b> : promenez une application de mesure du wifi (en dBm) de pièce en pièce. Un mur en béton coûte 10 à 15 dB, une cloison 3 dB, un miroir ou un frigo bien plus. Déplacez-vous de 6 cm (λ/2 à 2,4 GHz) : le chiffre peut déjà changer nettement.</li>
   </ul></div>
 
   <h3 id="tc-mobile" class="ag-part">10. Le téléphone mobile : de la 1G à la 5G</h3>
@@ -9863,6 +9971,10 @@
     <tr><td><b>6G</b></td><td>vers 2030</td><td>en normalisation : fréquences plus hautes (7 à 15 GHz, puis au-delà de 100 GHz), intégration des satellites, détection radar par le réseau</td><td>–</td><td>–</td></tr>
   </tbody></table></div>
   <p class="muted" style="font-size:.8rem">Débits typiques observés, non débits maximaux. Mesures de l'Arcep pour la France : <a href="https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/qualite-des-services-mobiles.html" target="_blank" rel="noopener">qualité des services mobiles</a>.</p>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>La batterie qui fond à la campagne</b> : loin de l'antenne, le téléphone émet à pleine puissance (environ 200 mW) ; juste à côté, des milliers de fois moins.</li>
+    <li><b>Toutes les barres, mais rien ne charge</b> : dans un stade, le signal est fort, mais la cellule partage son débit entre des milliers de personnes. Les barres mesurent la puissance reçue, pas la place disponible.</li>
+  </ul></div>
 
   <h3 id="tc-fibre" class="ag-part">11. La fibre optique</h3>
   <p>Une fibre optique est un fil de verre de silice ultra-pure de 125 µm (l'épaisseur d'un cheveu), dont le cœur (9 µm en monomode) a un indice de réfraction légèrement plus élevé que la gaine : la lumière y reste piégée par <b>réflexion totale</b>. Son atout : une atténuation de 0,2 dB/km à 1,55 µm. Après 100 km, il reste encore 1 % de la lumière ; un câble de cuivre téléphonique perd la même proportion en quelques centaines de mètres pour les hautes fréquences de l'ADSL.</p>
@@ -9874,6 +9986,9 @@
     <li><b>Pourquoi 1,55 µm</b> : aux courtes longueurs d'onde, la diffusion de Rayleigh par les fluctuations du verre (en 1/λ⁴, la même qui rend le ciel bleu) domine ; aux grandes, l'absorption infrarouge des liaisons Si–O. Le minimum tombe vers 1,55 µm. Par chance, c'est aussi là que fonctionne l'amplificateur à fibre dopée à l'erbium (1987), qui amplifie directement la lumière sans la convertir en électricité : la clé des câbles transocéaniques.</li>
     <li><b>Le multiplexage en longueur d'onde (WDM)</b> : on envoie 80 à 120 couleurs différentes dans la même fibre, chacune portant 100 à 800 Gb/s. Une seule paire de fibres transporte ainsi plusieurs dizaines de térabits par seconde.</li>
     <li><b>La fibre jusqu'au domicile (FTTH)</b> : en France, la fibre est devenue en 2022 la première technologie d'accès fixe, devant le cuivre (ADSL), dont l'arrêt progressif est programmé jusqu'en 2030 (<a href="https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-fixes/la-fermeture-du-reseau-cuivre.html" target="_blank" rel="noopener">Arcep</a>).</li>
+  </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>La lumière prisonnière d'un filet d'eau</b> : percez une bouteille d'eau transparente, éclairez le trou par l'arrière avec une lampe de poche, dans le noir. La lumière suit le jet qui se courbe, par réflexion totale. C'est l'expérience de Colladon (Genève, 1841), et le principe de la fibre.</li>
   </ul></div>
 
   <h3 id="tc-cables" class="ag-part">12. Câbles sous-marins et satellites : pourquoi les deux ?</h3>
@@ -9897,8 +10012,11 @@
     <li><b>Le laser entre satellites</b> : les constellations récentes relient leurs satellites par laser ; dans le vide, la lumière va 1,5 fois plus vite que dans le verre. Sur de très longues distances, un trajet par l'espace peut être plus rapide qu'un câble, ce qui intéresse le trading à haute fréquence.</li>
     <li><b>Souveraineté</b> : l'Union européenne prépare sa propre constellation, IRIS², pour les communications gouvernementales ; la France est aussi un acteur majeur des câbles sous-marins (Alcatel Submarine Networks, Orange Marine).</li>
   </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>Les paraboles regardent toutes du même côté</b> : vers le sud, au-dessus de l'équateur, là où sont les satellites géostationnaires. En France, la plupart visent Astra (19,2° Est) : elles donnent le sud-sud-est.</li>
+    <li><b>Un train de points lumineux après le coucher du Soleil</b> : des satellites en orbite basse fraîchement lancés, encore éclairés alors que vous êtes dans l'ombre. Ils traversent le ciel en quelques minutes ; un géostationnaire, lui, ne bouge pas.</li>
+  </ul></div>
 
-  <h2 id="tc-partie5" class="cr-partie">V. Autres angles</h2>
   <h3 id="tc-internet" class="ag-part">13. Internet : couches, paquets, latence</h3>
   <p>Internet n'est pas un réseau mais un accord : des milliers de réseaux indépendants (environ 75 000 « systèmes autonomes ») qui échangent des <b>paquets</b> selon des protocoles communs. Chaque paquet porte l'adresse de destination et voyage seul, routeur après routeur ; c'est le contraire du téléphone classique, qui réservait un circuit pour toute la conversation. L'architecture est en <b>couches</b>, chacune ignorant les détails des autres :</p>
   <div id="tc-couches" class="chart"></div>
@@ -9906,17 +10024,90 @@
     <li><b>La latence ne baisse plus</b> : le débit progresse de 40 à 50 % par an, mais la vitesse de la lumière est fixe. Paris – Sydney, c'est au minimum 170 ms aller-retour dans la fibre. D'où les centres de données et les serveurs de cache placés près des utilisateurs.</li>
     <li><b>TCP et la fenêtre de congestion</b> : TCP garantit que tout arrive, dans l'ordre, en renvoyant ce qui est perdu ; il interprète une perte comme un embouteillage et ralentit. Sur un lien radio, où les pertes viennent du bruit, ce réflexe est contre-productif : d'où les protocoles récents (QUIC, BBR).</li>
   </ul></div>
+  <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
+    <li><b>Mesurer la distance d'un serveur</b> : la commande <code>ping</code> affiche le temps d'aller-retour. La lumière fait 100 km aller et retour par milliseconde dans la fibre : 80 ms, c'est au plus 8 000 km. Un site « américain » qui répond en 8 ms est en réalité servi depuis un centre de données tout proche.</li>
+  </ul></div>
 
-  <h3 id="tc-gps" class="ag-part">14. GPS, santé, énergie, souveraineté</h3>
+  <h3 id="tc-gps2" class="ag-part">14. Le GPS de A à Z : comment un récepteur trouve sa position</h3>
+  <p>Le « récepteur », c'est toute la chaîne qui transforme une onde radio venue de 20 000 km en latitude et longitude. Dans un téléphone, elle tient sur une puce de quelques millimètres. Dans un projet de radio logicielle (chapitre 16), on la coupe en deux : du <b>matériel</b> qui capte et numérise l'onde, et un <b>logiciel</b> qui fait tout le reste.</p>
   <div class="callout small"><ul>
-    <li><b>Le GPS est une horloge</b> (le fonctionnement complet du récepteur est détaillé au <a href="#telecom" data-to="tc-gps2">chapitre 17</a>) : chaque satellite (≈ 31 en service, à 20 200 km) émet l'heure de son horloge atomique. Le récepteur mesure le retard de quatre satellites au moins et en déduit sa position et l'heure. Une erreur d'une microseconde donne 300 m d'erreur. Il faut même corriger la relativité : les horloges des satellites avancent de 38 microsecondes par jour par rapport au sol (+45 µs dues à la gravité plus faible, −7 µs dues à leur vitesse), soit 11 km d'erreur par jour sans correction. L'Europe a son propre système, Galileo.</li>
+    <li><b>Le GPS est une horloge</b> : chaque satellite (≈ 31 en service, à 20 200 km) émet l'heure de son horloge atomique. Le récepteur mesure le retard de quatre satellites au moins et en déduit sa position et l'heure. Une erreur d'une microseconde donne 300 m d'erreur. Il faut même corriger la relativité : les horloges des satellites avancent de 38 microsecondes par jour par rapport au sol (+45 µs dues à la gravité plus faible, −7 µs dues à leur vitesse), soit 11 km d'erreur par jour sans correction. L'Europe a son propre système, Galileo.</li>
+    <li><b>À observer</b> : en mode avion, la plupart des téléphones se localisent toujours (l'application de cartes, avec un plan téléchargé). Le GPS ne fait que <b>recevoir</b> : il n'envoie rien aux satellites. Sans réseau, le premier point est seulement plus long à venir. Entre deux rangées d'immeubles, le point saute d'une rue à l'autre : les échos allongent le trajet mesuré.</li>
+  </ul></div>
+  <h3 id="tc-gps2-1" class="li-sub">14.1 Ce qui arrive du ciel : un signal plus faible que le bruit</h3>
+  <div class="callout small"><ul>
+    <li><b>Les satellites</b> : une trentaine, à 20 200 km d'altitude, à 3,9 km/s, sur six plans d'orbite. Chacun émet en continu sur <b>1 575,42 MHz</b> (bande L1, longueur d'onde 19 cm), avec environ 25 à 50 W.</li>
+    <li><b>Ce qui arrive au sol</b> : environ <b>10⁻¹⁶ W</b> (−130 dBm), une ampoule de 50 W vue à la distance d'un aller-retour Terre-Lune.</li>
+    <li><b>Le bruit</b> : l'agitation thermique des électrons produit une puissance kTB, soit −174 dBm/Hz × 2 MHz de bande ≈ <b>−111 dBm</b>. Le signal GPS est donc enfoui <b>environ 20 dB sous le bruit</b>, cent fois plus faible. Impossible de le « voir » directement sur un analyseur de spectre.</li>
+    <li><b>La parade, le code</b> : chaque satellite module son onde avec sa propre séquence pseudo-aléatoire de <b>1 023 « chips »</b> (le code C/A), répétée 1 000 fois par seconde (1,023 Mchip/s). Tous émettent sur la même fréquence et se distinguent par leur code : c'est l'accès multiple par répartition de code (CDMA, chapitre 7). Ces codes sont produits par deux registres à décalage de 10 bits (G1 et G2) ; le simulateur ci-dessous les génère exactement comme la norme IS-GPS-200.</li>
+  </ul></div>
+
+  <h3 id="tc-gps2-2" class="li-sub">14.2 Le matériel : capter, amplifier, filtrer, numériser</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Étape</th><th>Composant</th><th>Ce qu'il fait</th></tr></thead><tbody>
+    <tr><td><b>Antenne</b></td><td>« patch » en céramique d'environ 25 mm</td><td>les ondes font osciller les électrons du métal ; elle est taillée pour 1,5 GHz et pour la polarisation circulaire droite des satellites</td></tr>
+    <tr><td><b>Amplificateur faible bruit</b> (LNA)</td><td>intégré à l'antenne « active », alimenté par le câble</td><td>multiplie le signal par environ 500 (+28 dB) <b>avant</b> le câble, pour que les pertes du câble ne dégradent pas le rapport signal/bruit (formule de Friis du bruit)</td></tr>
+    <tr><td><b>Filtre</b></td><td>filtre à ondes de surface</td><td>ne garde qu'environ 2 MHz autour de 1 575 MHz, rejette le wifi, la 4G, la FM</td></tr>
+    <tr><td><b>Mélangeur</b></td><td>tuner de la clé RTL-SDR</td><td>multiplie le signal par une onde locale pour le ramener de 1,5 GHz vers la bande de base, comme une radio FM</td></tr>
+    <tr><td><b>Convertisseur</b></td><td>puce de la clé</td><td>mesure la tension environ 2 millions de fois par seconde, en deux voies décalées d'un quart de période (I et Q), pour garder la phase de l'onde</td></tr>
+    <tr><td><b>USB</b></td><td></td><td>envoie environ 4 Mo par seconde à l'ordinateur : un fichier qui ressemble à du bruit pur</td></tr>
+  </tbody></table></div>
+
+  <h3 id="tc-gps2-3" class="li-sub">14.3 L'acquisition : faire sortir le satellite du bruit</h3>
+  <p>Le logiciel connaît les 32 codes. Pour chaque satellite, il multiplie le signal reçu par une copie de son code, en essayant tous les <b>décalages</b> possibles (le retard du signal) et toutes les <b>fréquences</b> possibles (l'effet Doppler, ±5 kHz selon que le satellite s'approche ou s'éloigne). Quand la copie est alignée, le signal s'additionne de façon cohérente et le bruit, aléatoire, se moyenne : sur 1 ms, le gain est de 1 023, soit <b>+30 dB</b>. Le calcul de tous les décalages d'un coup se fait par FFT : corrélation = FFT⁻¹[ FFT(signal) × conj(FFT(code)) ].</p>
+  <div class="callout">
+    <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
+      <label>Puissance du signal / bruit : <input type="range" id="gps-snr" min="-35" max="0" step="1" value="-20" style="vertical-align:middle"> <b id="gps-snr-v"></b></label>
+      <label>Durée d'intégration : <input type="range" id="gps-ms" min="1" max="20" step="1" value="1" style="vertical-align:middle"> <b id="gps-ms-v"></b></label>
+      <label>Erreur sur le Doppler testé : <input type="range" id="gps-df" min="-1500" max="1500" step="50" value="0" style="vertical-align:middle"> <b id="gps-df-v"></b></label>
+      <label>Code cherché : <select id="gps-prn"><option value="7" selected>satellite 7 (présent)</option><option value="3">satellite 3 (absent)</option><option value="1">satellite 1 (absent)</option></select></label>
+    </div>
+    <div id="gps-corr" class="chart" style="margin-top:6px"></div>
+    <p id="gps-corr-out" style="margin:4px 0 0;font-size:.88rem"></p>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Simulation : 1 ms de signal échantillonné à 2,048 MHz (comme une clé RTL-SDR), un satellite (le n° 7) avec un retard de 400,5 chips et un Doppler de 2 350 Hz, plus un bruit gaussien. Le récepteur retire la fréquence qu'il teste, corrèle par FFT, puis additionne la puissance sur plusieurs millisecondes. Essayez −30 dB avec 1 ms, puis 20 ms.</p>
+  </div>
+
+  <h3 id="tc-gps2-4" class="li-sub">14.4 La poursuite et le décodage : rester accroché, lire le message</h3>
+  <div class="callout small"><ul>
+    <li><b>La poursuite</b> : une fois le satellite trouvé, il bouge (le Doppler change de quelques Hz par seconde) et l'horloge de la clé dérive. Deux boucles d'asservissement le suivent : une boucle de code (DLL), qui compare la corrélation un demi-chip en avance et en retard pour rester centrée sur le pic, et une boucle de phase (PLL, ou de Costas), qui garde la porteuse alignée au degré près. C'est de l'automatique pure : gain de boucle, bande passante (quelques Hz), stabilité.</li>
+    <li><b>Le message de navigation</b> : par-dessus le code, chaque satellite envoie des données à 50 bits/s (chaque bit dure 20 répétitions du code). Elles sont organisées en sous-trames de 6 s, qui commencent par un mot de synchronisation (10001011) et donnent l'<b>heure d'émission</b> (le « temps de la semaine »), l'état et les corrections d'horloge du satellite, et ses <b>éphémérides</b> : les paramètres de son orbite képlérienne (demi-grand axe, excentricité, inclinaison, etc.). Il faut environ 30 s de poursuite sans interruption pour tout recevoir.</li>
+    <li><b>La pseudo-distance</b> : l'heure d'émission lue dans le message, plus le décalage précis du code (au centième de chip, soit quelques mètres), donne l'instant d'émission à quelques nanosecondes près. Multiplié par la vitesse de la lumière, le temps de trajet donne la distance au satellite (environ 20 000 à 25 000 km). On parle de « pseudo »-distance, car elle est faussée par l'erreur de l'horloge du récepteur.</li>
+  </ul></div>
+
+  <h3 id="tc-gps2-5" class="li-sub">14.5 La position : quatre inconnues, quatre satellites</h3>
+  <p>L'horloge du récepteur (un quartz à quelques euros) est imprécise ; celles des satellites sont atomiques. Une erreur d'horloge de 1 µs fausse <b>toutes</b> les distances de 300 m. On en fait donc une inconnue : la pseudo-distance au satellite i vaut ρᵢ = ‖sᵢ − r‖ + c·b + bruit, avec quatre inconnues (x, y, z de r, et le biais b). Il faut au moins <b>quatre satellites</b>, et on résout par moindres carrés, en linéarisant autour d'une estimation (méthode de Gauss-Newton). La qualité dépend de la géométrie : des satellites bien répartis dans le ciel donnent une petite <b>dilution de précision</b> (DOP), des satellites groupés une grande.</p>
+  <div class="callout">
+    <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
+      <label>Écart angulaire des satellites : <input type="range" id="gps-ouv" min="10" max="150" step="5" value="110" style="vertical-align:middle"> <b id="gps-ouv-v"></b></label>
+      <label>Erreur d'horloge du récepteur : <input type="range" id="gps-biais" min="-2" max="2" step="0.1" value="0.5" style="vertical-align:middle"> <b id="gps-biais-v"></b></label>
+      <label>Bruit de mesure : <input type="range" id="gps-bruit" min="0" max="20" step="1" value="3" style="vertical-align:middle"> <b id="gps-bruit-v"></b></label>
+      <label><input type="checkbox" id="gps-hor"> estimer l'horloge (inconnue supplémentaire)</label>
+    </div>
+    <div id="gps-tri" class="chart" style="margin-top:6px"></div>
+    <p id="gps-tri-out" style="margin:4px 0 0;font-size:.88rem"></p>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Vue en coupe, en deux dimensions : il suffit alors de trois satellites pour (x, y, b) ; on en utilise quatre. Dans l'espace, il en faut quatre pour (x, y, z, b).</p>
+  </div>
+  <div class="callout small"><ul>
+    <li><b>Les autres corrections</b> : l'ionosphère retarde le signal (de 2 à 50 m selon l'heure et l'activité solaire ; un modèle diffusé par les satellites en corrige environ la moitié, et les récepteurs bi-fréquence l'éliminent) ; la troposphère (environ 2,5 m au zénith) ; la rotation de la Terre pendant le trajet (effet Sagnac, quelques dizaines de mètres) ; et la <b>relativité</b> : les horloges des satellites avancent d'environ 38 µs par jour par rapport au sol (+45 µs par la gravité plus faible, −7 µs par la vitesse) ; leur fréquence est réglée en usine en conséquence, et un terme dû à l'excentricité de l'orbite est corrigé par le récepteur.</li>
+    <li><b>La précision obtenue</b> : 2 à 5 m pour un récepteur simple ; de l'ordre du mètre avec Galileo et plusieurs fréquences ; quelques <b>centimètres</b> en mesurant la phase de la porteuse avec une station de référence proche (RTK).</li>
+  </ul></div>
+
+  <h3 id="tc-gps2-6" class="li-sub">14.6 Le faire soi-même : trois niveaux</h3>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Niveau</th><th>Matériel</th><th>Ce que l'on fait</th></tr></thead><tbody>
+    <tr><td><b>1. Lire son GPS</b></td><td>ESP32 + module u-blox NEO-M8N (environ 25 €)</td><td>décoder soi-même les trames NMEA, calculer distance et cap, mesurer la précision réelle d'un GPS immobile : <a href="projets/gps-nmea/README.md" target="_blank" rel="noopener">le projet complet (code ESP32 et analyse Python)</a></td></tr>
+    <tr><td><b>2. Calculer sa position</b></td><td>module u-blox M8T ou F9P (mesures brutes)</td><td>récupérer les pseudo-distances et les éphémérides, et faire soi-même le calcul de 17.5</td></tr>
+    <tr><td><b>3. Le récepteur complet</b></td><td>clé RTL-SDR v4 + antenne active (environ 55 €)</td><td>enregistrer le signal brut et coder toute la chaîne de 17.3 à 17.5 : acquisition, poursuite, décodage, position. Référence : Borre et al., <i>A Software-Defined GPS and Galileo Receiver</i> (Birkhäuser, 2007) ; logiciels libres GNSS-SDR et RTKLIB pour comparer</td></tr>
+  </tbody></table></div>
+
+  <h2 id="tc-partie5" class="cr-partie">V. Les ondes et la société</h2>
+  <h3 id="tc-gps" class="ag-part">15. Santé, énergie, souveraineté</h3>
+  <div class="callout small"><ul>
     <li><b>Les ondes et la santé</b> : les ondes radio ne sont pas ionisantes (chapitre 1) ; leur seul effet établi est l'échauffement des tissus. Les limites (Commission internationale ICNIRP, reprises en France) sont fixées avec une marge de 50 par rapport au seuil d'effet thermique : 2 W/kg de débit d'absorption spécifique pour la tête, 28 à 61 V/m pour l'exposition en public selon la fréquence. Les mesures de l'ANFR relèvent le plus souvent moins de 1 V/m dans l'environnement (<a href="https://www.cartoradio.fr" target="_blank" rel="noopener">Cartoradio</a>). Le Centre international de recherche sur le cancer classe les champs radiofréquence comme « peut-être cancérogènes » (catégorie 2B, 2011), la même que l'aloe vera.</li>
     <li><b>L'énergie</b> : en France, les réseaux représentent de l'ordre de 5 à 10 % de l'empreinte carbone du numérique ; l'essentiel (deux tiers à trois quarts) vient de la fabrication des terminaux : téléphones, écrans, ordinateurs (étude ADEME-Arcep, 2022). La 5G consomme moins d'énergie par gigaoctet que la 4G, mais elle stimule l'usage (effet rebond). Une antenne mobile consomme surtout en amplificateurs de puissance, dont le rendement plafonne vers 30 à 50 %.</li>
     <li><b>La souveraineté et la sécurité</b> : le choix des équipementiers 5G (loi française de 2019 encadrant les antennes Huawei), la protection des câbles sous-marins, le chiffrement de bout en bout et les constellations privées sont devenus des sujets de défense.</li>
   </ul></div>
 
   <h2 id="tc-partie6" class="cr-partie">VI. Pratique : programmer sa radio, son antenne, son wifi</h2>
-  <h3 id="tc-sdr" class="ag-part">15. La radio logicielle (SDR)</h3>
+  <h3 id="tc-sdr" class="ag-part">16. La radio logicielle (SDR)</h3>
   <p>Une radio classique est faite de composants analogiques fixés pour une seule norme. Une <b>radio logicielle</b> (« software-defined radio ») numérise directement une bande de fréquences et confie tout le reste (filtrage, démodulation, décodage) à un programme. Avec une clé USB à 30 €, un ordinateur et du code Python, on peut écouter la FM, les avions (ADS-B à 1 090 MHz), les satellites météo (137 MHz), les bateaux (AIS) ou les stations de radioamateurs.</p>
   <div id="tc-sdr-ch" class="chart"></div>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Matériel</th><th>Bande</th><th>Émission</th><th>Prix (ordre de grandeur)</th><th>Pour quoi faire</th></tr></thead><tbody>
@@ -9931,7 +10122,7 @@
     <li><b>Émettre</b> n'est permis que dans les bandes libres (wifi, 433 et 868 MHz) à faible puissance, ou avec un certificat de radioamateur (examen de l'ANFR). Brouiller un réseau est interdit (code des postes et des communications électroniques).</li>
   </ul></div>
 
-  <h3 id="tc-code" class="ag-part">16. Coder : wifi, antenne réseau, liaison radio</h3>
+  <h3 id="tc-code" class="ag-part">17. Coder : wifi, antenne réseau, liaison radio</h3>
   <p><b>Exemple 1 : recevoir la radio FM avec une clé RTL-SDR</b> (Python, bibliothèques <code>pyrtlsdr</code>, <code>numpy</code>, <code>scipy</code>, <code>sounddevice</code>). Le récepteur fournit des échantillons complexes I + jQ ; la fréquence instantanée, donc le son, est la dérivée de la phase.</p>
   <pre class="tc-code"><code>import numpy as np, sounddevice as sd
 from rtlsdr import RtlSdr
@@ -10015,72 +10206,6 @@ for snr_db in (10, 15, 20):
     <li><b>srsRAN, OpenAirInterface</b> : des réseaux 4G et 5G complets en logiciel libre, sur une carte USRP, pour monter un réseau mobile de laboratoire (en cage de Faraday ou avec une autorisation de l'Arcep).</li>
     <li><b>Livres de référence</b> : Tse et Viswanath, <i>Fundamentals of Wireless Communication</i> (Cambridge, 2005, disponible gratuitement en ligne) ; Proakis, <i>Digital Communications</i>.</li>
   </ul></div>
-  <h3 id="tc-gps2" class="ag-part">17. Le GPS de A à Z : comment un récepteur trouve sa position</h3>
-  <p>Le « récepteur », c'est toute la chaîne qui transforme une onde radio venue de 20 000 km en latitude et longitude. Dans un téléphone, elle tient sur une puce de quelques millimètres. Dans un projet de radio logicielle (chapitre 15), on la coupe en deux : du <b>matériel</b> qui capte et numérise l'onde, et un <b>logiciel</b> qui fait tout le reste.</p>
-
-  <h3 id="tc-gps2-1" class="li-sub">17.1 Ce qui arrive du ciel : un signal plus faible que le bruit</h3>
-  <div class="callout small"><ul>
-    <li><b>Les satellites</b> : une trentaine, à 20 200 km d'altitude, à 3,9 km/s, sur six plans d'orbite. Chacun émet en continu sur <b>1 575,42 MHz</b> (bande L1, longueur d'onde 19 cm), avec environ 25 à 50 W.</li>
-    <li><b>Ce qui arrive au sol</b> : environ <b>10⁻¹⁶ W</b> (−130 dBm), une ampoule de 50 W vue à la distance d'un aller-retour Terre-Lune.</li>
-    <li><b>Le bruit</b> : l'agitation thermique des électrons produit une puissance kTB, soit −174 dBm/Hz × 2 MHz de bande ≈ <b>−111 dBm</b>. Le signal GPS est donc enfoui <b>environ 20 dB sous le bruit</b>, cent fois plus faible. Impossible de le « voir » directement sur un analyseur de spectre.</li>
-    <li><b>La parade, le code</b> : chaque satellite module son onde avec sa propre séquence pseudo-aléatoire de <b>1 023 « chips »</b> (le code C/A), répétée 1 000 fois par seconde (1,023 Mchip/s). Tous émettent sur la même fréquence et se distinguent par leur code : c'est l'accès multiple par répartition de code (CDMA, chapitre 7). Ces codes sont produits par deux registres à décalage de 10 bits (G1 et G2) ; le simulateur ci-dessous les génère exactement comme la norme IS-GPS-200.</li>
-  </ul></div>
-
-  <h3 id="tc-gps2-2" class="li-sub">17.2 Le matériel : capter, amplifier, filtrer, numériser</h3>
-  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Étape</th><th>Composant</th><th>Ce qu'il fait</th></tr></thead><tbody>
-    <tr><td><b>Antenne</b></td><td>« patch » en céramique d'environ 25 mm</td><td>les ondes font osciller les électrons du métal ; elle est taillée pour 1,5 GHz et pour la polarisation circulaire droite des satellites</td></tr>
-    <tr><td><b>Amplificateur faible bruit</b> (LNA)</td><td>intégré à l'antenne « active », alimenté par le câble</td><td>multiplie le signal par environ 500 (+28 dB) <b>avant</b> le câble, pour que les pertes du câble ne dégradent pas le rapport signal/bruit (formule de Friis du bruit)</td></tr>
-    <tr><td><b>Filtre</b></td><td>filtre à ondes de surface</td><td>ne garde qu'environ 2 MHz autour de 1 575 MHz, rejette le wifi, la 4G, la FM</td></tr>
-    <tr><td><b>Mélangeur</b></td><td>tuner de la clé RTL-SDR</td><td>multiplie le signal par une onde locale pour le ramener de 1,5 GHz vers la bande de base, comme une radio FM</td></tr>
-    <tr><td><b>Convertisseur</b></td><td>puce de la clé</td><td>mesure la tension environ 2 millions de fois par seconde, en deux voies décalées d'un quart de période (I et Q), pour garder la phase de l'onde</td></tr>
-    <tr><td><b>USB</b></td><td></td><td>envoie environ 4 Mo par seconde à l'ordinateur : un fichier qui ressemble à du bruit pur</td></tr>
-  </tbody></table></div>
-
-  <h3 id="tc-gps2-3" class="li-sub">17.3 L'acquisition : faire sortir le satellite du bruit</h3>
-  <p>Le logiciel connaît les 32 codes. Pour chaque satellite, il multiplie le signal reçu par une copie de son code, en essayant tous les <b>décalages</b> possibles (le retard du signal) et toutes les <b>fréquences</b> possibles (l'effet Doppler, ±5 kHz selon que le satellite s'approche ou s'éloigne). Quand la copie est alignée, le signal s'additionne de façon cohérente et le bruit, aléatoire, se moyenne : sur 1 ms, le gain est de 1 023, soit <b>+30 dB</b>. Le calcul de tous les décalages d'un coup se fait par FFT : corrélation = FFT⁻¹[ FFT(signal) × conj(FFT(code)) ].</p>
-  <div class="callout">
-    <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
-      <label>Puissance du signal / bruit : <input type="range" id="gps-snr" min="-35" max="0" step="1" value="-20" style="vertical-align:middle"> <b id="gps-snr-v"></b></label>
-      <label>Durée d'intégration : <input type="range" id="gps-ms" min="1" max="20" step="1" value="1" style="vertical-align:middle"> <b id="gps-ms-v"></b></label>
-      <label>Erreur sur le Doppler testé : <input type="range" id="gps-df" min="-1500" max="1500" step="50" value="0" style="vertical-align:middle"> <b id="gps-df-v"></b></label>
-      <label>Code cherché : <select id="gps-prn"><option value="7" selected>satellite 7 (présent)</option><option value="3">satellite 3 (absent)</option><option value="1">satellite 1 (absent)</option></select></label>
-    </div>
-    <div id="gps-corr" class="chart" style="margin-top:6px"></div>
-    <p id="gps-corr-out" style="margin:4px 0 0;font-size:.88rem"></p>
-    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Simulation : 1 ms de signal échantillonné à 2,048 MHz (comme une clé RTL-SDR), un satellite (le n° 7) avec un retard de 400,5 chips et un Doppler de 2 350 Hz, plus un bruit gaussien. Le récepteur retire la fréquence qu'il teste, corrèle par FFT, puis additionne la puissance sur plusieurs millisecondes. Essayez −30 dB avec 1 ms, puis 20 ms.</p>
-  </div>
-
-  <h3 id="tc-gps2-4" class="li-sub">17.4 La poursuite et le décodage : rester accroché, lire le message</h3>
-  <div class="callout small"><ul>
-    <li><b>La poursuite</b> : une fois le satellite trouvé, il bouge (le Doppler change de quelques Hz par seconde) et l'horloge de la clé dérive. Deux boucles d'asservissement le suivent : une boucle de code (DLL), qui compare la corrélation un demi-chip en avance et en retard pour rester centrée sur le pic, et une boucle de phase (PLL, ou de Costas), qui garde la porteuse alignée au degré près. C'est de l'automatique pure : gain de boucle, bande passante (quelques Hz), stabilité.</li>
-    <li><b>Le message de navigation</b> : par-dessus le code, chaque satellite envoie des données à 50 bits/s (chaque bit dure 20 répétitions du code). Elles sont organisées en sous-trames de 6 s, qui commencent par un mot de synchronisation (10001011) et donnent l'<b>heure d'émission</b> (le « temps de la semaine »), l'état et les corrections d'horloge du satellite, et ses <b>éphémérides</b> : les paramètres de son orbite képlérienne (demi-grand axe, excentricité, inclinaison, etc.). Il faut environ 30 s de poursuite sans interruption pour tout recevoir.</li>
-    <li><b>La pseudo-distance</b> : l'heure d'émission lue dans le message, plus le décalage précis du code (au centième de chip, soit quelques mètres), donne l'instant d'émission à quelques nanosecondes près. Multiplié par la vitesse de la lumière, le temps de trajet donne la distance au satellite (environ 20 000 à 25 000 km). On parle de « pseudo »-distance, car elle est faussée par l'erreur de l'horloge du récepteur.</li>
-  </ul></div>
-
-  <h3 id="tc-gps2-5" class="li-sub">17.5 La position : quatre inconnues, quatre satellites</h3>
-  <p>L'horloge du récepteur (un quartz à quelques euros) est imprécise ; celles des satellites sont atomiques. Une erreur d'horloge de 1 µs fausse <b>toutes</b> les distances de 300 m. On en fait donc une inconnue : la pseudo-distance au satellite i vaut ρᵢ = ‖sᵢ − r‖ + c·b + bruit, avec quatre inconnues (x, y, z de r, et le biais b). Il faut au moins <b>quatre satellites</b>, et on résout par moindres carrés, en linéarisant autour d'une estimation (méthode de Gauss-Newton). La qualité dépend de la géométrie : des satellites bien répartis dans le ciel donnent une petite <b>dilution de précision</b> (DOP), des satellites groupés une grande.</p>
-  <div class="callout">
-    <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
-      <label>Écart angulaire des satellites : <input type="range" id="gps-ouv" min="10" max="150" step="5" value="110" style="vertical-align:middle"> <b id="gps-ouv-v"></b></label>
-      <label>Erreur d'horloge du récepteur : <input type="range" id="gps-biais" min="-2" max="2" step="0.1" value="0.5" style="vertical-align:middle"> <b id="gps-biais-v"></b></label>
-      <label>Bruit de mesure : <input type="range" id="gps-bruit" min="0" max="20" step="1" value="3" style="vertical-align:middle"> <b id="gps-bruit-v"></b></label>
-      <label><input type="checkbox" id="gps-hor"> estimer l'horloge (inconnue supplémentaire)</label>
-    </div>
-    <div id="gps-tri" class="chart" style="margin-top:6px"></div>
-    <p id="gps-tri-out" style="margin:4px 0 0;font-size:.88rem"></p>
-    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Vue en coupe, en deux dimensions : il suffit alors de trois satellites pour (x, y, b) ; on en utilise quatre. Dans l'espace, il en faut quatre pour (x, y, z, b).</p>
-  </div>
-  <div class="callout small"><ul>
-    <li><b>Les autres corrections</b> : l'ionosphère retarde le signal (de 2 à 50 m selon l'heure et l'activité solaire ; un modèle diffusé par les satellites en corrige environ la moitié, et les récepteurs bi-fréquence l'éliminent) ; la troposphère (environ 2,5 m au zénith) ; la rotation de la Terre pendant le trajet (effet Sagnac, quelques dizaines de mètres) ; et la <b>relativité</b> : les horloges des satellites avancent d'environ 38 µs par jour par rapport au sol (+45 µs par la gravité plus faible, −7 µs par la vitesse) ; leur fréquence est réglée en usine en conséquence, et un terme dû à l'excentricité de l'orbite est corrigé par le récepteur.</li>
-    <li><b>La précision obtenue</b> : 2 à 5 m pour un récepteur simple ; de l'ordre du mètre avec Galileo et plusieurs fréquences ; quelques <b>centimètres</b> en mesurant la phase de la porteuse avec une station de référence proche (RTK).</li>
-  </ul></div>
-
-  <h3 id="tc-gps2-6" class="li-sub">17.6 Le faire soi-même : trois niveaux</h3>
-  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Niveau</th><th>Matériel</th><th>Ce que l'on fait</th></tr></thead><tbody>
-    <tr><td><b>1. Lire son GPS</b></td><td>ESP32 + module u-blox NEO-M8N (environ 25 €)</td><td>décoder soi-même les trames NMEA, calculer distance et cap, mesurer la précision réelle d'un GPS immobile : <a href="projets/gps-nmea/README.md" target="_blank" rel="noopener">le projet complet (code ESP32 et analyse Python)</a></td></tr>
-    <tr><td><b>2. Calculer sa position</b></td><td>module u-blox M8T ou F9P (mesures brutes)</td><td>récupérer les pseudo-distances et les éphémérides, et faire soi-même le calcul de 17.5</td></tr>
-    <tr><td><b>3. Le récepteur complet</b></td><td>clé RTL-SDR v4 + antenne active (environ 55 €)</td><td>enregistrer le signal brut et coder toute la chaîne de 17.3 à 17.5 : acquisition, poursuite, décodage, position. Référence : Borre et al., <i>A Software-Defined GPS and Galileo Receiver</i> (Birkhäuser, 2007) ; logiciels libres GNSS-SDR et RTKLIB pour comparer</td></tr>
-  </tbody></table></div>
 </section>
 
 <section id="voile" class="panel">
@@ -11092,7 +11217,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="argent-public industrie patrimoine" data-src="desindus.js?v=20261118d"></script>
 <script data-lazy="argent-public niveau-vie retraites" data-src="retraites.js?v=20261118d"></script>
 <script data-lazy="energie" data-src="energiecout.js?v=20261118d"></script>
-<script data-lazy="energie patrimoine" data-src="energieformation.js?v=20261201x"></script>
+<script data-lazy="energie patrimoine" data-src="energieformation.js?v=20261230a"></script>
 <script data-lazy="art christianisme fiscalite laicite" data-src="brouillons.js?v=20261118o"></script>
 <script data-lazy="inegalites" data-src="decilesankey.js?v=20261119b"></script>
 <script data-lazy="immigration" data-src="immigration2.js?v=20261119a"></script>
@@ -11100,9 +11225,10 @@ for snr_db in (10, 15, 20):
 <script data-lazy="vivant" data-src="vivant.js?v=20261119a"></script>
 <script data-lazy="bouddhisme islam judaisme justice" data-src="religions.js?v=20261119a"></script>
 <script data-lazy="industrie" data-src="industrie2.js?v=20261119a"></script>
-<script data-lazy="telecom" data-src="gps.js?v=20261119c"></script>
+<script data-lazy="telecom" data-src="gps.js?v=20261230a"></script>
 <script data-lazy="telecom" data-src="maxwell.js?v=20261119e"></script>
 <script data-lazy="telecom" data-src="onde3d.js?v=20261230b"></script>
+<script data-lazy="telecom" data-src="concret.js?v=20261230a"></script>
 <script data-lazy="argent-public bulletin" data-src="bulletin.js?v=20261119g"></script>
 <script data-lazy="christianisme" data-src="liturgie.js?v=20261118b"></script>
 <script data-lazy="franc-maconnerie" data-src="franc.js?v=20261118b"></script>
@@ -11165,6 +11291,6 @@ for snr_db in (10, 15, 20):
 <script src="install.js?v=20261127a"></script>
 <script data-lazy="france2050" data-src="france2050.js?v=20261125a"></script>
 <script src="maj.js?v=20261120a"></script>
-<script src="nav.js?v=20261201a"></script>
+<script src="nav.js?v=20261230a"></script>
 </body>
 </html>
