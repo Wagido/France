@@ -89,8 +89,15 @@ function draw() {
     ["Salles en France", 49, C.teal], ["Étranger", 36, C.etr], ["Vidéo, vidéo à la demande", 10, C.mg], ["Ventes à la télévision après la sortie", 5, C.diff]],
     { unit: " %", d: 0, note: "Hors préachats, qui sont des financements obtenus avant le tournage." });
   stack("#cu-g-pertes", "Les 837 films sortis de 2015 à 2018 : 3 941 M€ de coût, comment ils ont été couverts (millions d'euros)", [
-    ["Recettes des films (salles, télévision, vidéo, étranger)", 2811, C.teal], ["Aides publiques", 833, C.pub], ["Perte restante des financeurs privés", 297, C.gris]],
+    ["Recettes des films (salles, télévision, vidéo, étranger)", 2811, C.teal], ["Aides publiques", 833, C.pub], ["Trou restant, après les gains des films à succès", 297, C.gris]],
     { unit: " M€", d: 0, note: "Quatre années de films : environ 985 M€ de coût par an. Le manque avant aides (1 130 M€, 29 % du coût) est le solde de tous les films, gains des films rentables déduits. Source : IGF, revue de dépenses (2024)." });
+  stack("#cu-g-exemple", "Exemple : un film à 5 M€ qui fait 100 000 entrées (ordre de grandeur, en M€)", [
+    ["Chaînes et plateformes : droits payés avant le tournage", 1.75, C.diff], ["Argent public (crédit d'impôt, CNC, régions)", 1.2, C.pub],
+    ["Ventes à l'étranger, vidéo", 0.5, C.etr], ["Salles (part du distributeur)", 0.3, C.teal], ["Manque : distributeur, SOFICA, producteur", 1.25, C.gris]],
+    { unit: " M€", d: 2, note: "Exemple construit avec la structure moyenne de financement de 2024 ; chaque film est différent. Les entrées en salle pèsent peu : l'essentiel est acquis avant la sortie." });
+  rows("#cu-g-ailleurs", "Part des films nationaux dans les entrées en salle, 2024", [
+    ["France : films français", 44.4, C.prod], ["France : films américains", 36.7, C.gris], ["Allemagne : films allemands", 20.6, C.ora], ["Allemagne : films américains", 63.2, C.gris]],
+    { unit: " %", d: 1, max: 70, note: "Entrées par habitant en 2024 : France 2,7 (181,5 millions d'entrées) ; Allemagne 1,1 (90,1 millions). Aides publiques au cinéma : environ 17 € par habitant en France, 4 € en Allemagne." });
   cols("#cu-g-taxes", "Les taxes affectées au CNC (millions d'euros)", ["2019", "2020", "2021", "2022", "2023", "2024", "2025*"],
     [{ l: "Billets de cinéma (TSA)", c: C.pub, v: [154.4, 28.5, 56.9, 117.9, 146.6, 152.9, 143] },
      { l: "Chaînes de télévision (TST-E)", c: C.diff, v: [298.7, 236.7, 238.9, 292.2, 245.3, 258.7, 256.6] },
