@@ -98,6 +98,13 @@ function draw() {
   rows("#cu-g-ailleurs", "Part des films nationaux dans les entrées en salle, 2024", [
     ["France : films français", 44.4, C.prod], ["France : films américains", 36.7, C.gris], ["Allemagne : films allemands", 20.6, C.ora], ["Allemagne : films américains", 63.2, C.gris]],
     { unit: " %", d: 1, max: 70, note: "Entrées par habitant en 2024 : France 2,7 (181,5 millions d'entrées) ; Allemagne 1,1 (90,1 millions). Aides publiques au cinéma : environ 17 € par habitant en France, 4 € en Allemagne." });
+  stack("#cu-g-couts", "Où passe l'argent d'un film : la répartition du coût (ordre de grandeur, en %)", [
+    ["Techniciens et ouvriers", 21.4, C.diff], ["Comédiens", 11.7, C.prod], ["Auteurs, réalisateur, producteur, charges sociales", 25.1, "#a78bfa"],
+    ["Moyens techniques", 10.7, C.mg], ["Assurances, frais divers", 6.2, C.sof], ["Décors, costumes, transports, postproduction, frais généraux (reste)", 24.9, C.gris]],
+    { unit: " %", d: 1, note: "Rémunérations : 58,2 % (CNC, coûts 2019 ; 60 % en 2025). Moyens techniques : films de fiction, 2019 ; assurances et frais divers : 2017. Le dernier poste est le reste, calculé par différence." });
+  stack("#cu-g-concentr", "Les entrées des films français en 2024 (millions)", [
+    ["Un p'tit truc en plus", 10.3, C.prod], ["Le Comte de Monte-Cristo", 9.1, "#8b5cf6"], ["L'Amour ouf", 4.7, "#a78bfa"], ["Tous les autres films français (calculé)", 56.5, C.gris]],
+    { unit: " M", d: 1, note: "Total calculé : 44,4 % de 181,5 millions d'entrées, soit environ 80,6 millions. Trois films font près de 30 % des entrées des films français." });
   cols("#cu-g-taxes", "Les taxes affectées au CNC (millions d'euros)", ["2019", "2020", "2021", "2022", "2023", "2024", "2025*"],
     [{ l: "Billets de cinéma (TSA)", c: C.pub, v: [154.4, 28.5, 56.9, 117.9, 146.6, 152.9, 143] },
      { l: "Chaînes de télévision (TST-E)", c: C.diff, v: [298.7, 236.7, 238.9, 292.2, 245.3, 258.7, 256.6] },
