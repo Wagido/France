@@ -1,11 +1,11 @@
 /* Télécoms 1.1 : les équations de Maxwell en images. Champs en 2D (coupe), roue à aubes (rotationnel),
-   cercle de Gauss (flux / circulation), et propagation par différences finies (FDTD, schéma de Yee). */
+   cercle de Gauss (flux / circulation). La scène « onde » est dans onde2d.js. */
 (() => {
 "use strict";
 const $ = s => document.querySelector(s);
 const f2 = v => (Math.abs(v) < 0.005 ? 0 : v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let cv, ctx, W = 800, H = 480, scene = "gauss", sub = "charge", t = 0, mouse = { x: 0.15, y: 0.1, in: false }, wheel = 0, rafOn = false, visible = false;
-let rad = 0.18, sens = 1, freq = 20;
+let rad = 0.18, sens = 1;
 const X0 = -1, X1 = 1, Y0 = -0.62, Y1 = 0.62;
 const sx = x => (x - X0) / (X1 - X0) * W, sy = y => (Y1 - y) / (Y1 - Y0) * H;
 const wx = px => X0 + px / W * (X1 - X0), wy = py => Y1 - py / H * (Y1 - Y0);
@@ -111,63 +111,11 @@ function sonde() {
   ctx.fillStyle = "#e2e8f0"; ctx.font = "12.5px sans-serif"; txt.forEach((s, i) => ctx.fillText(s, 10, H - 18 * (txt.length - i) + 6));
 }
 
-/* ---------------- propagation : FDTD 2D (mode TM : Ez, Hx, Hy) ---------------- */
-let NX = 240, NY = 150, Ez, Hx, Hy, mur, damp, step = 0, img, off, octx;
-function initFDTD() {
-  Ez = new Float32Array(NX * NY); Hx = new Float32Array(NX * NY); Hy = new Float32Array(NX * NY); mur = new Uint8Array(NX * NY); damp = new Float32Array(NX * NY); step = 0;
-  const P = 22;
-  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
-    const d = Math.min(i, j, NX - 1 - i, NY - 1 - j), s = d < P ? Math.pow((P - d) / P, 3) * 0.35 : 0;
-    damp[i + j * NX] = 1 - s;
-  }
-  const xm = Math.round(NX * 0.55);
-  if (sub === "fente" || sub === "deux" || sub === "mur") for (let j = 0; j < NY; j++) for (let i = xm; i < xm + 3; i++) {
-    const c = NY / 2, ouvert = sub === "fente" ? Math.abs(j - c) < 6 : sub === "deux" ? (Math.abs(j - c - 14) < 4 || Math.abs(j - c + 14) < 4) : false;
-    if (!ouvert) mur[i + j * NX] = 1;
-  }
-  off = document.createElement("canvas"); off.width = NX; off.height = NY; octx = off.getContext("2d"); img = octx.createImageData(NX, NY);
-}
-function pasFDTD() {
-  const S = 0.5, lam = freq;  // cellules par longueur d'onde
-  for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX; i++) { const k = i + j * NX; Hx[k] = (Hx[k] - S * (Ez[k + NX] - Ez[k])) * damp[k]; }
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX - 1; i++) { const k = i + j * NX; Hy[k] = (Hy[k] + S * (Ez[k + 1] - Ez[k])) * damp[k]; }
-  for (let j = 1; j < NY; j++) for (let i = 1; i < NX; i++) {
-    const k = i + j * NX;
-    if (mur[k]) { Ez[k] = 0; continue; }
-    Ez[k] = (Ez[k] + S * ((Hy[k] - Hy[k - 1]) - (Hx[k] - Hx[k - NX]))) * damp[k];
-  }
-  step++;
-  const w = 2 * Math.PI * S / lam, env = Math.min(1, step / 40);
-  if (sub === "antenne") Ez[Math.round(NX * 0.4) + Math.round(NY / 2) * NX] += Math.sin(w * step) * env * 1.5;
-  else for (let j = 24; j < NY - 24; j++) Ez[26 + j * NX] += Math.sin(w * step) * env * 0.35;   // onde plane venant de la gauche
-}
-function dessinFDTD() {
-  for (let k = 0; k < 3; k++) pasFDTD();
-  const d = img.data;
-  for (let k = 0; k < NX * NY; k++) {
-    const v = Math.max(-1, Math.min(1, Ez[k] * 1.6)), p = k * 4;
-    if (mur[k]) { d[p] = 148; d[p + 1] = 163; d[p + 2] = 184; d[p + 3] = 255; continue; }
-    d[p] = v > 0 ? 15 + 240 * v : 15; d[p + 1] = 23 + 60 * Math.abs(v); d[p + 2] = v < 0 ? 42 - 220 * v : 42; d[p + 3] = 255;
-  }
-  octx.putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, W, H);
-  if ($("#mx-h").checked) {        // flèches du champ magnétique H (dans le plan)
-    ctx.strokeStyle = "rgba(94,234,212,.8)"; ctx.lineWidth = 1;
-    for (let i = 6; i < NX; i += 8) for (let j = 6; j < NY; j += 8) {
-      const k = i + j * NX, hx = Hx[k], hy = Hy[k], m = Math.hypot(hx, hy); if (m < 0.01) continue;
-      const L = Math.min(12, m * 30), px = i / NX * W, py = j / NY * H;
-      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + hx / m * L, py + hy / m * L); ctx.stroke();
-    }
-  }
-  ctx.fillStyle = "rgba(15,23,42,.75)"; ctx.fillRect(0, H - 26, W, 26); ctx.fillStyle = "#e2e8f0"; ctx.font = "12.5px sans-serif";
-  ctx.fillText(`Couleur : champ électrique Ez (rouge vers l'avant, bleu vers l'arrière de l'écran)${$("#mx-h").checked ? " ; traits verts : champ magnétique dans le plan" : ""}. Les bords absorbent l'onde.`, 10, H - 9);
-}
-
 /* ---------------- boucle ---------------- */
 function frame() {
   if (!visible) { rafOn = false; return; }
   t += 0.03;
-  if (scene === "onde") dessinFDTD(); else { fond(); fleches(); sonde(); }
+  if (scene !== "onde") { fond(); fleches(); sonde(); }
   requestAnimationFrame(frame);
 }
 function demarrer() { if (!rafOn && visible) { rafOn = true; requestAnimationFrame(frame); } }
@@ -177,34 +125,34 @@ function texte() {
     divb: "<b>Gauss pour B : div B = 0.</b> Il n'existe pas de « charge magnétique » (de monopôle) : les lignes du champ magnétique se referment toujours sur elles-mêmes. Ici, la coupe d'une boucle de courant (deux fils de sens opposés). Quel que soit le cercle, autant de champ y entre qu'il en sort : le flux vaut toujours 0. Couper un aimant en deux donne deux aimants, jamais un pôle nord seul.",
     faraday: "<b>Faraday : rot E = −∂B/∂t.</b> Un champ magnétique qui <b>varie</b> fait apparaître un champ électrique qui <b>tourne</b> autour de lui. C'est le principe de l'alternateur, du transformateur et de la plaque à induction. Dans le disque (où B varie), la roue à aubes tourne : rot E ≠ 0. À l'extérieur, E tourne encore autour du disque, mais la roue ne tourne plus : un champ peut « tourner autour » sans avoir de rotationnel local. La circulation de E sur le cercle vaut −dΦ/dt, le flux de B qui varie à l'intérieur.",
     ampere: "<b>Ampère (sans le terme de Maxwell) : rot B = μ₀ J.</b> Un courant électrique fait tourner un champ magnétique autour de lui (la règle de la main droite). La roue à aubes tourne seulement <b>dans</b> le fil, là où passe le courant ; dehors, B tourne autour du fil mais son rotationnel est nul. La circulation de B sur le cercle ne dépend que du courant qui le traverse : c'est le théorème d'Ampère. Maxwell a ajouté en 1865 un second terme, μ₀ε₀ ∂E/∂t : un champ électrique qui varie agit comme un courant (le « courant de déplacement »). C'est ce terme qui rend les ondes possibles.",
-    onde: "<b>Les quatre ensemble : l'onde.</b> Ici, la machine résout directement les deux équations de rotationnel, pas à pas dans le temps (méthode FDTD de Yee, 1966) : un E qui varie crée un B qui tourne (Ampère-Maxwell), ce B qui varie crée un E qui tourne (Faraday), et ainsi de suite. Le champ se « détache » de la source et part à la vitesse c = 1/√(μ₀ε₀) ≈ 300 000 km/s : en calculant cette vitesse à partir de mesures purement électriques et magnétiques, Maxwell a compris en 1865 que la lumière est une onde électromagnétique. Essayez la fente (diffraction), les deux fentes (interférences, comme l'expérience de Young) et le mur (réflexion : c'est pourquoi le béton armé gêne le wifi)."
+    onde: "<b>Les quatre ensemble : l'onde.</b> Ici, la machine résout directement les deux équations de rotationnel, pas à pas dans le temps (méthode FDTD de Yee, 1966) : un E qui varie crée un B qui tourne (Ampère-Maxwell), ce B qui varie crée un E qui tourne (Faraday), et ainsi de suite. Le champ se « détache » de la source et part à la vitesse c = 1/√(μ₀ε₀) ≈ 300 000 km/s : en calculant cette vitesse à partir de mesures purement électriques et magnétiques, Maxwell a compris en 1865 que la lumière est une onde électromagnétique. "
   };
   $("#mx-txt").innerHTML = T[scene];
 }
 function controles() {
-  const subs = { gauss: [["charge", "une charge +"], ["dipole", "+ et −"], ["deux", "deux charges +"]], divb: [["1", "courant dans un sens"], ["-1", "courant inversé"]], faraday: [], ampere: [["1", "courant vers vous ⊙"], ["-1", "courant vers l'écran ⊗"]], onde: [["antenne", "antenne"], ["fente", "mur avec une fente"], ["deux", "deux fentes"], ["mur", "mur plein"]] };
-  $("#mx-sub").innerHTML = subs[scene].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${(scene === "gauss" || scene === "onde") ? v === sub : +v === sens}">${l}</button>`).join("");
+  const subs = { gauss: [["charge", "une charge +"], ["dipole", "+ et −"], ["deux", "deux charges +"]], divb: [["1", "courant dans un sens"], ["-1", "courant inversé"]], faraday: [], ampere: [["1", "courant vers vous ⊙"], ["-1", "courant vers l'écran ⊗"]], onde: [] };
+  $("#mx-sub").innerHTML = subs[scene].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${scene === "gauss" ? v === sub : +v === sens}">${l}</button>`).join("");
   $("#mx-sub").querySelectorAll("button").forEach(b => b.onclick = () => {
-    if (scene === "gauss" || scene === "onde") sub = b.dataset.v; else sens = +b.dataset.v;
-    $("#mx-sub").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b)); if (scene === "onde") initFDTD();
+    if (scene === "gauss") sub = b.dataset.v; else sens = +b.dataset.v;
+    $("#mx-sub").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
   });
-  $("#mx-rad-l").hidden = scene === "onde"; $("#mx-f-l").hidden = $("#mx-h-l").hidden = scene !== "onde";
+  const o = scene === "onde", hote = $("#o2-hote");
+  cv.style.display = o ? "none" : "block"; $("#mx-reg").style.display = o ? "none" : "flex"; $("#mx-aide").style.display = o ? "none" : ""; hote.style.display = o ? "" : "none";
+  if (o && !hote.dataset.pret && window.Onde2D) { hote.dataset.pret = "1"; window.Onde2D.monter(hote); }
 }
 function init() {
   cv = $("#mx-canvas"); if (!cv) return;
   ctx = cv.getContext("2d");
-  const resize = () => { W = Math.min(900, cv.parentElement.clientWidth || 800); H = Math.round(W * 0.6); cv.width = W; cv.height = H; };
+  const resize = () => { W = Math.min(900, cv.clientWidth || cv.parentElement.clientWidth || 800); H = Math.round(W * 0.6); cv.width = W; cv.height = H; };
   resize(); addEventListener("resize", resize);
   document.querySelectorAll("#mx-scene button").forEach(b => b.onclick = () => {
-    scene = b.dataset.s; sub = scene === "gauss" ? "charge" : scene === "onde" ? "antenne" : sub; sens = 1;
+    scene = b.dataset.s; sub = scene === "gauss" ? "charge" : sub; sens = 1;
     document.querySelectorAll("#mx-scene button").forEach(o => o.setAttribute("aria-pressed", o === b));
-    if (scene === "onde") initFDTD(); controles(); texte();
+    controles(); texte();
   });
   $("#mx-rad").oninput = e => { rad = +e.target.value; };
-  $("#mx-f").oninput = e => { freq = +e.target.value; };
   const pos = e => { const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; mouse.x = wx((p.clientX - r.left) * W / r.width); mouse.y = wy((p.clientY - r.top) * H / r.height); };
   cv.addEventListener("mousemove", pos); cv.addEventListener("touchmove", e => { pos(e); e.preventDefault(); }, { passive: false });
-  cv.addEventListener("click", e => { if (scene === "onde") { pos(e); const i = Math.round((mouse.x - X0) / (X1 - X0) * NX), j = Math.round((Y1 - mouse.y) / (Y1 - Y0) * NY); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const k = i + a + (j + b) * NX; if (k >= 0 && k < NX * NY) Ez[k] += 3; } } });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; demarrer(); }).observe(cv);
   controles(); texte();
 }

@@ -9165,15 +9165,14 @@
       <button type="button" data-s="ampere" aria-pressed="false">rot B = μ₀J</button>
       <button type="button" data-s="onde" aria-pressed="false">Les quatre : l'onde</button>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:6px">
+    <div id="mx-reg" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:6px">
       <div class="seg" id="mx-sub"></div>
       <label id="mx-rad-l">Rayon du cercle : <input type="range" id="mx-rad" min="0.05" max="0.5" step="0.01" value="0.18" style="vertical-align:middle"></label>
-      <label id="mx-f-l" hidden>Longueur d'onde : <input type="range" id="mx-f" min="10" max="40" step="1" value="20" style="vertical-align:middle"></label>
-      <label id="mx-h-l" hidden><input type="checkbox" id="mx-h"> afficher le champ magnétique</label>
     </div>
     <canvas id="mx-canvas" style="width:100%;max-width:900px;border-radius:8px;display:block;touch-action:none"></canvas>
+    <div id="o2-hote" style="display:none"></div>
     <p id="mx-txt" style="margin:8px 0 0;font-size:.9rem"></p>
-    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Déplacez la souris (ou le doigt) sur le champ : la roue à aubes mesure le rotationnel, le cercle pointillé le flux et la circulation. Les champs sont vus en coupe, en deux dimensions (des fils chargés ou parcourus par un courant, perpendiculaires à l'écran). Dans la scène « onde », un clic crée une impulsion.</p>
+    <p class="muted" id="mx-aide" style="font-size:.78rem;margin:4px 0 0">Déplacez la souris (ou le doigt) sur le champ : la roue à aubes mesure le rotationnel, le cercle pointillé le flux et la circulation. Les champs sont vus en coupe, en deux dimensions (des fils chargés ou parcourus par un courant, perpendiculaires à l'écran).</p>
   </div>
   <div class="callout small"><ul>
     <li><b>Comment naît l'onde</b> : dans le vide, sans charge ni courant, il reste rot E = −∂B/∂t et rot B = μ₀ε₀ ∂E/∂t. En combinant les deux, on obtient l'équation d'onde ∇²E = μ₀ε₀ ∂²E/∂t² : une perturbation qui se propage à la vitesse <b>c = 1/√(μ₀ε₀)</b>. Avec les valeurs mesurées en laboratoire pour ε₀ (électrostatique) et μ₀ (magnétisme), on trouve 299 792 km/s, la vitesse de la lumière : c'est ainsi que Maxwell a découvert que la lumière est une onde électromagnétique. Heinrich Hertz a produit les premières ondes radio en 1887.</li>
@@ -10147,7 +10146,8 @@ for snr_db in (10, 15, 20):
 <script data-lazy="bouddhisme islam judaisme justice" data-src="religions.js?v=20261119a"></script>
 <script data-lazy="industrie" data-src="industrie2.js?v=20261119a"></script>
 <script data-lazy="telecom" data-src="gps.js?v=20261230a"></script>
-<script data-lazy="telecom" data-src="maxwell.js?v=20261119e"></script>
+<script data-lazy="telecom" data-src="onde2d.js?v=20261230a"></script>
+<script data-lazy="telecom" data-src="maxwell.js?v=20261230a"></script>
 <script data-lazy="telecom" data-src="onde3d.js?v=20261230b"></script>
 <script data-lazy="telecom" data-src="concret.js?v=20261230a"></script>
 <script data-lazy="argent-public bulletin" data-src="bulletin.js?v=20261119g"></script>
