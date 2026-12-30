@@ -7447,6 +7447,12 @@
   <h3>Les scores réels, selon le revenu et le diplôme</h3>
   <div id="el-niveaux"></div>
   <div class="callout small" id="el-carte-txt"></div>
+  <h3 id="el-communes">La même question, commune par commune : 2017, 2022, 2024</h3>
+  <p class="lead">Les sondages ci-dessus classent des électeurs. On peut aussi partir des résultats officiels de chaque commune. On place les quelque 34 700 communes selon deux mesures de l'Insee et des impôts : <b>vers la droite</b>, la part de leurs habitants diplômés du supérieur (bac +2 et plus) ; <b>vers le haut</b>, le revenu fiscal moyen de leurs foyers (échelle logarithmique). Puis, en chaque point du graphique, on regarde les 100 communes les plus proches et l'on colorie le point avec le bloc arrivé en tête dans le plus grand nombre d'entre elles. Plus la couleur est franche, plus ce bloc domine ce type de communes. Les zones blanches comptent trop peu de communes.</p>
+  <div class="grid3" id="el-com"></div>
+  <div class="legend-row" id="el-com-legend"></div>
+  <div class="callout small" id="el-com-txt"></div>
+  <p class="muted" style="font-size:.78rem;margin-top:2px">Méthode reprise de la visualisation de <i>The Economist</i> sur les données de Julia Cagé et Thomas Piketty, refaite par l'économiste Antonin Bergeaud pour trois élections ; calcul refait ici à partir des données publiques. Résultats du premier tour par commune : ministère de l'Intérieur, « Données des élections agrégées » (data.gouv.fr). Diplômés du supérieur parmi les 15 ans et plus non scolarisés : Insee, recensement 2022. Revenu fiscal de référence moyen par foyer fiscal : DGFiP, revenus 2023. Les caractéristiques des communes sont celles d'aujourd'hui pour les trois élections. Blocs : gauche (Mélenchon, Hamon, Jadot, Roussel, Hidalgo, Poutou, Arthaud ; Nouveau Front populaire et divers gauche en 2024), centre (Macron ; Ensemble, Horizons, UDI, divers centre), droite (Fillon, Pécresse ; LR, divers droite), droite radicale (Le Pen, Zemmour, Dupont-Aignan ; RN, alliés d'Éric Ciotti, Reconquête, extrême droite). Lassalle, Asselineau, Cheminade et les régionalistes ne sont comptés dans aucun bloc. Aux législatives, un bloc absent d'une circonscription ne peut pas y arriver en tête.</p>
 
   <h3 id="el-p6" class="ag-part">4. Hommes et femmes</h3>
   <p class="lead">Les femmes votent-elles plus à gauche que les hommes ? Aujourd'hui, dans beaucoup de démocraties, oui. Mais c'est récent : pendant longtemps, c'était l'inverse.</p>
@@ -10691,6 +10697,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="monnaie" data-src="monnaie2.js?v=20261119c"></script>
 <script data-lazy="agriculture climat france2050 limites monnaie" data-src="limites.js?v=20261118d"></script>
 <script data-lazy="electorat territoire" data-src="sociologie.js?v=20261118d"></script>
+<script data-lazy="electorat" data-src="electoratcommunes.js?v=20261230a"></script>
 <script data-lazy="alimentation" data-src="chaine.js?v=20261118d"></script>
 <script data-lazy="capital patrimoine-hist" data-src="patrimoinehist.js?v=20261118d"></script>
 <script data-lazy="industrie" data-src="innovation.js?v=20261118d"></script>
