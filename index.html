@@ -9097,6 +9097,10 @@
   <div class="panel-head"><h2>Les télécommunications : de l'onde au réseau <span class="geo-fixed">Monde</span></h2></div>
   <p class="lead">Comment une information traverse-t-elle l'air, une fibre de verre ou 36 000 km de vide ? Cet article, écrit pour des ingénieurs, suit le plan d'un cours d'école : la physique des ondes et des antennes, la théorie du signal et de l'information (Fourier, Shannon, modulations), le choix des fréquences, puis les grands systèmes (wifi, téléphone mobile, fibre, câbles sous-marins, satellites) et, pour finir, comment écouter les ondes et programmer soi-même une radio, une antenne ou un module wifi. Chaque notion est illustrée par un graphique ou un simulateur, et reliée à quelque chose que l'on peut observer soi-même.</p>
   <div class="kpis" id="tc-kpis"></div>
+  <h3 id="tc-voyage" class="ag-part">Le voyage d'un « bonjour »</h3>
+  <p>Vous envoyez un message vocal à un ami, de Paris à New York. Un mot, une seconde. Que devient-il entre votre bouche et son oreille ? Tout l'article tient dans ce trajet : chaque étape renvoie au chapitre qui l'explique.</p>
+  <div class="callout" id="vo-hote"></div>
+  <p class="muted" style="font-size:.78rem">Trajet type, en 4G puis par câble. Les nombres sont des ordres de grandeur : le débit de la voix, la taille des paquets et le chemin exact changent selon l'application et l'opérateur.</p>
   <p style="margin:18px 0 6px"><b>Entrer par ce que l'on voit</b> : onze observations de tous les jours, et le chapitre qui les explique.</p>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Vous avez remarqué que…</th><th>Ce qu'il y a derrière</th><th>Chapitre</th></tr></thead><tbody>
     <tr><td>Le ciel est bleu, le soleil couchant est rouge</td><td>les petites longueurs d'onde sont plus dispersées</td><td><a href="#telecom" data-to="tc-maison">1.4</a></td></tr>
@@ -9112,8 +9116,9 @@
     <tr><td>Le GPS marche en mode avion</td><td>il ne fait que recevoir</td><td><a href="#telecom" data-to="tc-gps2">14</a></td></tr>
   </tbody></table></div>
   <ul class="mo-ul cr-toc">
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-voyage"><b>Pour commencer : le voyage d'un « bonjour »</b></a></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie1"><b>I. La physique : ondes, antennes, propagation</b></a><ul><li><a href="#telecom" data-to="tc-onde">1. L'onde électromagnétique et le spectre</a></li><li><a href="#telecom" data-to="tc-onde3d">1.1 Voir l'onde en trois dimensions</a></li><li><a href="#telecom" data-to="tc-maxwell">1.2 Les quatre équations de Maxwell en images</a></li><li><a href="#telecom" data-to="tc-photons-t">1.3 Des photons, pas de matière</a></li><li><a href="#telecom" data-to="tc-maison">1.4 Cinq expériences à la maison</a></li><li><a href="#telecom" data-to="tc-maxwell-math">1.5 Pour aller plus loin : les équations</a></li><li><a href="#telecom" data-to="tc-antenne">2. L'antenne : rayonner et capter</a></li><li><a href="#telecom" data-to="tc-capte">2.1 Comment un simple fil capte une onde</a></li><li><a href="#telecom" data-to="tc-gain">2.2 Gain et antennes réseau</a></li><li><a href="#telecom" data-to="tc-propag">3. La propagation : affaiblissement, obstacles, atmosphère</a></li></ul></li>
-    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie2"><b>II. Le signal et l'information</b></a><ul><li><a href="#telecom" data-to="tc-fourier">4. Fourier et l'échantillonnage : le signal vu en fréquences</a></li><li><a href="#telecom" data-to="tc-shannon">5. Shannon : la limite absolue du débit</a></li><li><a href="#telecom" data-to="tc-modul">6. Les modulations : mettre des bits sur une onde</a></li><li><a href="#telecom" data-to="tc-ofdm">7. OFDM, accès multiple et codes correcteurs</a></li></ul></li>
+    <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie2"><b>II. Le signal et l'information</b></a><ul><li><a href="#telecom" data-to="tc-fourier">4. Fourier et l'échantillonnage : le signal vu en fréquences</a></li><li><a href="#telecom" data-to="tc-shannon">5. Shannon : la limite absolue du débit</a></li><li><a href="#telecom" data-to="tc-modul">6. Les modulations : mettre des bits sur une onde</a></li><li><a href="#telecom" data-to="tc-ecoute">6.1 Écouter la différence : AM contre FM</a></li><li><a href="#telecom" data-to="tc-qam-h">6.2 Envoyer des bits : la carte des symboles</a></li><li><a href="#telecom" data-to="tc-ofdm">7. OFDM, accès multiple et codes correcteurs</a></li><li><a href="#telecom" data-to="tc-echo">7.1 Le problème de l'écho</a></li><li><a href="#telecom" data-to="tc-partage">7.2 Partager l'air à plusieurs</a></li><li><a href="#telecom" data-to="tc-codes">7.3 Réparer les erreurs</a></li></ul></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie3"><b>III. Pourquoi telle fréquence et pas une autre ?</b></a><ul><li><a href="#telecom" data-to="tc-choix">8. Le compromis portée, débit, pénétration</a></li></ul></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie4"><b>IV. Les grands systèmes</b></a><ul><li><a href="#telecom" data-to="tc-wifi">9. Le wifi</a></li><li><a href="#telecom" data-to="tc-mobile">10. Le téléphone mobile : de la 1G à la 5G</a></li><li><a href="#telecom" data-to="tc-fibre">11. La fibre optique</a></li><li><a href="#telecom" data-to="tc-cables">12. Câbles sous-marins et satellites : pourquoi les deux ?</a></li><li><a href="#telecom" data-to="tc-internet">13. Internet : couches, paquets, latence</a></li><li><a href="#telecom" data-to="tc-gps2">14. Le GPS de A à Z : comment un récepteur trouve sa position</a></li></ul></li>
     <li class="cr-toc-p"><a href="#telecom" data-to="tc-partie5"><b>V. Les ondes et la société</b></a><ul><li><a href="#telecom" data-to="tc-gps">15. Santé, énergie, souveraineté</a></li></ul></li>
@@ -9321,12 +9326,23 @@
     <li><b>Toucher l'antenne d'un poste de radio</b> change la réception : votre corps, conducteur, la prolonge et la désaccorde, en bien ou en mal.</li>
   </ul></div>
   <h3 id="tc-gain" class="li-sub">2.2 Concentrer et orienter : gain et antennes réseau</h3>
-  <div class="callout small"><ul>
-    <li><b>Gain et directivité</b> : une antenne ne crée pas d'énergie ; elle la concentre dans certaines directions. Le gain (en dBi, par rapport à une source qui rayonne également dans toutes les directions) mesure cette concentration : 2,15 dBi pour un dipôle, 15 à 20 dBi pour un panneau de station 4G, 35 à 45 dBi pour une parabole de télévision par satellite.</li>
-    <li><b>Surface effective</b> : à la réception, une antenne de gain G capte la puissance qui traverse une surface A = G λ² / 4π. À gain égal, une antenne capte <b>moins</b> à haute fréquence (λ plus petite) : c'est l'origine du terme en f² dans la formule de Friis (chapitre 3).</li>
-    <li><b>Antennes réseau (« beamforming »)</b> : en alimentant N petites antennes avec des déphasages choisis, on oriente électroniquement un faisceau sans rien bouger. Le principe est celui des fentes d'Young : les ondes s'additionnent dans certaines directions et s'annulent dans d'autres. C'est la base de la 5G (antennes « massive MIMO » de 64 éléments), des radars militaires et des antennes plates de Starlink.</li>
-  </ul></div>
-  <p class="muted" style="margin:0 0 4px"><b>Simulateur : diagramme de rayonnement d'un réseau de N antennes espacées de λ/2</b> (le facteur de réseau ; en dB, la direction 0° est droit devant)</p>
+  <p><b>Concentrer : la lampe de poche.</b> Une ampoule nue éclaire toute la pièce, faiblement. Mettez un miroir derrière : la même ampoule éclaire très loin, mais dans une seule direction. Une antenne fait pareil. Elle ne crée pas d'énergie, elle la dirige. Le <b>gain</b> dit combien de fois l'onde est plus forte dans l'axe que si elle partait également partout :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Antenne</th><th>Plus forte dans l'axe</th><th>En décibels</th><th>Ce que cela donne</th></tr></thead><tbody>
+    <tr><td>un simple fil (dipôle)</td><td>1,6 fois</td><td>2 dBi</td><td>presque partout, sauf dans l'axe du fil</td></tr>
+    <tr><td>panneau d'une antenne-relais</td><td>50 fois</td><td>17 dBi</td><td>un tiers de l'horizon, une bande étroite en hauteur</td></tr>
+    <tr><td>parabole de télévision de 60 cm</td><td>3 500 fois</td><td>35 dBi</td><td>un faisceau d'environ 3° : il faut viser juste</td></tr>
+  </tbody></table></div>
+  <p><b>Capter : le filet.</b> À la réception, imaginez que l'onde est une pluie et l'antenne un filet tendu. Plus le filet est grand, plus il récolte. La surprise, c'est la taille de ce filet : elle ne dépend pas de l'épaisseur du fil, mais de la <b>longueur d'onde</b>. Bougez la fréquence :</p>
+  <div class="callout">
+    <label>Fréquence : <input type="range" id="fi-f" min="-0.155" max="1.48" step="0.01" value="-0.097" style="vertical-align:middle"> <b id="fi-v"></b></label>
+    <div id="fi-d" class="chart" style="max-width:760px"></div>
+    <p id="fi-t" style="margin:6px 0 0;font-size:.9rem"></p>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Surface de captation (« surface effective ») d'une antenne qui capte également dans toutes les directions : A = λ² / 4π. Avec un gain G, elle est G fois plus grande.</p>
+  </div>
+  <p>Voilà pourquoi les hautes fréquences « portent moins loin » : dans le vide, l'onde de 26 GHz ne s'affaiblit pas plus vite que celle de 800 MHz. C'est le filet du téléphone qui est mille fois plus petit. On compense en mettant beaucoup de petites antennes côte à côte.</p>
+  <p><b>Viser sans bouger : les antennes réseau.</b> Prenez huit petites antennes en ligne. Si elles émettent toutes en même temps, leurs ondes arrivent ensemble droit devant : elles s'ajoutent. De côté, l'une arrive en haut quand l'autre arrive en bas : elles s'annulent. Le faisceau part droit devant.</p>
+  <p>Maintenant, faites partir chaque antenne <b>un tout petit peu après sa voisine</b>. L'endroit où toutes les ondes arrivent ensemble se décale : le faisceau tourne, sans aucune pièce mobile. C'est le « beamforming » de la 5G, des radars et des antennes plates de Starlink. (La scène « deux antennes » du chapitre 1.2 montre le cas le plus simple.)</p>
+  <p class="muted" style="margin:0 0 4px"><b>À vous : orientez le faisceau.</b> Vu de dessus, les antennes sont en bas au centre ; plus la forme violette va loin, plus l'onde est forte dans cette direction (chaque cercle : 10 fois moins de puissance que le suivant)</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:6px 0">
     <label>Nombre d'antennes <input type="range" id="tc-n" min="1" max="64" step="1" value="8"> <b id="tc-n-v"></b></label>
     <label>Direction visée <input type="range" id="tc-th" min="-60" max="60" step="1" value="20"> <b id="tc-th-v"></b></label>
@@ -9393,13 +9409,30 @@
   </ul></div>
 
   <h3 id="tc-shannon" class="ag-part">5. Shannon : la limite absolue du débit</h3>
-  <p>En 1948, Claude Shannon fonde la théorie de l'information. Il montre qu'un canal de largeur de bande B, perturbé par un bruit, a une <b>capacité</b> maximale, et qu'en dessous de cette capacité on peut transmettre <b>sans erreur</b> grâce à un codage adapté :</p>
+  <p>Combien de bits par seconde peut-on faire passer dans une onde, au maximum ? Claude Shannon répond en 1948, et sa réponse tient toujours. On peut la retrouver en trois pas.</p>
+  <p><b>1. Un bit, c'est un choix.</b> Pour envoyer un bit, il suffit de deux niveaux : onde faible = 0, onde forte = 1. Avec quatre niveaux, chaque mesure porte 2 bits (00, 01, 10, 11). Avec huit, 3 bits. Doubler le nombre de niveaux ne rapporte qu'<b>un bit de plus</b>.</p>
+  <p><b>2. Le bruit limite le nombre de niveaux.</b> Le récepteur ne mesure jamais exactement le niveau envoyé : le bruit le décale un peu, au hasard. Si les niveaux sont trop serrés, il les confond. Essayez :</p>
+  <div class="callout">
+    <div style="display:flex;flex-wrap:wrap;gap:8px 22px">
+      <label>Niveaux utilisés : <input type="range" id="ni-m" min="1" max="6" step="1" value="2" style="vertical-align:middle"> <b id="ni-mv"></b></label>
+      <label>Force du signal : <input type="range" id="ni-s" min="0" max="36" step="1" value="20" style="vertical-align:middle"> <b id="ni-sv"></b></label>
+    </div>
+    <div id="ni-d" class="chart" style="max-width:760px;margin-top:6px"></div>
+    <p id="ni-t" style="margin:6px 0 0;font-size:.9rem"></p>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Lignes grises : les niveaux que l'émetteur peut choisir. Chaque point est une mesure faite par le récepteur ; en rouge, celles qu'il attribue au mauvais niveau.</p>
+  </div>
+  <p><b>3. Combien de mesures par seconde ?</b> Une bande large de B hertz permet 2B mesures indépendantes par seconde (chapitre 4). Il ne reste qu'à multiplier : nombre de mesures × bits par mesure. On obtient la formule de Shannon, où S/N est le nombre de fois où le signal est plus fort que le bruit :</p>
   <p style="font-size:1.2rem;text-align:center"><b>C = B · log₂(1 + S/N)</b></p>
-  <div class="callout small"><ul>
-    <li><b>Deux leviers, très inégaux</b> : le débit est proportionnel à la bande B, mais seulement logarithmique en rapport signal sur bruit. Doubler la puissance d'émission (+3 dB) n'ajoute qu'un bit par seconde et par hertz ; doubler la bande double le débit. C'est la raison profonde de la course vers les hautes fréquences, où la bande disponible est large (chapitre 8).</li>
-    <li><b>Le MIMO multiplie le canal</b> : avec M antennes à l'émission et à la réception et des trajets assez différents, on crée M canaux parallèles sur la même fréquence : C ≈ M · B · log₂(1 + S/N). C'est le seul moyen de dépasser la limite d'un canal unique.</li>
-    <li><b>Les systèmes modernes sont à 1 ou 2 dB de la limite</b> de Shannon grâce aux codes turbo (1993), LDPC (redécouverts en 1996) et polaires (2009).</li>
-  </ul></div>
+  <p><b>Un exemple.</b> Reprenons le wifi du chapitre 3 : 20 MHz de bande, un signal 400 fois plus fort que le bruit. log₂(401) ≈ 8,6 : soit 8,6 bits par seconde pour chaque hertz, donc <b>173 Mb/s</b> au maximum. Comment faire mieux ?</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>On double…</th><th>Débit maximal</th><th>Gain</th><th>Pourquoi</th></tr></thead><tbody>
+    <tr><td>la puissance</td><td>193 Mb/s</td><td>+ 12 %</td><td>deux fois plus de signal, mais seulement un bit de plus par hertz</td></tr>
+    <tr><td>la largeur de bande</td><td>306 Mb/s</td><td>+ 77 %</td><td>deux fois plus de mesures (on écoute aussi deux fois plus de bruit, d'où un peu moins que le double)</td></tr>
+    <tr><td>le nombre d'antennes, des deux côtés</td><td>près de 306 Mb/s</td><td>+ 77 %</td><td>deux messages en même temps sur la même fréquence, à puissance totale égale</td></tr>
+  </tbody></table></div>
+  <p>Crier plus fort ne sert presque à rien ; il faut de la place. C'est la raison profonde de la course vers les hautes fréquences, où il reste de la bande libre (chapitre 8).</p>
+  <p><b>Plusieurs antennes : le MIMO.</b> Deux personnes vous parlent en même temps. Avec une seule oreille, c'est du brouhaha. Avec deux oreilles, chaque voix arrive un peu différemment à gauche et à droite, et votre cerveau les sépare. Deux antennes de réception font ce calcul, à condition que les trajets soient assez différents. Les échos sur les murs, d'habitude gênants, deviennent ici utiles.</p>
+  <p><b>Et on y arrive vraiment ?</b> Presque. Shannon prouvait que la limite existe, sans dire comment l'atteindre. Il a fallu 45 ans pour trouver les codes correcteurs (chapitre 7) qui s'en approchent à moins de 2 dB : turbo (1993), LDPC (redécouverts en 1996), polaires (2009).</p>
+  <p class="muted" style="margin:10px 0 0"><b>La limite de Shannon, pour de vrais systèmes</b></p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:6px 0">
     <label>Largeur de bande <select id="tc-B"><option value="0.2">200 kHz (GSM)</option><option value="20">20 MHz (wifi, 4G)</option><option value="100" selected>100 MHz (5G 3,5 GHz)</option><option value="320">320 MHz (wifi 7)</option><option value="4000">4 GHz (canal optique)</option></select></label>
     <label>Antennes MIMO <select id="tc-M"><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="4" selected>4 × 4</option><option value="8">8 × 8</option></select></label>
@@ -9407,7 +9440,26 @@
   <div id="tc-capa" class="chart"></div>
 
   <h3 id="tc-modul" class="ag-part">6. Les modulations : mettre des bits sur une onde</h3>
-  <p>On ne transmet pas les bits directement : on modifie une <b>porteuse</b> sinusoïdale à la fréquence du canal. On peut jouer sur son amplitude (AM), sa fréquence (FM) ou sa phase (PSK). Les systèmes numériques modernes jouent sur l'amplitude et la phase à la fois : c'est la <b>modulation d'amplitude en quadrature (QAM)</b>. Chaque symbole est un point d'un plan (la « constellation ») ; avec 2ᵏ points, chaque symbole porte k bits.</p>
+  <p>Une onde toute seule, bien régulière, ne dit rien : c'est un sifflement continu. Pour qu'elle porte un message, il faut la <b>modifier</b> au rythme de ce message. On ne peut toucher que trois choses : sa force (l'amplitude), sa hauteur (la fréquence), son décalage dans le temps (la phase).</p>
+  <h3 id="tc-ecoute" class="li-sub">6.1 Écouter la différence : AM contre FM</h3>
+  <p><b>AM</b> : le son commande la force de l'onde. <b>FM</b> : le son commande sa fréquence, la force ne change jamais. Or le bruit s'ajoute à l'onde et modifie surtout sa force : en AM, il va droit dans le haut-parleur ; en FM, le récepteur l'ignore en grande partie. Éloignez-vous de l'émetteur et comparez :</p>
+  <div class="callout">
+    <label>Distance : <input type="range" id="ec-b" min="0" max="45" step="1" value="32" style="vertical-align:middle"> <b id="ec-bv"></b></label>
+    <label style="margin-left:14px"><input type="checkbox" id="ec-o"> orage dans la région</label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0">
+      <div class="seg" id="ec-j" role="group" aria-label="Écouter"><button type="button" data-k="orig" aria-pressed="false">▶ l'original</button><button type="button" data-k="am" aria-pressed="false">▶ en AM</button><button type="button" data-k="fm" aria-pressed="false">▶ en FM</button></div>
+      <div class="seg"><button type="button" id="ec-m">enregistrer ma voix</button></div><span id="ec-e" class="muted" aria-live="polite" style="font-size:.88rem"></span>
+    </div>
+    <div id="ec-d" class="chart" style="max-width:760px"></div>
+    <p id="ec-t" style="margin:6px 0 0;font-size:.9rem"></p>
+    <p style="margin:8px 0 2px;font-size:.9rem"><b>Ce qu'il faut écouter</b></p>
+    <ol style="margin:0;padding-left:1.4em;font-size:.9rem"><li>Tout près : l'AM est déjà plus sourde. Sa bande étroite (9 kHz) coupe les aigus.</li><li>Assez loin : l'AM souffle, la FM reste nette.</li><li>En limite de portée : la FM s'effondre d'un coup, l'AM reste à peu près compréhensible. La FM ne prévient pas.</li><li>Avec l'orage : l'AM craque, la FM presque pas.</li></ol>
+    <p class="muted" style="font-size:.78rem;margin:6px 0 0">Vraie simulation : le son module une porteuse, on ajoute le même bruit dans les deux cas, puis on démodule. Votre voix reste dans votre navigateur, rien n'est envoyé. En réalité, l'orage gêne aussi moins la FM parce qu'un éclair émet beaucoup moins d'ondes vers 100 MHz que vers 1 MHz : c'est pris en compte. Baissez le volume avant la première écoute.</p>
+  </div>
+  <p>Le prix de cette qualité : une station FM occupe 200 kHz, une station AM 9 kHz. <b>Vingt fois plus de place</b> pour le même programme.</p>
+  <h3 id="tc-qam-h" class="li-sub">6.2 Envoyer des bits : la carte des symboles</h3>
+  <p>Pour des bits, on joue sur la force <b>et</b> le décalage à la fois. Imaginez une carte avec 16 cases. Chaque case correspond à une onde particulière : sa distance au centre donne la force, sa direction donne le décalage. Choisir une case parmi 16, c'est envoyer 4 bits d'un coup (2 × 2 × 2 × 2 = 16). On appelle cela un <b>symbole</b>, et la carte une « constellation ». C'est le e<sup>ix</sup> de l'onde qui tourne : un point du plan, un angle, une distance.</p>
+  <p>Avec 1 024 cases, chaque symbole porte 10 bits, mais les cases sont minuscules : le moindre bruit fait tomber le point chez le voisin. C'est la limite de Shannon qui revient. Cette technique s'appelle la QAM ; essayez de monter le nombre de cases, puis le bruit :</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:6px 0">
     <label>Modulation <select id="tc-qam"><option value="2">BPSK (1 bit/symbole)</option><option value="4">QPSK (2 bits)</option><option value="16" selected>16-QAM (4 bits)</option><option value="64">64-QAM (6 bits)</option><option value="256">256-QAM (8 bits)</option><option value="1024">1024-QAM (10 bits, wifi 6)</option><option value="4096">4096-QAM (12 bits, wifi 7)</option></select></label>
     <label>Rapport signal sur bruit <input type="range" id="tc-snr" min="0" max="45" step="0.5" value="20"> <b id="tc-snr-v"></b></label>
@@ -9418,24 +9470,37 @@
   </div>
   <div class="callout small"><ul>
     <li><b>Adaptation de lien</b> : votre téléphone et votre box changent de modulation plusieurs fois par seconde selon la qualité mesurée : 1024-QAM près du routeur, QPSK au fond du jardin. C'est pourquoi le débit baisse progressivement avec la distance au lieu de s'effondrer.</li>
-    <li><b>Pourquoi la FM sonne mieux que l'AM</b> : le bruit modifie surtout l'amplitude ; en codant le son dans la fréquence, la FM y est peu sensible, au prix d'une bande dix fois plus large (200 kHz contre 9 kHz).</li>
   </ul></div>
   <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
-    <li><b>Un éclair à la radio</b> : en AM, chaque éclair craque dans le haut-parleur, car il ajoute de l'amplitude ; en FM, presque rien.</li>
+    <li><b>Un éclair à la radio</b> : en AM, chaque éclair craque dans le haut-parleur, car il ajoute de la force à l'onde. En FM, presque rien : le récepteur ne regarde pas la force, et l'éclair émet peu à ces fréquences.</li>
   </ul></div>
 
   <h3 id="tc-ofdm" class="ag-part">7. OFDM, accès multiple et codes correcteurs</h3>
-  <p>Envoyer des symboles très courts sur une bande large pose un problème : les échos (trajets multiples, chapitre 3) arrivent avec quelques microsecondes de retard et brouillent le symbole suivant. La solution, adoptée par le wifi, la 4G, la 5G, la TNT et l'ADSL, est l'<b>OFDM</b> : découper la bande en centaines ou milliers de <b>sous-porteuses</b> étroites, chacune portant des symboles lents (quelques microsecondes) qui supportent les échos. Les sous-porteuses sont espacées exactement de 1/T (T la durée d'un symbole) : leurs spectres se chevauchent, mais chacune s'annule au centre des autres (orthogonalité). Le calcul se fait par une transformée de Fourier rapide (FFT) dans la puce.</p>
+  <h3 id="tc-echo" class="li-sub">7.1 Le problème de l'écho, et sa solution</h3>
+  <p><b>Le problème.</b> Dans une cathédrale, si vous parlez vite, l'écho de chaque syllabe couvre la suivante et on ne comprend plus rien. En ville, l'onde rebondit sur les façades et arrive plusieurs fois. Un détour de 300 m, c'est un retard d'un millionième de seconde. Cela paraît négligeable, mais une onde de 20 MHz envoie 20 symboles pendant ce temps : l'écho d'un symbole tombe sur le vingtième suivant.</p>
+  <p><b>La solution.</b> Dans la cathédrale, on parle lentement. Mais on veut garder le débit ! Alors on fait parler <b>1 200 personnes à la fois</b>, chacune très lentement, chacune sur sa propre note. C'est l'<b>OFDM</b> : au lieu d'une onde très rapide, 1 200 ondes lentes côte à côte (les sous-porteuses). Le débit total est le même, mais chaque symbole dure 1 400 fois plus longtemps, et l'écho n'en touche que le tout début.</p>
+  <div class="callout">
+    <label>Détour de l'écho : <input type="range" id="eo-x" min="0" max="2400" step="30" value="300" style="vertical-align:middle"> <b id="eo-v"></b></label>
+    <div id="eo-d" class="chart" style="max-width:760px;margin-top:6px"></div>
+    <p id="eo-t" style="margin:6px 0 0;font-size:.9rem"></p>
+    <p class="muted" style="font-size:.78rem;margin:4px 0 0">Chaque couleur est un symbole. Valeurs de la 4G : 1 200 sous-porteuses espacées de 15 kHz, symboles de 66,7 µs précédés d'un temps de garde de 4,7 µs.</p>
+  </div>
+  <p><b>Comment séparer 1 200 notes si serrées ?</b> Leurs spectres se chevauchent, sur le dessin ci-dessous. Mais regardez le sommet de chaque courbe : à cet endroit précis, <b>toutes les autres passent par zéro</b>. En mesurant pile là, on entend une seule note. Il suffit de les espacer d'exactement 1 / (durée d'un symbole) ; pour 66,7 µs, cela fait 15 kHz. C'est le « O » d'OFDM : orthogonal. Une puce fait tout le tri d'un coup, avec la transformée de Fourier (chapitre 4).</p>
   <div id="tc-ofdm-ch" class="chart"></div>
-  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Technique</th><th>Principe</th><th>Où</th></tr></thead><tbody>
-    <tr><td><b>Accès multiple en temps</b> (TDMA)</td><td>chacun parle à son tour, dans des intervalles de quelques millisecondes</td><td>GSM (2G)</td></tr>
-    <tr><td><b>Accès multiple par code</b> (CDMA)</td><td>tous parlent en même temps, chacun avec un code différent ; le récepteur extrait le sien</td><td>3G, GPS</td></tr>
-    <tr><td><b>Accès multiple OFDMA</b></td><td>les sous-porteuses et les intervalles de temps sont distribués entre les utilisateurs</td><td>4G, 5G, wifi 6</td></tr>
-    <tr><td><b>MIMO</b></td><td>plusieurs flux sur la même fréquence, séparés par la géométrie des antennes</td><td>wifi depuis 2009, 4G, 5G</td></tr>
-    <tr><td><b>Codes correcteurs</b></td><td>on ajoute de la redondance calculée (par exemple 1 bit sur 3) qui permet de corriger les erreurs ; codes LDPC et polaires en 5G</td><td>partout ; c'est ce qui permet d'approcher la limite de Shannon</td></tr>
+  <h3 id="tc-partage" class="li-sub">7.2 Partager l'air à plusieurs</h3>
+  <p>Des centaines de téléphones parlent à la même antenne-relais. Pour ne pas se couvrir, ils font comme les invités d'une soirée :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>À la soirée</th><th>En radio</th><th>Où</th></tr></thead><tbody>
+    <tr><td>chacun parle à son tour</td><td>de petits créneaux de temps, un par téléphone (TDMA)</td><td>2G</td></tr>
+    <tr><td>tout le monde parle en même temps, chacun dans sa langue ; vous n'écoutez que la vôtre</td><td>chacun a son code, le récepteur extrait celui qu'il cherche (CDMA)</td><td>3G, GPS (chapitre 14)</td></tr>
+    <tr><td>on distribue les notes et les moments : à toi le do pendant une seconde, à moi le mi</td><td>sous-porteuses et créneaux répartis mille fois par seconde selon les besoins (OFDMA)</td><td>4G, 5G, wifi 6</td></tr>
+    <tr><td>deux conversations à la fois, chacune dans un coin de la pièce</td><td>plusieurs messages sur la même fréquence, séparés par la position des antennes (MIMO, chapitre 5)</td><td>wifi, 4G, 5G</td></tr>
   </tbody></table></div>
+  <h3 id="tc-codes" class="li-sub">7.3 Réparer les erreurs sans rien redemander</h3>
+  <p>Au téléphone, pour épeler, on dit « B comme Bernard ». On envoie plus que nécessaire, pour que l'autre retrouve la lettre même s'il a mal entendu. Les <b>codes correcteurs</b> font cela avec des bits.</p>
+  <p><b>Le plus simple :</b> répéter trois fois. Pour envoyer 1, on envoie 111. Si le bruit abîme un bit, on reçoit 101 : la majorité dit 1, c'est réparé. Avec 1 % d'erreurs au départ, il n'en reste que 0,03 %. Mais on a divisé le débit par trois.</p>
+  <p><b>Les vrais codes</b> font bien mieux : chaque bit ajouté vérifie un mélange de plusieurs bits du message, comme les indices croisés d'un sudoku. Quelques cases fausses se retrouvent grâce à toutes les autres. Ce sont eux (LDPC, codes polaires) qui permettent d'approcher la limite de Shannon.</p>
   <div class="callout small"><p style="margin:0 0 6px"><b>À observer</b></p><ul>
-    <li><b>La télévision numérique ne « neige » plus</b> : l'image est parfaite, puis se fige en carrés, sans intermédiaire. Tant que les erreurs restent sous le seuil des codes correcteurs, elles sont toutes réparées ; au-delà, plus rien ne l'est.</li>
+    <li><b>La télévision numérique ne « neige » plus</b> : l'image est parfaite, puis se fige en carrés, sans intermédiaire. Tant que les erreurs sont assez rares, les codes correcteurs les réparent toutes ; au-delà d'un seuil, ils n'en réparent plus aucune. C'est un sudoku avec trop de cases vides.</li>
   </ul></div>
 
   <h2 id="tc-partie3" class="cr-partie">III. Pourquoi telle fréquence et pas une autre ?</h2>
@@ -9549,18 +9614,23 @@
   </ul></div>
 
   <h3 id="tc-gps2" class="ag-part">14. Le GPS de A à Z : comment un récepteur trouve sa position</h3>
-  <p>Le « récepteur », c'est toute la chaîne qui transforme une onde radio venue de 20 000 km en latitude et longitude. Dans un téléphone, elle tient sur une puce de quelques millimètres. Dans un projet de radio logicielle (chapitre 16), on la coupe en deux : du <b>matériel</b> qui capte et numérise l'onde, et un <b>logiciel</b> qui fait tout le reste.</p>
+  <p><b>L'idée, en une image : l'orage.</b> Vous voyez l'éclair, vous comptez les secondes jusqu'au tonnerre : trois secondes, l'orage est à un kilomètre. Vous avez transformé un <b>temps</b> en <b>distance</b>. Le GPS ne fait rien d'autre, avec des ondes radio au lieu du son.</p>
+  <p>Chaque satellite répète sans arrêt : « il est telle heure, et je suis à tel endroit ». Quand ce message vous arrive, il a déjà du retard : 0,07 seconde environ. Retard × vitesse de la lumière = distance du satellite. Une distance place votre position sur une sphère autour du satellite. Avec plusieurs satellites, les sphères se coupent en un point : c'est vous.</p>
+  <p>Le récepteur a donc quatre choses à faire, une par section : <b>capter</b> le message (14.1 et 14.2), le <b>reconnaître</b> dans le bruit (14.3), <b>lire l'heure</b> qu'il contient (14.4), et <b>calculer</b> la position (14.5).</p>
   <div class="callout small"><ul>
-    <li><b>Le GPS est une horloge</b> : chaque satellite (≈ 31 en service, à 20 200 km) émet l'heure de son horloge atomique. Le récepteur mesure le retard de quatre satellites au moins et en déduit sa position et l'heure. Une erreur d'une microseconde donne 300 m d'erreur. Il faut même corriger la relativité : les horloges des satellites avancent de 38 microsecondes par jour par rapport au sol (+45 µs dues à la gravité plus faible, −7 µs dues à leur vitesse), soit 11 km d'erreur par jour sans correction. L'Europe a son propre système, Galileo.</li>
-    <li><b>À observer</b> : en mode avion, la plupart des téléphones se localisent toujours (l'application de cartes, avec un plan téléchargé). Le GPS ne fait que <b>recevoir</b> : il n'envoie rien aux satellites. Sans réseau, le premier point est seulement plus long à venir. Entre deux rangées d'immeubles, le point saute d'une rue à l'autre : les échos allongent le trajet mesuré.</li>
+    <li><b>La précision demandée est folle</b> : la lumière fait 300 m en un millionième de seconde. Pour se situer à 3 m près, il faut mesurer le temps au cent-millionième de seconde. D'où les horloges atomiques dans les satellites.</li>
+    <li><b>Il faut même corriger la relativité</b> : là-haut, la gravité est plus faible et les horloges avancent de 45 microsecondes par jour ; leur vitesse leur en fait perdre 7. Restent 38, soit 11 km d'erreur par jour si l'on n'en tenait pas compte.</li>
+    <li><b>À observer</b> : en mode avion, la plupart des téléphones se localisent toujours (l'application de cartes, avec un plan téléchargé). Le GPS ne fait que <b>recevoir</b> : il n'envoie rien aux satellites. Entre deux rangées d'immeubles, le point saute d'une rue à l'autre : les échos allongent le trajet mesuré.</li>
   </ul></div>
   <h3 id="tc-gps2-1" class="li-sub">14.1 Ce qui arrive du ciel : un signal plus faible que le bruit</h3>
-  <div class="callout small"><ul>
-    <li><b>Les satellites</b> : une trentaine, à 20 200 km d'altitude, à 3,9 km/s, sur six plans d'orbite. Chacun émet en continu sur <b>1 575,42 MHz</b> (bande L1, longueur d'onde 19 cm), avec environ 25 à 50 W.</li>
-    <li><b>Ce qui arrive au sol</b> : environ <b>10⁻¹⁶ W</b> (−130 dBm), une ampoule de 50 W vue à la distance d'un aller-retour Terre-Lune.</li>
-    <li><b>Le bruit</b> : l'agitation thermique des électrons produit une puissance kTB, soit −174 dBm/Hz × 2 MHz de bande ≈ <b>−111 dBm</b>. Le signal GPS est donc enfoui <b>environ 20 dB sous le bruit</b>, cent fois plus faible. Impossible de le « voir » directement sur un analyseur de spectre.</li>
-    <li><b>La parade, le code</b> : chaque satellite module son onde avec sa propre séquence pseudo-aléatoire de <b>1 023 « chips »</b> (le code C/A), répétée 1 000 fois par seconde (1,023 Mchip/s). Tous émettent sur la même fréquence et se distinguent par leur code : c'est l'accès multiple par répartition de code (CDMA, chapitre 7). Ces codes sont produits par deux registres à décalage de 10 bits (G1 et G2) ; le simulateur ci-dessous les génère exactement comme la norme IS-GPS-200.</li>
-  </ul></div>
+  <p>Un satellite GPS émet avec la puissance d'une ampoule, 25 à 50 watts, depuis 20 200 km. Ce que votre téléphone en reçoit est presque rien : un dix-millionième de milliardième de watt. C'est <b>cent fois plus faible que le bruit</b> du récepteur lui-même (celui du chapitre 3, l'agitation des électrons). Si l'on regarde le signal sur un écran, on ne voit que du bruit.</p>
+  <p><b>Alors comment l'entendre ?</b> Dans un stade qui hurle, vous ne comprenez pas quelqu'un qui chuchote. Mais s'il chuchote une chanson que vous <b>connaissez par cœur</b>, et qu'il la répète sans fin, vous finirez par la reconnaître. Chaque satellite a sa chanson : une suite de 1 023 signes, + ou −, toujours la même, répétée mille fois par seconde. Le récepteur les connaît toutes. Les satellites chantent tous sur la même fréquence, et c'est leur chanson qui les distingue.</p>
+  <details class="callout small"><summary><b>Les chiffres exacts</b></summary>
+  <ul>
+    <li><b>Les satellites</b> : une trentaine, à 3,9 km/s, sur six plans d'orbite, émettant sur <b>1 575,42 MHz</b> (bande L1, λ = 19 cm).</li>
+    <li><b>Au sol</b> : environ 10⁻¹⁶ W (−130 dBm). <b>Le bruit</b>, dans 2 MHz de bande : −174 dBm/Hz × 2 MHz ≈ −111 dBm. Le signal est donc environ 20 dB sous le bruit.</li>
+    <li><b>La chanson</b> : le code C/A, 1 023 « chips » à 1,023 Mchip/s. Il est produit par deux registres à décalage de 10 bits (G1 et G2) ; le simulateur du 14.3 le génère exactement comme la norme IS-GPS-200. C'est du CDMA (chapitre 7.2).</li>
+  </ul></details>
 
   <h3 id="tc-gps2-2" class="li-sub">14.2 Le matériel : capter, amplifier, filtrer, numériser</h3>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Étape</th><th>Composant</th><th>Ce qu'il fait</th></tr></thead><tbody>
@@ -9573,7 +9643,15 @@
   </tbody></table></div>
 
   <h3 id="tc-gps2-3" class="li-sub">14.3 L'acquisition : faire sortir le satellite du bruit</h3>
-  <p>Le logiciel connaît les 32 codes. Pour chaque satellite, il multiplie le signal reçu par une copie de son code, en essayant tous les <b>décalages</b> possibles (le retard du signal) et toutes les <b>fréquences</b> possibles (l'effet Doppler, ±5 kHz selon que le satellite s'approche ou s'éloigne). Quand la copie est alignée, le signal s'additionne de façon cohérente et le bruit, aléatoire, se moyenne : sur 1 ms, le gain est de 1 023, soit <b>+30 dB</b>. Le calcul de tous les décalages d'un coup se fait par FFT : corrélation = FFT⁻¹[ FFT(signal) × conj(FFT(code)) ].</p>
+  <p><b>Le truc : additionner.</b> Le récepteur prend le signal reçu et le multiplie, signe par signe, par la chanson qu'il cherche. Si c'est la bonne et qu'elle est bien calée, chaque + tombe sur un + et chaque − sur un − : le résultat est toujours positif, et les petits morceaux de signal <b>s'ajoutent</b>. Le bruit, lui, tombe au hasard : un coup +, un coup −, il <b>s'annule en grande partie</b>.</p>
+  <p>En chiffres : chaque signe reçu vaut 0,1 et le bruit autour vaut 1. Après 1 023 signes, le signal a fait 1 023 × 0,1 = <b>102</b>. Le bruit n'a fait que √1 023 = <b>32</b>, comme un marcheur ivre qui avance au hasard et ne va pas bien loin. Le satellite est sorti du bruit.</p>
+  <div class="callout">
+    <label>Signes additionnés : <input type="range" id="so-n" min="-2.3" max="1.3" step="0.05" value="0" style="vertical-align:middle"> <b id="so-v"></b></label>
+    <div id="so-d" class="chart" style="max-width:760px;margin-top:6px"></div>
+    <p id="so-t" style="margin:6px 0 0;font-size:.9rem"></p>
+  </div>
+  <p><b>Il faut chercher le bon calage.</b> Le récepteur ne sait pas à quel moment de la chanson il est tombé. Il essaie donc tous les décalages : 1 023 possibilités. Au bon décalage, un pic surgit. Et ce décalage est précieux : <b>c'est le retard du signal</b>, donc la distance. Il doit aussi essayer plusieurs hauteurs, car le satellite s'approche ou s'éloigne et sa note change un peu, comme une sirène d'ambulance qui passe (l'effet Doppler).</p>
+  <p>Voici cette recherche, avec les vrais codes. Affaiblissez le signal jusqu'à perdre le pic, puis allongez la durée pour le retrouver :</p>
   <div class="callout">
     <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
       <label>Puissance du signal / bruit : <input type="range" id="gps-snr" min="-35" max="0" step="1" value="-20" style="vertical-align:middle"> <b id="gps-snr-v"></b></label>
@@ -9587,14 +9665,20 @@
   </div>
 
   <h3 id="tc-gps2-4" class="li-sub">14.4 La poursuite et le décodage : rester accroché, lire le message</h3>
-  <div class="callout small"><ul>
+  <p><b>Rester accroché.</b> Suivre un oiseau aux jumelles : il bouge, vous corrigez, sans arrêt. Le récepteur écoute la chanson avec une copie un tout petit peu en avance et une autre un peu en retard. Si celle en avance donne le meilleur résultat, il se décale vers elle. Il fait cela des centaines de fois par seconde, pour chaque satellite.</p>
+  <p><b>Lire le message.</b> Par-dessus la chanson, le satellite envoie des données, très lentement : 50 bits par seconde, le débit d'un télex des années 1930. Elles disent deux choses : <b>l'heure de départ</b> du signal et <b>l'orbite</b> du satellite, donc où il était à cet instant. Il faut environ 30 secondes pour tout recevoir. C'est pour cela qu'un vieux GPS mettait une demi-minute à démarrer ; un téléphone, lui, télécharge les orbites par internet.</p>
+  <p><b>Obtenir la distance.</b> Heure d'arrivée − heure de départ = temps de trajet. Fois la vitesse de la lumière : 20 000 à 25 000 km. Mais l'heure d'arrivée est lue sur l'horloge de votre téléphone, qui est mauvaise. La distance est donc fausse. C'est le problème de la section suivante.</p>
+  <details class="callout small"><summary><b>Pour les automaticiens : boucles et format du message</b></summary>
+  <ul>
     <li><b>La poursuite</b> : une fois le satellite trouvé, il bouge (le Doppler change de quelques Hz par seconde) et l'horloge de la clé dérive. Deux boucles d'asservissement le suivent : une boucle de code (DLL), qui compare la corrélation un demi-chip en avance et en retard pour rester centrée sur le pic, et une boucle de phase (PLL, ou de Costas), qui garde la porteuse alignée au degré près. C'est de l'automatique pure : gain de boucle, bande passante (quelques Hz), stabilité.</li>
     <li><b>Le message de navigation</b> : par-dessus le code, chaque satellite envoie des données à 50 bits/s (chaque bit dure 20 répétitions du code). Elles sont organisées en sous-trames de 6 s, qui commencent par un mot de synchronisation (10001011) et donnent l'<b>heure d'émission</b> (le « temps de la semaine »), l'état et les corrections d'horloge du satellite, et ses <b>éphémérides</b> : les paramètres de son orbite képlérienne (demi-grand axe, excentricité, inclinaison, etc.). Il faut environ 30 s de poursuite sans interruption pour tout recevoir.</li>
     <li><b>La pseudo-distance</b> : l'heure d'émission lue dans le message, plus le décalage précis du code (au centième de chip, soit quelques mètres), donne l'instant d'émission à quelques nanosecondes près. Multiplié par la vitesse de la lumière, le temps de trajet donne la distance au satellite (environ 20 000 à 25 000 km). On parle de « pseudo »-distance, car elle est faussée par l'erreur de l'horloge du récepteur.</li>
-  </ul></div>
+  </ul></details>
 
   <h3 id="tc-gps2-5" class="li-sub">14.5 La position : quatre inconnues, quatre satellites</h3>
-  <p>L'horloge du récepteur (un quartz à quelques euros) est imprécise ; celles des satellites sont atomiques. Une erreur d'horloge de 1 µs fausse <b>toutes</b> les distances de 300 m. On en fait donc une inconnue : la pseudo-distance au satellite i vaut ρᵢ = ‖sᵢ − r‖ + c·b + bruit, avec quatre inconnues (x, y, z de r, et le biais b). Il faut au moins <b>quatre satellites</b>, et on résout par moindres carrés, en linéarisant autour d'une estimation (méthode de Gauss-Newton). La qualité dépend de la géométrie : des satellites bien répartis dans le ciel donnent une petite <b>dilution de précision</b> (DOP), des satellites groupés une grande.</p>
+  <p>L'horloge de votre téléphone coûte quelques centimes. Si elle a un millionième de seconde de retard, <b>toutes</b> les distances sont fausses de 300 m, et les sphères ne se coupent plus en un point.</p>
+  <p><b>L'astuce.</b> L'erreur est la même pour tous les satellites, puisque c'est la même mauvaise horloge. On traite donc cette erreur comme une inconnue de plus. Trois inconnues pour la position (longitude, latitude, altitude), une pour l'heure : quatre inconnues, il faut <b>quatre satellites</b>. Un seul réglage d'horloge fait que toutes les sphères se recoupent au même point, et le calcul le trouve. En prime, le récepteur obtient l'heure à quelques dizaines de milliardièmes de seconde près : le GPS sert aussi à mettre à l'heure les réseaux électriques et les banques.</p>
+  <p><b>La disposition compte.</b> Si les satellites sont tous du même côté du ciel, les sphères se coupent en biais, et une petite erreur de distance devient une grande erreur de position. Bien répartis, ils se corrigent l'un l'autre. Essayez d'abord sans la case « estimer l'horloge », puis avec :</p>
   <div class="callout">
     <div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center">
       <label>Écart angulaire des satellites : <input type="range" id="gps-ouv" min="10" max="150" step="5" value="110" style="vertical-align:middle"> <b id="gps-ouv-v"></b></label>
@@ -9606,16 +9690,19 @@
     <p id="gps-tri-out" style="margin:4px 0 0;font-size:.88rem"></p>
     <p class="muted" style="font-size:.78rem;margin:4px 0 0">Vue en coupe, en deux dimensions : il suffit alors de trois satellites pour (x, y, b) ; on en utilise quatre. Dans l'espace, il en faut quatre pour (x, y, z, b).</p>
   </div>
-  <div class="callout small"><ul>
+  <p><b>À l'arrivée :</b> 2 à 5 m d'erreur pour un récepteur simple, environ 1 m avec Galileo et plusieurs fréquences, quelques centimètres avec une station de référence proche (RTK), comme en topographie ou en agriculture.</p>
+  <details class="callout small"><summary><b>Pour aller plus loin : l'équation et les autres corrections</b></summary>
+  <ul>
+    <li><b>L'équation</b> : la distance mesurée au satellite i (la « pseudo-distance ») vaut ρᵢ = ‖sᵢ − r‖ + c·b + bruit, avec s la position du satellite, r la vôtre et b l'erreur d'horloge. On résout par moindres carrés, en partant d'une position approximative et en corrigeant pas à pas (Gauss-Newton). L'effet de la disposition des satellites s'appelle la dilution de précision (DOP).</li>
     <li><b>Les autres corrections</b> : l'ionosphère retarde le signal (de 2 à 50 m selon l'heure et l'activité solaire ; un modèle diffusé par les satellites en corrige environ la moitié, et les récepteurs bi-fréquence l'éliminent) ; la troposphère (environ 2,5 m au zénith) ; la rotation de la Terre pendant le trajet (effet Sagnac, quelques dizaines de mètres) ; et la <b>relativité</b> : les horloges des satellites avancent d'environ 38 µs par jour par rapport au sol (+45 µs par la gravité plus faible, −7 µs par la vitesse) ; leur fréquence est réglée en usine en conséquence, et un terme dû à l'excentricité de l'orbite est corrigé par le récepteur.</li>
     <li><b>La précision obtenue</b> : 2 à 5 m pour un récepteur simple ; de l'ordre du mètre avec Galileo et plusieurs fréquences ; quelques <b>centimètres</b> en mesurant la phase de la porteuse avec une station de référence proche (RTK).</li>
-  </ul></div>
+  </ul></details>
 
   <h3 id="tc-gps2-6" class="li-sub">14.6 Le faire soi-même : trois niveaux</h3>
   <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Niveau</th><th>Matériel</th><th>Ce que l'on fait</th></tr></thead><tbody>
     <tr><td><b>1. Lire son GPS</b></td><td>ESP32 + module u-blox NEO-M8N (environ 25 €)</td><td>décoder soi-même les trames NMEA, calculer distance et cap, mesurer la précision réelle d'un GPS immobile : <a href="projets/gps-nmea/README.md" target="_blank" rel="noopener">le projet complet (code ESP32 et analyse Python)</a></td></tr>
-    <tr><td><b>2. Calculer sa position</b></td><td>module u-blox M8T ou F9P (mesures brutes)</td><td>récupérer les pseudo-distances et les éphémérides, et faire soi-même le calcul de 17.5</td></tr>
-    <tr><td><b>3. Le récepteur complet</b></td><td>clé RTL-SDR v4 + antenne active (environ 55 €)</td><td>enregistrer le signal brut et coder toute la chaîne de 17.3 à 17.5 : acquisition, poursuite, décodage, position. Référence : Borre et al., <i>A Software-Defined GPS and Galileo Receiver</i> (Birkhäuser, 2007) ; logiciels libres GNSS-SDR et RTKLIB pour comparer</td></tr>
+    <tr><td><b>2. Calculer sa position</b></td><td>module u-blox M8T ou F9P (mesures brutes)</td><td>récupérer les pseudo-distances et les éphémérides, et faire soi-même le calcul de 14.5</td></tr>
+    <tr><td><b>3. Le récepteur complet</b></td><td>clé RTL-SDR v4 + antenne active (environ 55 €)</td><td>enregistrer le signal brut et coder toute la chaîne de 14.3 à 14.5 : acquisition, poursuite, décodage, position. Référence : Borre et al., <i>A Software-Defined GPS and Galileo Receiver</i> (Birkhäuser, 2007) ; logiciels libres GNSS-SDR et RTKLIB pour comparer</td></tr>
   </tbody></table></div>
 
   <h2 id="tc-partie5" class="cr-partie">V. Les ondes et la société</h2>
@@ -10150,6 +10237,7 @@ for snr_db in (10, 15, 20):
 <script data-lazy="telecom" data-src="maxwell.js?v=20261230a"></script>
 <script data-lazy="telecom" data-src="onde3d.js?v=20261230b"></script>
 <script data-lazy="telecom" data-src="concret.js?v=20261230a"></script>
+<script data-lazy="telecom" data-src="clair.js?v=20261230a"></script>
 <script data-lazy="argent-public bulletin" data-src="bulletin.js?v=20261119g"></script>
 <script data-lazy="christianisme" data-src="liturgie.js?v=20261118b"></script>
 <script data-lazy="franc-maconnerie" data-src="franc.js?v=20261118b"></script>
