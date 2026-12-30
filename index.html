@@ -9339,7 +9339,18 @@
   <h3 id="tc-propag" class="ag-part">3. La propagation : affaiblissement, obstacles, atmosphère</h3>
   <p>Dans le vide, la puissance se répartit sur une sphère de plus en plus grande : elle décroît en 1/d². Avec deux antennes, la <b>formule de Friis</b> donne la puissance reçue :</p>
   <p style="font-size:1.1rem;text-align:center"><b>P<sub>r</sub> = P<sub>e</sub> · G<sub>e</sub> · G<sub>r</sub> · (λ / 4π d)²</b>, soit en dB : affaiblissement = 20 log₁₀(d<sub>km</sub>) + 20 log₁₀(f<sub>MHz</sub>) + 32,4</p>
-  <p>Tout le métier de l'ingénieur radio tient dans le <b>bilan de liaison</b> : puissance émise + gains d'antennes − pertes &gt; sensibilité du récepteur + marge. Le récepteur, lui, est limité par le <b>bruit thermique</b> : kTB = −174 dBm par hertz de bande à 20 °C, soit −101 dBm pour 20 MHz de wifi, plus le facteur de bruit du récepteur (5 à 10 dB).</p>
+  <p><b>Le bilan de liaison : est-ce que ça va passer ?</b> C'est la question de base de l'ingénieur radio, et c'est une simple soustraction, comme un compte en banque. On part de la puissance émise, on retire ce qui se perd en route, et on regarde si ce qui arrive est encore plus fort que le bruit. C'est comme parler dans une pièce : on vous comprend si votre voix, affaiblie par la distance, dépasse encore le brouhaha.</p>
+  <p>On compte en décibels parce qu'ils transforment les multiplications en additions : −10 dB, c'est 10 fois moins ; −20 dB, 100 fois moins ; −30 dB, 1 000 fois moins. Le « dBm » est une puissance comparée à 1 milliwatt : 0 dBm = 1 mW. Exemple, un wifi à 5,5 GHz, à 10 m, derrière deux murs :</p>
+  <div class="table-scroll"><table class="cmp-t ro-t"><thead><tr><th>Étape</th><th>En dB</th><th>En clair</th></tr></thead><tbody>
+    <tr><td>La box émet</td><td>20 dBm</td><td>100 mW</td></tr>
+    <tr><td>Son antenne concentre un peu l'onde</td><td>+ 3 dB</td><td>2 fois plus vers vous</td></tr>
+    <tr><td>10 m de distance</td><td>− 67 dB</td><td>5 millions de fois moins</td></tr>
+    <tr><td>Deux murs porteurs</td><td>− 24 dB</td><td>250 fois moins</td></tr>
+    <tr><td><b>Ce qui arrive au téléphone</b></td><td><b>− 68 dBm</b></td><td>0,15 milliardième de watt</td></tr>
+    <tr><td>Le bruit dans le récepteur</td><td>− 94 dBm</td><td>le brouhaha</td></tr>
+    <tr><td><b>La différence</b></td><td><b>26 dB</b></td><td>le signal est 400 fois plus fort que le bruit : ça passe, et bien</td></tr>
+  </tbody></table></div>
+  <p><b>D'où vient ce bruit ?</b> De la chaleur : dans tout circuit, les électrons s'agitent au hasard, et cette agitation ressemble à un signal. On ne peut pas l'éviter, seulement la réduire en écoutant une bande plus étroite. Sa puissance vaut k T B (k : constante de Boltzmann, T : température, B : largeur de bande), soit −174 dBm pour chaque hertz écouté. Pour 20 MHz de wifi, cela fait −101 dBm, auxquels s'ajoutent 5 à 10 dB de bruit propre au récepteur (7 dans l'exemple). Quand on s'éloigne, le signal baisse mais pas le bruit : le débit diminue, puis la liaison coupe.</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:6px 0">
     <label>Liaison <select id="tc-lien"><option value="wifi">Wifi 5 GHz dans une maison</option><option value="4g">Antenne 4G (800 MHz) → téléphone</option><option value="5g">5G 3,5 GHz en ville</option><option value="geo">Satellite géostationnaire (12 GHz) → parabole</option><option value="leo">Satellite en orbite basse (12 GHz) → antenne plate</option><option value="lune">Terre → Lune (radioamateur 144 MHz)</option></select></label>
     <label>Distance <input type="range" id="tc-dist" min="0" max="1" step="0.005" value="0.5"> <b id="tc-dist-v"></b></label>
