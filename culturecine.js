@@ -66,9 +66,9 @@ function draw() {
      { l: "Total (détail non disponible ici)", c: "#a78bfa", v: [261, 272, 300, 301, 239, 0, 0, 0, 0] }],
     { note: "Seules les années dont le total est sourcé sont affichées. 2020 : Covid (2021 n'est pas affiché : le chiffre publié mélange deux types d'agrément). Moyenne 2013-2022 : 288 films par an." });
   stack("#cu-g-plan", "Qui finance un film d'initiative française ? (2024, en % des 1,18 milliard d'euros)", [
-    ["Producteurs, y compris le crédit d'impôt", 39.9, C.prod], ["Chaînes et plateformes", 34.9, C.diff], ["Distributeurs, mandats (calculé)", 10.4, C.mg],
-    ["CNC et régions", 7.6, C.pub], ["Étranger", 4.8, C.etr], ["SOFICA", 2.4, C.sof]],
-    { note: "« Distributeurs, mandats » est le reste, calculé ici par différence. La part des producteurs comprend le crédit d'impôt, que le producteur récupère ensuite : une partie de ces 39,9 % est donc de l'argent public." });
+    ["Apport propre des producteurs (calculé)", 26.9, C.prod], ["Chaînes et plateformes", 34.9, C.diff], ["Distributeurs, mandats (calculé)", 10.4, C.mg],
+    ["Crédit d'impôt (argent public)", 13, "#f87171"], ["Aides du CNC et des régions (argent public)", 7.6, C.pub], ["Étranger", 4.8, C.etr], ["SOFICA", 2.4, C.sof]],
+    { note: "Argent public au total : 13 + 7,6 = 20,6 % (les deux rouges), sans compter la réduction d'impôt des SOFICA ni France Télévisions. Le CNC publie une part « producteurs » de 39,9 % qui inclut le crédit d'impôt (13 %) ; on l'a séparé ici. « Distributeurs, mandats » est le reste, calculé par différence." });
   rows("#cu-g-diff", "Les apports des chaînes et plateformes en 2024 (millions d'euros)", [
     ["Canal+", 143.3, C.diff], ["Netflix, Disney+, Prime Video, Max", 76.4, "#60a5fa"], ["Autres chaînes (France Télévisions, TF1, M6, Arte…), calculé", 191.9, "#93c5fd"]],
     { unit: " M€", d: 1, note: "Total 411,6 M€ ; les plateformes en font 18,6 %, contre 12,5 % en 2023." });
@@ -92,9 +92,9 @@ function draw() {
     ["Recettes des films (salles, télévision, vidéo, étranger)", 2811, C.teal], ["Aides publiques", 833, C.pub], ["Trou restant, après les gains des films à succès", 297, C.gris]],
     { unit: " M€", d: 0, note: "Quatre années de films : environ 985 M€ de coût par an. Le manque avant aides (1 130 M€, 29 % du coût) est le solde de tous les films, gains des films rentables déduits. Source : IGF, revue de dépenses (2024)." });
   stack("#cu-g-exemple", "Exemple : un film à 5 M€ qui fait 100 000 entrées (ordre de grandeur, en M€)", [
-    ["Chaînes et plateformes : droits payés avant le tournage", 1.75, C.diff], ["Argent public (crédit d'impôt, CNC, régions)", 1.2, C.pub],
-    ["Ventes à l'étranger, vidéo", 0.5, C.etr], ["Salles (part du distributeur)", 0.3, C.teal], ["Manque : distributeur, SOFICA, producteur", 1.25, C.gris]],
-    { unit: " M€", d: 2, note: "Exemple construit avec la structure moyenne de financement de 2024 ; chaque film est différent. Les entrées en salle pèsent peu : l'essentiel est acquis avant la sortie." });
+    ["Chaînes et plateformes : droits payés avant le tournage (34,9 %)", 1.75, C.diff], ["Crédit d'impôt (13 %)", 0.65, "#f87171"], ["Aides du CNC et des régions (7,6 %)", 0.38, C.pub],
+    ["Ventes à l'étranger (4,8 %)", 0.24, C.etr], ["Salles (part du distributeur)", 0.3, C.teal], ["Manque : distributeur, SOFICA, producteur", 1.68, C.gris]],
+    { unit: " M€", d: 2, note: "Exemple construit avec la structure moyenne de financement de 2024 (mêmes pourcentages que le graphique du chapitre 1) ; chaque film est différent. Argent public : environ 1 M€, soit 20,6 %. Les recettes vidéo et les rediffusions, faibles pour un tel film, réduiraient un peu le manque." });
   rows("#cu-g-ailleurs", "Part des films nationaux dans les entrées en salle, 2024", [
     ["France : films français", 44.4, C.prod], ["France : films américains", 36.7, C.gris], ["Allemagne : films allemands", 20.6, C.ora], ["Allemagne : films américains", 63.2, C.gris]],
     { unit: " %", d: 1, max: 70, note: "Entrées par habitant en 2024 : France 2,7 (181,5 millions d'entrées) ; Allemagne 1,1 (90,1 millions). Aides publiques au cinéma : environ 17 € par habitant en France, 4 € en Allemagne." });
