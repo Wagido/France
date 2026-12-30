@@ -10,8 +10,12 @@ const ETAPES = [
   ["3. Une feuille", "feuille", 1, 0, "Des capteurs au-dessus, au-dessous et sur les côtés. À un instant donné, toute la feuille mesure la même chose : c'est ce qu'on appelle une onde plane."],
   ["4. Les feuilles", "feuilles", 1, 0, "Une feuille à chaque endroit de l'axe. Rouge : E vers le haut ; bleu : E vers le bas. Rien ne se déplace, sauf le motif, à la vitesse c."],
   ["5. E et B, ligne", "ligne", 1, 1, "Le dessin des manuels : en chaque point de la ligne, un champ E et un champ B, à angle droit, qui varient ensemble."],
-  ["6. E et B, feuilles", "feuilles", 1, 1, "L'image complète : en chaque point de l'espace il y a un E et un B. Sur une même feuille, tous les E sont identiques et tous les B aussi. Le dessin des manuels n'en garde que la ligne centrale."]
+  ["6. E et B, feuilles", "feuilles", 1, 1, "L'image complète : en chaque point de l'espace il y a un E et un B. Sur une même feuille, tous les E sont identiques et tous les B aussi. Le dessin des manuels n'en garde que la ligne centrale."],
+  ["7. Petite source", "source", 1, 0, "D'où viennent les feuilles ? Une petite source (point jaune) émet régulièrement : les fronts d'onde sont des sphères qui grandissent. On suit une fenêtre de même taille sur chacune : bombée près de la source, presque plate au loin. Nos feuilles sont ces petits bouts de sphère. L'onde s'affaiblit en s'étalant."],
+  ["8. Ampoule", "ampoule", 1, 0, "Une ampoule n'est pas un point : chaque petit morceau du filament ou de la LED émet de brèves bouffées, au hasard, chacune avec sa longueur d'onde (sa couleur). Chaque bouffée est une sphère qui grandit, toutes à la même vitesse c, mais sans accord entre elles. L'étape 7, elle, ressemble à une antenne : une seule onde, régulière."]
 ];
+const hasard = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const TEINTES = ["#ef4444", "#fb923c", "#facc15", "#4ade80", "#60a5fa", "#a78bfa"];     // du rouge (λ longue) au violet (λ courte)
 const VUES = [["3/4", -38, 22], ["De profil", 0, 0], ["De face", -90, 0], ["De dessus", 0, 89]];
 const f2 = v => (Math.abs(v) < 0.005 ? 0 : v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace("-", "−");
 
@@ -25,7 +29,7 @@ function monter(hote) {
     <div class="seg o3-vues" role="group" aria-label="Point de vue">${VUES.map((v, i) => `<button type="button" data-v="${i}">${v[0]}</button>`).join("")}</div>
     <div class="seg o3-pol" role="group" aria-label="Polarisation"><button type="button" data-p="0">E reste vertical</button><button type="button" data-p="1">E tourne</button></div>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;margin-bottom:6px">
+  <div class="o3-opt" style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;margin-bottom:6px">
     <label><input type="checkbox" class="o3-E"> <b style="color:#c2540a">E</b> électrique</label>
     <label><input type="checkbox" class="o3-B"> <b style="color:#0f8a78">B</b> magnétique</label>
     <label><input type="checkbox" class="o3-box"> boîte (div E = 0)</label>
@@ -35,7 +39,7 @@ function monter(hote) {
     ${[["yaw", "Tourner", -180, 180, 1], ["pit", "Incliner", -89, 89, 1], ["zoo", "Zoom", 0.6, 2, 0.05], ["lam", "Longueur d'onde", 90, 380, 10], ["nb", "Nombre de feuilles", 3, 21, 1], ["vit", "Vitesse du ralenti", 0.1, 2, 0.1]].map(([k, l, a, b, s]) => `<label>${l}<input type="range" class="o3-${k}" min="${a}" max="${b}" step="${s}" style="width:100%;display:block"></label>`).join("")}
   </div>`;
   const q = s => hote.querySelector(s), cv = q(".o3-cv"), g = cv.getContext("2d");
-  const S = { i: 0, mode: "point", E: 1, B: 0, box: 0, far: 0, yaw: -38, pit: 22, zoo: .85, lam: 200, nb: 9, vit: .7, circ: 0, t: 0 };
+  const S = { i: 0, mode: "point", E: 1, B: 0, box: 0, far: 0, yaw: -38, pit: 22, zoo: .85, lam: 200, nb: 9, vit: .7, circ: 0, t: 0, T: 6 };
   let W = 800, H = 460, vu = false, boucle = false, last = 0;
   let joue = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -50,7 +54,7 @@ function monter(hote) {
     const X = x * Math.cos(a) + z * Math.sin(a), Z = -x * Math.sin(a) + z * Math.cos(a);
     const Y = y * Math.cos(b) - Z * Math.sin(b), D = Z * Math.cos(b) + y * Math.sin(b);
     const k = 900 / (900 - D) * S.zoo * Math.min(W / 460, H / 300);
-    return [W / 2 + X * k, H / 2 - Y * k, D];
+    return [W / 2 + X * k, H / 2 - Y * k, D, k];
   }
   const trait = (a, b) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
   function fleche(a, b, c, w) {
@@ -81,6 +85,34 @@ function monter(hote) {
   }
   function etiquette(p, s, c) { g.fillStyle = c; g.font = "600 13px sans-serif"; const w = g.measureText(s).width; g.fillText(s, Math.max(4, Math.min(W - w - 4, p[0])), Math.max(14, Math.min(H - 6, p[1]))); }
 
+  /* ---- sources : sphères d'une petite source, bouffées désordonnées d'une ampoule ---- */
+  function point(p, r) { g.fillStyle = COL.box; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); }
+  function source() {
+    const x0 = -LX, fronts = [];
+    for (let n = 0; n < 14; n++) { const r = S.lam / 2 * (n + (S.t / Math.PI) % 1), haut = (n + Math.floor(S.t / Math.PI)) % 2 === 0; if (r > 14 && r < 2 * LX) fronts.push([r, haut]); }
+    fronts.sort((a, b) => loin(x0 + a[0], x0 + b[0])).forEach(([r, haut]) => {
+      const c = haut ? COL.haut : COL.bas, f = Math.max(.3, Math.min(1, 80 / r)), o = P(x0, 0, 0);
+      g.strokeStyle = `rgba(${c},${.55 * f})`; g.lineWidth = 1; g.beginPath(); g.arc(o[0], o[1], r * o[3], 0, 7); g.stroke();   // contour de la sphère
+      const s = Math.min(50, .62 * r), N = 6, pt = (i, j) => { const y = -s + 2 * s * i / N, z = -s + 2 * s * j / N; return P(x0 + Math.sqrt(r * r - y * y - z * z), y, z); };
+      const G = Array.from({ length: N + 1 }, (_, i) => Array.from({ length: N + 1 }, (_, j) => pt(i, j)));
+      g.fillStyle = `rgba(${c},${.55 * f})`; g.strokeStyle = `rgba(226,232,240,${.2 + .35 * f})`; g.lineWidth = .7;
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { g.beginPath(); [G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1]].forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.stroke(); }
+      if (S.E) fleche(P(x0 + r, 0, 0), P(x0 + r, (haut ? 1 : -1) * AMP * Math.min(1, 80 / r), 0), COL.E, 2.4);
+    });
+    point(P(x0, 0, 0), 6);
+  }
+  function ampoule() {
+    const c = 60, vie = 4.5;                                 // vitesse commune, durée de vie d'une bouffée à l'écran
+    for (let i = 0; i < 16; i++) {
+      const u = 2 * hasard(i) - 1, a = 2 * Math.PI * hasard(i + 50), q = 20 * Math.cbrt(hasard(i + 90)), w = Math.sqrt(1 - u * u);
+      const o = P(q * w * Math.cos(a), q * u, q * w * Math.sin(a)), per = vie * (1 + .5 * hasard(i + 130)), n = S.T / per + hasard(i + 170);
+      const age = (n % 1) * per, k = Math.floor(6 * hasard(i * 7.3 + Math.floor(n) * 3.1)), l = 13 - 1.3 * k;
+      g.strokeStyle = TEINTES[k]; g.lineWidth = 1.6;
+      for (let m = 0; m < 3; m++) { const r = c * age - m * l; if (r < 2) continue; g.globalAlpha = Math.max(0, 1 - age / vie) * Math.min(1, 45 / r + .25); g.beginPath(); g.arc(o[0], o[1], r * o[3], 0, 7); g.stroke(); }
+      g.globalAlpha = 1; point(o, 2.6);
+    }
+  }
+
   /* ---- vérifications ---- */
   const A = 45, HY = 50;                                   // demi-côtés de la boîte et de la boucle
   function boite() {
@@ -106,12 +138,14 @@ function monter(hote) {
   }
   function dessin() {
     g.fillStyle = "#0f172a"; g.fillRect(0, 0, W, H);
+    if (S.mode === "ampoule") { ampoule(); return; }
     fleche(P(-LX, 0, 0), P(LX + 12, 0, 0), COL.axe, 1.3);
     if (S.mode === "point") capteur(0, 0, 0, 88, 4.5);
     if (S.mode === "ligne") { suite(19, LX - 10).sort(loin).forEach(x => capteur(x, 0, 0, AMP, 2.4)); if (S.E) courbe(chE, COL.E); if (S.B) courbe(chB, COL.B); }
+    if (S.mode === "source") source();
     if (S.mode === "feuille") feuille(0, true);
     if (S.mode === "feuilles") suite(S.nb, LX - 15).sort(loin).forEach(x => feuille(x, false));
-    const l = []; if (S.box) l.push(boite()); if (S.far) l.push(faraday());
+    const l = []; if (S.mode !== "source") { if (S.box) l.push(boite()); if (S.far) l.push(faraday()); }
     const e = P(LX + 12, 0, 0); if (Math.hypot(e[0] - W / 2, e[1] - H / 2) > 40) etiquette([e[0] - 20, e[1] + 20], "sens de l'onde", COL.axe);
     bandeau(l);
   }
@@ -124,12 +158,16 @@ function monter(hote) {
     for (const k of ["E", "B", "box", "far"]) q(".o3-" + k).checked = !!S[k];
     for (const k of ["yaw", "pit", "zoo", "lam", "nb", "vit"]) q(".o3-" + k).value = S[k];
     q(".o3-play").textContent = joue ? "Pause" : "Lecture";
-    const s = ETAPES[S.i][4] + (S.circ ? " <b>E tourne</b> (polarisation circulaire) : en un point donné, la flèche fait le tour du cercle sans changer de longueur. C'est e^(iωt), dessiné dans l'espace." : "");
+    const src = S.i > 5;                                     // réglages sans objet pour les sources
+    q(".o3-opt").style.display = src ? "none" : "flex"; q(".o3-pol").style.display = src ? "none" : "";
+    q(".o3-nb").parentNode.style.display = S.mode === "feuilles" ? "" : "none"; q(".o3-lam").parentNode.style.display = S.mode === "ampoule" ? "none" : "";
+    const s = ETAPES[S.i][4] + (S.circ && !src ? " <b>E tourne</b> (polarisation circulaire) : en un point donné, la flèche fait le tour du cercle sans changer de longueur. C'est e^(iωt), dessiné dans l'espace." : "");
     if (q(".o3-txt").innerHTML !== s) q(".o3-txt").innerHTML = s;
     if (!boucle) dessin();
   }
   function image(n) {
     if (!vu || !joue) { boucle = false; return; }
+    if (last) S.T += Math.min(n - last, 50) / 1000 * S.vit;
     if (last) S.t = (S.t + Math.min(n - last, 50) / 1000 * S.vit * 2) % (2 * Math.PI);
     last = n; dessin(); requestAnimationFrame(image);
   }
