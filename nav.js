@@ -56,6 +56,19 @@ addEventListener("load", () => window.scrollTo({ top: 0 }));
 // liens internes vers un article (« voir la section … »)
 show(location.hash.slice(1));
 
+// sommaires des articles : lien vers un titre (data-to), dans cet article ou dans un autre
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[data-to]"); if (!a) return;
+  const t = document.getElementById(a.dataset.to); if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = t.closest("details"); if (d) d.open = true;
+  const panel = t.closest("section.panel"), cur = location.hash.slice(1);
+  if (panel && panel.id && panel.id !== cur && (panel.hidden || !panel.offsetParent)) {
+    location.hash = "#" + panel.id;
+    setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+  } else t.scrollIntoView({ behavior: "smooth", block: "start" });
+}, true);
+
 // thème clair / sombre (le choix est retenu sur cet appareil)
 const root = document.documentElement;
 const dark = () => root.dataset.theme === "dark";
